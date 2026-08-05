@@ -49,10 +49,75 @@ Technical Implementation
 • Seamless Integration: Google Sheets API for efficient data management
 • User Experience: Smooth interactions and intuitive navigation
 
-The solution provides Helios Investments with a scalable platform to attract, qualify, and convert leads while establishing their expertise in the financial advisory space.`, 
+The solution provides Helios Investments with a scalable platform to attract, qualify, and convert leads while establishing their expertise in the financial advisory space.`,
     result: `Successfully launched a comprehensive digital platform that generated 150+ qualified leads in the first quarter. Client conversion rate increased by 65%.`,
     image: "/work_helios.png",
     liveLink: "https://heliosinvestments.in/",
+  },
+  {
+    title: "BraceLab",
+    description: "Cross-channel marketing audit and campaign strategy for an orthopedic bracing brand.",
+    category: "Marketing Consulting",
+    problem: `BraceLab, a bracing and orthopedic support brand serving both B2C consumers and B2B medical professionals (podiatrists, PTs, athletic trainers), needed a marketing partner who could evaluate their existing digital foundation and build a scalable growth framework. The brand had underleveraged assets across three areas:
+
+• Email Program: Running on an outdated platform (mid-migration to Dotdigital) with no clear lifecycle strategy for its B2B and B2C audiences.
+• SEO Fundamentals: Left unaddressed (missing metadata, broken URL slugs, no search-intent-aligned content strategy).
+• Social Presence: High post volume (~2,300 posts, 4,800+ followers) but low engagement, lacking any hook-driven content strategy.`,
+    solution: `Delivered a comprehensive audit and a go-to-market campaign plan structured around a 30-60-90 day GTM rollout:
+
+Email Marketing
+• Conducted a full Dotdigital flow, segmentation, and list health audit.
+• Built separate B2B (Zoho CRM nurtures for clinicians) and B2C (post-purchase, re-engagement, upsell) lifecycle tracks.
+• Designed and wrote a complete email campaign for the Push med Foot Brace FP launch with subject line A/B tests.
+
+SEO Strategy
+• Performed technical SEO audit via SEMrush identifying critical fixes (homepage title tag, broken slugs, redirect chains).
+• Developed an on-page optimization plan covering schema markup, internal linking, and condition-page depth.
+• Built keyword-mapped content calendar split by audience search intent, anchored by high-intent comparison blogs.
+
+Social & Content Strategy
+• Introduced visual-hook framework for Reels, backed by platform performance data.
+• Built hook-led B2B carousel and B2C Reel concepts for the Push med Foot Brace FP launch.
+• Audited organic assets and delivered specific creative fixes (voiceover, captions, real-life use visuals, clear CTA).
+
+Measurement Framework
+• Designed KPI structures across channels tied directly to sales pipeline and revenue outcomes.
+• Delivered first-30-day execution checklist covering campaign launch, copy finalization, and tracking setup.`,
+    result: `Delivered a complete audit and cross-channel campaign package covering email, SEO, and social for BraceLab's Push med Foot Brace FP launch, giving the brand a structured, measurable path from clinician sample request through consumer purchase.`,
+    image: "/work_bracelab.png",
+    liveLink: "https://www.bracelab.com/"
+  },
+  {
+    title: "Brookhaven Market",
+    description: "Full-funnel growth marketing for a multi-location independent grocery retailer.",
+    category: "Brand Growth",
+    problem: `Brookhaven Market needed a modern marketing function to strengthen its digital presence while supporting multiple store locations. The business required a centralized marketing lead to oversee digital marketing, creative production, website management, email marketing, paid advertising, and vendor coordination to drive customer acquisition and retention.`,
+    solution: `Led Brookhaven Market's end-to-end marketing efforts across both online and in-store customer touchpoints:
+
+Growth Marketing & Campaign Management
+• Planned and executed integrated marketing campaigns supporting weekly promotions, seasonal events, and community initiatives.
+• Coordinated campaign execution across store managers and external vendors to ensure timely delivery across all channels.
+
+Klaviyo Email Marketing
+• Owned the Klaviyo email program from strategy to execution, launching promotional, newsletter, and lifecycle email campaigns.
+• Improved customer segmentation and personalization using behavioral targeting and performed A/B testing on subject lines, CTAs, and layouts.
+• Increased average open rates by 20% and click-through rates by 15%.
+
+Paid Media & Social Media
+• Planned, launched, and optimized Meta advertising campaigns promoting weekly specials and store events.
+• Managed social media presence, producing photography, reels, graphics, and monthly content calendars using Adobe Creative Suite.
+
+Website & E-commerce
+• Managed the front end of the WordPress e-commerce website, publishing landing pages, homepage banners, and seasonal campaigns.
+
+Creative Design & Print
+• Designed in-store collateral (flyers, ads, banners, displays, shelf signage, menus) and ensured brand consistency across all digital and print touchpoints.
+
+Operations & Vendor Management
+• Standardized internal marketing resources via SharePoint and managed printer, media partner, and supplier relationships.`,
+    result: `Built and managed a scalable, full-funnel marketing operation. Over the course of the engagement, email open rates increased by 20%, click-through rates improved by 15%, campaign production became significantly more efficient through standardized workflows, and the company developed a repeatable marketing system capable of supporting ongoing customer acquisition, retention, and long-term growth.`,
+    image: "/work_brookhaven.png",
+    liveLink: "https://brookhavenmarket.com/",
   },
 ];
 
@@ -83,7 +148,7 @@ export default function Work() {
         {/* Manually scrollable carousel */}
         <div
           ref={scrollRef}
-          className="flex gap-6 overflow-x-auto px-6 pb-4 cursor-grab scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent"
+          className="flex gap-6 overflow-x-auto justify-start lg:justify-center px-6 pb-4 cursor-grab scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent"
           style={{ scrollBehavior: "smooth" }}
         >
           {projects.map((project, index) => (
@@ -98,8 +163,8 @@ export default function Work() {
               {/* Project image */}
               <div className="aspect-video rounded-xl bg-[#1A1A1A] mb-5 overflow-hidden shadow-md shadow-black/20">
                 {project.image ? (
-                  <img 
-                    src={project.image} 
+                  <img
+                    src={project.image}
                     alt={`${project.title} Project`}
                     loading="lazy"
                     decoding="async"
@@ -118,7 +183,7 @@ export default function Work() {
                 {project.title}
               </h3>
               <p className="text-sm text-white/70 leading-relaxed mb-5">{project.description}</p>
-              
+
               {/* Explore button */}
               <motion.button
                 onClick={() => setSelectedProject(project)}
@@ -231,7 +296,7 @@ export default function Work() {
                     <h4 className="text-base font-semibold text-white">Result</h4>
                   </div>
                   <p className="text-white/70 leading-relaxed">{selectedProject.result}</p>
-                  
+
                 </div>
               </div>
             </motion.div>
