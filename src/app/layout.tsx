@@ -1,12 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
+import CursorProvider from "@/components/cursor/CursorProvider";
 import { SITE_LOGO_SRC } from "@/constants/brand";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const neueMachina = localFont({
+  src: [
+    {
+      path: "../../public/fonts/NeueMachina-Regular.woff",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/NeueMachina-Medium.woff",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/NeueMachina-Bold.woff",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-neue-machina",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -33,10 +52,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${neueMachina.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning={true}
       >
-        {children}
+        <CursorProvider>{children}</CursorProvider>
       </body>
     </html>
   );

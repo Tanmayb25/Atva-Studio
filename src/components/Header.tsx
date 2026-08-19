@@ -8,23 +8,34 @@ import { SITE_LOGO_ALT, SITE_LOGO_SRC } from "@/constants/brand";
 
 const navItems = [
   { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
+  { label: "Pillars", href: "#pillars" },
   { label: "Work", href: "#work" },
   { label: "Pricing", href: "#pricing" },
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+function ArrowRightIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden
+    >
+      <path
+        d="M3 8H13M13 8L9 4M13 8L9 12"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+export default function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -54,12 +65,9 @@ export default function Header() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 left-0 z-50 w-full"
       >
-        <div
-          className={`backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.3)] transition-[background-color] duration-300 ${
-            scrolled ? "bg-[#1A1A1A]/85" : "bg-[#1A1A1A]/30"
-          }`}
-        >
-          <div className="flex h-14 items-center justify-between px-4 sm:px-6">
+        <div className="h-[5px] w-full bg-[#e24525]" />
+        <div className="bg-[#18242e] shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+          <div className="flex items-center justify-between px-4 py-3 sm:px-6">
             {/* Left: Logo */}
             <motion.a
               href="#"
@@ -67,7 +75,7 @@ export default function Header() {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="shrink-0"
+              className="flex shrink-0 flex-col items-start leading-none px-4 sm:px-6"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -76,9 +84,12 @@ export default function Header() {
                 alt={SITE_LOGO_ALT}
                 width={120}
                 height={40}
-                className="h-7 w-auto"
+                className="h-16 w-auto"
                 priority
               />
+              <span className="mt-1 w-full text-[10px] uppercase tracking-[0.2em] text-[#dfd3be] text-right">
+                Built. Different.
+              </span>
             </motion.a>
 
             {/* Center: Nav Links (Desktop) */}
@@ -88,7 +99,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="relative px-4 py-2 text-sm font-medium text-white/70 transition-colors duration-200 hover:text-white group"
+                  className="relative px-4 py-2 text-sm  text-white/70 transition-colors duration-200 hover:text-white group"
                   whileTap={{ scale: 0.95 }}
                 >
                   {item.label}
@@ -102,11 +113,14 @@ export default function Header() {
               <motion.a
                 href="#contact"
                 onClick={(e) => scrollToSection(e, "#contact")}
-                className="hidden md:inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white bg-[#FF5733] rounded-full transition-all duration-200 hover:bg-[#FF5733]/90 hover:shadow-lg hover:shadow-[#FF5733]/25"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="group hidden items-stretch border border-[#dfd3be] text-sm  text-white md:inline-flex"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
               >
-                Get Started
+                <span className="flex items-center px-6 py-2.5">Contact</span>
+                <span className="flex items-center justify-center border-l border-[#dfd3be] px-4 py-2.5 text-[#e24826] transition-colors duration-200 group-hover:bg-[#e24826] group-hover:text-[#dfd3be]">
+                  <ArrowRightIcon className="h-4 w-4" />
+                </span>
               </motion.a>
 
               {/* Hamburger Menu Button (Mobile) */}
@@ -156,7 +170,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-[#1A1A1A]/98 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 bg-[#18242e]/98 backdrop-blur-xl md:hidden"
           >
             <motion.nav
               initial={{ opacity: 0, y: 20 }}
@@ -170,7 +184,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="text-2xl font-semibold text-white/80 transition-colors hover:text-[#FF5733]"
+                  className="text-2xl  text-white/80 transition-colors hover:text-[#FF5733]"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.1 + index * 0.05 }}
@@ -181,12 +195,15 @@ export default function Header() {
               <motion.a
                 href="#contact"
                 onClick={(e) => scrollToSection(e, "#contact")}
-                className="mt-4 inline-flex items-center justify-center px-8 py-3 text-base font-semibold text-white bg-[#FF5733] rounded-full transition-all duration-200 hover:bg-[#FF5733]/90"
+                className="group mt-4 inline-flex items-stretch border border-[#dfd3be] text-base text-white"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.3 }}
               >
-                Get Started
+                <span className="flex items-center px-8 py-3">Contact</span>
+                <span className="flex items-center justify-center border-l border-[#dfd3be] px-5 py-3 text-[#e24826] transition-colors duration-200 group-hover:bg-[#e24826] group-hover:text-[#dfd3be]">
+                  <ArrowRightIcon className="h-5 w-5" />
+                </span>
               </motion.a>
             </motion.nav>
           </motion.div>

@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Pricing from "@/components/Pricing";
-import Process from "@/components/Process";
+import Pillars from "@/components/Pillars";
 import Onboarding from "@/components/Onboarding";
 import Stats from "@/components/Stats";
 import About from "@/components/About";
@@ -12,6 +12,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import StorySection from "@/components/StorySection";
 import ShowcaseBanner from "@/components/ShowcaseBanner";
+import AiOptIn from "@/components/AiOptIn";
 
 export default function Home() {
   return (
@@ -21,35 +22,34 @@ export default function Home() {
         <Hero />
       </StorySection>
       <ShowcaseBanner />
-      <div className="bg-black">
-        <Services />
-      </div>
-      
-      <StorySection className="bg-black">
-        <Process />
+      <Services />
+      <AiOptIn />
+
+      <StorySection>
+        <Pillars />
       </StorySection>
-      {/* <StorySection className="bg-black">
+      {/* <StorySection>
         <Onboarding />
       </StorySection> */}
-      {/* <StorySection className="bg-black">
+      {/* <StorySection>
         <Stats />
       </StorySection> */}
-      <StorySection className="bg-black">
+      <StorySection>
         <About />
       </StorySection>
-      <StorySection className="bg-black">
+      <StorySection>
         <Work />
       </StorySection>
-      <StorySection className="bg-black">
+      <StorySection>
         <Pricing />
       </StorySection>
-      <StorySection className="bg-black">
+      <StorySection>
         <FAQ />
       </StorySection>
-      <StorySection className="bg-black">
+      <StorySection>
         <Contact />
       </StorySection>
-      <StorySection className="bg-black">
+      <StorySection>
         <Footer />
       </StorySection>
     </main>

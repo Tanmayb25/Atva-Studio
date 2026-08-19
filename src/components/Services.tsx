@@ -1,244 +1,180 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+import { useMemo, useState } from "react";
 
-/** Sans label: sidebar nav + start of each service h3. `PILLAR_NAV_ROW_PX` must match Tailwind `h-14`. */
-const PILLAR_NAME_CLASS = "font-sans font-semibold uppercase tracking-[0.2em]";
-
-const PILLAR_NAV_ROW_PX = 56;
+/** Sans label: sticky heading + each card's title. */
+const PILLAR_NAME_CLASS = " uppercase tracking-[0.2em]";
 
 export default function Services() {
   const pillars = useMemo(
     () => [
       {
-        id: "strategy",
-        leftLabel: "STRATEGY",
-        title: "STRATEGY",
-        subtitle: "The intelligence engine behind your growth.",
-        accentClass: "text-[#FF5733]",
+        id: "SEO & SEM",
+        title: "SEO & SEM",
+        subtitle: "Rank higher, get found faster. We optimise your website and run search campaigns that put your brand in front of the right people at the right time.",
         items: [
-          "Market Research & ICP Definition",
-          "Campaign Planning & Roadmapping",
-          "Data analytics, dashboards & optimization",
-          "AI consulting, workflows & AI-native strategy",
+          
         ],
       },
       {
-        id: "design",
-        leftLabel: "DESIGN",
-        title: "DESIGN",
-        subtitle: "Experiences that convert and stay memorable",
-        accentClass: "text-[#FF5733]",
+        id: "Marketing Automation",
+        title: "Marketing Automation",
+        subtitle: "Stop doing manually what a system can do better. We build automated workflows that nurture leads, retain customers, and drive revenue - 24/7.",
         items: [
-          "Brand identity, visual design, logos & motion",
-          "Website Design & Development",
-          "Marketing collateral : Magazines, print & signage",
+          
         ],
       },
       {
         id: "content",
-        leftLabel: "CONTENT",
-        title: "CONTENT",
-        subtitle: "Your voice, engineered to attract and influence",
-        accentClass: "text-[#FF5733]",
+        title: "Google Ads, Meta Ads & PPC",
+        subtitle: "From Google Search to Facebook and Instagram — we build and manage full-funnel ad campaigns across every major platform. Every keyword, bid, and audience optimised so your ad spend converts into real, measurable results.",
         items: [
-          "SEO for Google, AI search & local visibility",
-          "Content strategy, calendars & formats",
-          "Blog Posts & Long-form Content",
-          "Video & Multimedia Production",
-          "Email campaigns & lifecycle flows",
-          "Social Media Content",
-          "Community Management",
+          
         ],
       },
       {
         id: "marketing",
-        leftLabel: "MARKETING",
-        title: "MARKETING",
-        subtitle: "Execution that turns attention into revenue",
-        accentClass: "text-[#FF5733]",
+        title: "Podcast Production",
+        subtitle: "From shoot to screen - we handle the full production process including filming, editing, clipping, and distribution so your podcast looks and sounds like it belongs at the top of the charts.",
         items: [
-          "Google Ads Management",
-          "Meta Ads",
-          "Marketing Automation (Based on client requirements)",
-          "Analytics & Reporting",
-          "Social Media Management",
+          
+        ],
+      },
+      {
+        id: "marketing",
+        title: "Performance Marketing",
+        subtitle: "Data-driven campaigns optimised for real business outcomes — leads, sales, and measurable ROI. We track every rupee and optimise every campaign around results that matter.",
+        items: [
+          
+        ],
+      },
+      {
+        id: "Email Marketing",
+        title: "Email Marketing",
+        subtitle: "Personalised email campaigns that land in inboxes and drive action. From welcome sequences to re-engagement flows, we turn your email list into a revenue channel.",
+        items: [
+          
         ],
       },
     ],
     [],
   );
 
-  const [activeId, setActiveId] = useState(pillars[0]?.id ?? "strategy");
-  const contentRefs = useRef<Record<string, HTMLElement | null>>({});
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set());
 
-  // Track active pillar based on scroll
-  useEffect(() => {
-    const els = pillars
-      .map((p) => contentRefs.current[p.id])
-      .filter(Boolean) as HTMLElement[];
-
-    if (els.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0));
-
-        const top = visible[0];
-        if (!top) return;
-        const id = (top.target as HTMLElement).dataset.pillarId;
-        if (id) setActiveId(id);
-      },
-      {
-        root: null,
-        threshold: [0.2, 0.35, 0.5, 0.65],
-        rootMargin: "-35% 0px -45% 0px",
-      },
-    );
-
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [pillars]);
-
-  const scrollTo = (id: string) => {
-    const el = contentRefs.current[id];
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const toggle = (id: string) => {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
   };
 
   return (
     <section id="services" className="relative py-30 px-6">
-      {/* Mobile: horizontal pillar nav */}
-      <div className="lg:hidden mb-8 overflow-x-auto">
-        <nav className="flex gap-8 pb-4">
-          {pillars.map((p) => {
-            const isActive = activeId === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => scrollTo(p.id)}
-                className={[
-                  PILLAR_NAME_CLASS,
-                  "shrink-0 py-1 text-base leading-none transition-colors duration-200 md:text-lg",
-                  isActive ? "text-[#FF5733]" : "text-white/30 hover:text-white/60",
-                ].join(" ")}
-              >
-                {p.leftLabel}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-
       <div className="mx-auto w-full max-w-7xl">
-        {/*
-          Sticky sidebar: left column stretches to match content height (default flex stretch).
-          Native sticky releases smoothly at section end—no fixed ↔ absolute snap.
-        */}
-        <div className="lg:flex lg:gap-10 lg:items-stretch">
-          <aside className="relative z-40 mb-10 hidden w-[300px] shrink-0 lg:mb-0 lg:block">
-            <nav className="relative sticky top-28 flex flex-col gap-0 pr-8">
-              <motion.div
-                className="absolute left-0 h-14 w-1 rounded-full bg-[#FF5733]"
-                initial={false}
-                animate={{
-                  y: pillars.findIndex((p) => p.id === activeId) * PILLAR_NAV_ROW_PX,
-                }}
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              />
-              {pillars.map((p) => {
-                const isActive = activeId === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => scrollTo(p.id)}
-                    className={[
-                      PILLAR_NAME_CLASS,
-                      "flex h-14 w-full items-center pl-5 text-left text-base leading-none transition-colors duration-200 md:text-lg lg:text-xl",
-                      isActive ? "text-[#FF5733]" : "text-white/30 hover:text-white/60",
-                    ].join(" ")}
-                  >
-                    {p.leftLabel}
-                  </button>
-                );
-              })}
-            </nav>
-          </aside>
-
-          <div className="min-w-0 flex-1">
+        <div className="lg:flex lg:items-start lg:gap-10">
+          {/* Sticky heading — replaces the old side nav, same sticky offset/behavior. */}
+          <div className="relative z-10 mb-10 w-full shrink-0 lg:sticky lg:top-28 lg:mb-0 lg:w-[300px]">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
+              viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.6 }}
-              className="mb-16 text-center lg:text-left"
             >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-                Services that make business{" "}
-                <span className="relative inline-block px-2 font-serif italic text-[#FF5733]">
-                  sense
-                </span>
+              <h2 className="text-4xl font-bold leading-[1.05] text-[#dfd3be] md:text-5xl">
+                Our
+                <br />
+                Services
               </h2>
-            </motion.div>
 
-            <div className="space-y-16">
-              {pillars.map((p) => (
-                <motion.section
+              {/* Decorative diagonal stripes */}
+              <Image
+                src="/ATVAcreative2-trimmed.png"
+                alt=""
+                aria-hidden
+                width={1862}
+                height={3045}
+                className="mt-10 h-40 w-auto md:h-48"
+              />
+            </motion.div>
+          </div>
+
+          {/* Accordion cards */}
+          <div className="min-w-0 flex-1 space-y-4">
+            {pillars.map((p) => {
+              const isOpen = openIds.has(p.id);
+              return (
+                <motion.div
                   key={p.id}
-                  ref={(el) => {
-                    contentRefs.current[p.id] = el;
+                  layout
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isOpen}
+                  onClick={() => toggle(p.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      toggle(p.id);
+                    }
                   }}
-                  data-pillar-id={p.id}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.5 }}
-                  className="rounded-2xl bg-[#242424] p-10 shadow-xl shadow-black/30"
+                  className={[
+                    "cursor-pointer overflow-hidden rounded-2xl transition-colors duration-300",
+                    isOpen ? "bg-[#e24826]" : "bg-[#dfd3be]",
+                  ].join(" ")}
                 >
-                  <div className="relative">
-                    <div
-                      className="pointer-events-none absolute -left-3 top-1 hidden h-[calc(100%-0.25rem)] w-px bg-gradient-to-b from-[#FF5733]/70 via-[#FF5733]/25 to-transparent md:block"
-                      aria-hidden
-                    />
-                    <h3 className="max-w-5xl text-balance md:pl-5">
-                      <span
-                        className={[
-                          PILLAR_NAME_CLASS,
-                          "inline align-baseline text-base leading-none text-white md:text-lg lg:text-xl",
-                        ].join(" ")}
-                      >
-                        {p.title}
-                      </span>
-                      <span
-                        className={[
-                          "mx-2.5 inline align-baseline font-sans text-2xl font-extralight leading-none md:mx-3.5 md:text-3xl lg:mx-4 lg:text-4xl",
-                          p.accentClass,
-                        ].join(" ")}
-                        aria-hidden
-                      >
-                        —
-                      </span>
-                      <span className="inline align-baseline font-serif text-xl font-light italic leading-snug tracking-[-0.015em] text-white/[0.82] md:text-2xl md:leading-[1.4] lg:text-3xl lg:leading-[1.35]">
-                        {p.subtitle}
-                      </span>
-                    </h3>
+                  <div className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left md:px-8 md:py-6">
+                    <span
+                      className={[
+                        PILLAR_NAME_CLASS,
+                        "text-lg leading-none transition-colors duration-300 md:text-xl lg:text-2xl",
+                        isOpen ? "text-[#18242e]" : "text-[#e24826]",
+                      ].join(" ")}
+                    >
+                      {p.title}
+                    </span>
                   </div>
 
-                  <div className="mt-10 space-y-5">
-                    {p.items.map((item) => (
-                      <div key={item} className="flex items-start gap-4">
-                        <span className="mt-2.5 inline-block h-2 w-2 rounded-full bg-[#FF5733] shadow-sm shadow-[#FF5733]/30" />
-                        <p className="text-sm text-white/75 md:text-base leading-relaxed">{item}</p>
-                      </div>
-                    ))}
-                  </div>
-                </motion.section>
-              ))}
-            </div>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t-4 border-[#18242e] px-6 pb-6 pt-5 md:px-8 md:pb-8">
+                          <p className="text-sm italic leading-relaxed text-[#dfd3be] md:text-base">
+                            {p.subtitle}
+                          </p>
+                          <div className="mt-5 space-y-3">
+                            {p.items.map((item) => (
+                              <div key={item} className="flex items-start gap-3">
+                                <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#18242e]" />
+                                <p className="text-sm leading-relaxed text-[#dfd3be] md:text-base">
+                                  {item}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -1,51 +1,61 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 
+// Fluid size: scales with viewport width AND height (capped by both) so it
+// never dwarfs the section on short/laptop screens, with sane min/max bounds.
+// Position (top-1/2 + -translate-y-1/2) lives on this outer, non-animated
+// wrapper rather than the motion.div below — framer-motion drives that
+// element's own `transform` for the rotation, which would otherwise clobber
+// a Tailwind translate utility on the same element.
+const CREATIVE_SIZE_CLASS =
+  "pointer-events-none absolute z-0 top-1/2 w-[clamp(120px,min(24vw,38vh),360px)] -translate-y-1/2 select-none";
+
 export default function ShowcaseBanner() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const imageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1, 1.05]);
-  const imageY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.7, 0.5]);
+  const reduceMotion = !!useReducedMotion();
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative h-[60vh] md:h-[70vh] overflow-hidden bg-black"
-    >
-      {/* Background Image with Parallax */}
-      <motion.div
-        style={{ scale: imageScale, y: imageY }}
-        className="absolute inset-0 will-change-transform"
-      >
-        <Image
-          src="/services.webp"
-          alt="Digital Marketing Excellence"
-          fill
-          sizes="100vw"
-          quality={75}
-          className="object-cover"
-        />
-      </motion.div>
-
-      {/* Gradient Overlays */}
-      <motion.div
-        style={{ opacity: overlayOpacity }}
-        className="absolute inset-0 bg-black"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
+    <section className="relative h-[50vh] overflow-hidden bg-[#18242e]">
+      {/* Background — two copies of the same creative, each spinning slowly about its own center. */}
+      <div aria-hidden className={`${CREATIVE_SIZE_CLASS} -left-10`}>
+        <motion.div
+          initial={{ rotate: -15 }}
+          animate={reduceMotion ? { rotate: -15 } : { rotate: 345 }}
+          transition={
+            reduceMotion ? { duration: 0 } : { duration: 50, repeat: Infinity, ease: "linear" }
+          }
+        >
+          <Image
+            src="/ATVAcreative-trimmed.png"
+            alt=""
+            width={3320}
+            height={2837}
+            className="h-auto w-full"
+          />
+        </motion.div>
+      </div>
+      <div aria-hidden className={`${CREATIVE_SIZE_CLASS} -right-10`}>
+        <motion.div
+          initial={{ rotate: 165 }}
+          animate={reduceMotion ? { rotate: 165 } : { rotate: 525 }}
+          transition={
+            reduceMotion ? { duration: 0 } : { duration: 50, repeat: Infinity, ease: "linear" }
+          }
+        >
+          <Image
+            src="/ATVAcreative-trimmed.png"
+            alt=""
+            width={3320}
+            height={2837}
+            className="h-auto w-full"
+          />
+        </motion.div>
+      </div>
 
       {/* Content */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
-        <motion.p
+        {/* <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
@@ -53,7 +63,7 @@ export default function ShowcaseBanner() {
           className="text-sm md:text-base font-medium tracking-[0.3em] uppercase text-[#FF5733] mb-4"
         >
           What We Do
-        </motion.p>
+        </motion.p> */}
 
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -66,7 +76,7 @@ export default function ShowcaseBanner() {
           <span className="block text-[#FF5733] mt-2">Actually convert</span>
         </motion.h2>
 
-        <motion.p
+        {/* <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
@@ -74,11 +84,8 @@ export default function ShowcaseBanner() {
           className="mt-6 text-base md:text-lg text-white/70 max-w-2xl"
         >
           Strategy, design, content, and marketing, all under one roof.
-        </motion.p>
+        </motion.p> */}
       </div>
-
-      {/* Bottom gradient for smooth transition */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black to-transparent pointer-events-none" />
     </section>
   );
 }
