@@ -5,20 +5,31 @@ import { useState } from "react";
 
 const faqs = [
   {
-    question: "How long does a typical project take?",
+    question: "What kind of businesses do you work with?",
     answer:
-      "Project timelines vary based on scope. A landing page typically takes 1-2 weeks, while comprehensive marketing campaigns may span 2-3 months. We'll provide a detailed timeline during our initial proposal.",
+      "We work with startups, D2C brands, and founder-led businesses across India and the US. If you're building something ambitious and need a team that treats your growth like their own — we're the right fit.",
   },
   {
-    question: "Do you require long-term contracts?",
+    question: "What does the onboarding process look like?",
     answer:
-      "No. We operate on a flexible pay-as-you-go model. You can start, pause, or scale your engagement at any time. We believe in earning your business through results, not contracts.",
+      "We start with a discovery call to understand your business, goals, and budget. From there we build a plan that makes sense for where you are and where you want to go — and once we're aligned, we get to work. Simple, fast, no unnecessary back and forth.",
   },
   {
-    question: "How do you measure success?",
+    question: "Do we own everything you build for us?",
     answer:
-      "We focus on metrics that impact your bottom line: revenue, qualified leads, conversion rates, and ROI. We provide transparent reporting and regular strategy sessions to review performance.",
+      "Absolutely. Every account, asset, file, and piece of content we create belongs to you. If we ever part ways, everything stays with you — no strings attached.",
   },
+  {
+    question: " How do you charge — is it a fixed price or retainer?",
+    answer:
+      "We work on monthly retainers for ongoing services and fixed project fees for one-time deliverables like branding or website design. Every engagement is scoped around your specific needs - book a discovery call and we'll tell you exactly what makes sense.",
+  },
+  {
+    question: "There are hundreds of agencies out there. Why ATVA?",
+    answer:
+      "Most agencies sell you individual services that never talk to each other. We look at your brand as a whole — and build a strategy where every piece works together. You also get a founder-led team that's as invested in your growth as you are. No account managers passing messages. Just people who care.",
+  },
+  
 ];
 
 /** Thin plus that rotates into an "x" when its FAQ item is open. */

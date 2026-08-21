@@ -15,7 +15,7 @@ const CREATIVE_SIZE_CLASS =
   "pointer-events-none absolute z-0 top-1/2 w-[clamp(120px,min(24vw,38vh),360px)] -translate-y-1/2 select-none";
 
 const BUTTON_BASE_CLASS =
-  "block w-full rounded-lg px-8 py-6 text-center text-xl font-bold text-[#18242e] shadow-[0_8px_0_0_rgba(0,0,0,0.25)] transition-colors duration-200 sm:text-2xl";
+  "block w-full rounded-lg px-6 py-4 text-center text-lg font-bold text-[#18242e] shadow-[0_8px_0_0_rgba(0,0,0,0.25)] transition-colors duration-200 sm:px-8 sm:py-6 sm:text-2xl";
 
 function scrollToAnchor(href: string) {
   const el = document.querySelector(href);
@@ -82,7 +82,7 @@ export default function AiOptIn() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-12 flex w-full max-w-md flex-col gap-6"
+          className="mt-12 flex w-full max-w-[280px] flex-col gap-4 sm:max-w-md sm:gap-6"
         >
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             <Link

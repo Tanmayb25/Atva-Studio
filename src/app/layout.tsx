@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
 import CursorProvider from "@/components/cursor/CursorProvider";
+import LoadingScreen from "@/components/LoadingScreen";
 import { SITE_LOGO_SRC } from "@/constants/brand";
 import "./globals.css";
 
@@ -55,6 +56,7 @@ export default function RootLayout({
         className={`${neueMachina.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning={true}
       >
+        <LoadingScreen />
         <CursorProvider>{children}</CursorProvider>
       </body>
     </html>

@@ -1,8 +1,65 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { data } from "framer-motion/client";
 import { useRef, useState } from "react";
+
+/**
+ * Case studies are hidden for now — the section leads with the brand
+ * marquee instead. The grid/modal below is left fully intact so it can be
+ * switched back on without re-authoring any of the case-study copy.
+ */
+const SHOW_CASE_STUDIES = false;
+
+type Brand = {
+  name: string;
+  /** Path under /public to a logo image (e.g. "/logos/helios.svg"). Falls
+   *  back to a styled text wordmark when omitted — swap this in once logo
+   *  files are added for a brand. */
+  logoSrc?: string;
+};
+
+/** Real, documented clients only — extend this list as logo files land. */
+const TRUSTED_BRANDS: Brand[] = [
+  { name: "Helios Investments" },
+  { name: "BraceLab" },
+  { name: "Brookhaven Market" },
+];
+
+function BrandMark({ brand }: { brand: Brand }) {
+  return (
+    <div className="group/logo flex h-20 min-w-[180px] shrink-0 items-center justify-center rounded-2xl border border-[#dfd3be]/10 bg-[#1d2b37] px-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#e24826]/40 hover:bg-[#22323f] hover:shadow-lg hover:shadow-black/30 sm:min-w-[220px] sm:px-10">
+      {brand.logoSrc ? (
+        <img
+          src={brand.logoSrc}
+          alt={brand.name}
+          className="max-h-8 w-auto opacity-50 grayscale transition-all duration-300 group-hover/logo:opacity-100 group-hover/logo:grayscale-0"
+        />
+      ) : (
+        <span className="text-lg font-bold tracking-tight whitespace-nowrap text-[#dfd3be]/50 transition-colors duration-300 group-hover/logo:text-white sm:text-xl">
+          {brand.name}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** Infinite left-scrolling row of trusted-brand marks; pauses on hover. */
+function BrandMarquee() {
+  const track = [...TRUSTED_BRANDS, ...TRUSTED_BRANDS];
+  return (
+    <div className="group relative overflow-hidden">
+      {/* edge fade so the loop point never looks like a hard cut */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#18242e] to-transparent sm:w-32" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#18242e] to-transparent sm:w-32" />
+
+      <div className="flex w-max animate-[marquee-left_26s_linear_infinite] gap-5 group-hover:[animation-play-state:paused]">
+        {track.map((brand, i) => (
+          <BrandMark key={`${brand.name}-${i}`} brand={brand} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 interface Project {
   title: string;
@@ -127,8 +184,8 @@ export default function Work() {
 
   return (
     <>
-      <section id="work" className="py-32 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 mb-16">
+      <section id="work" className="overflow-hidden py-32">
+        <div className="mx-auto mb-14 max-w-6xl px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -136,71 +193,87 @@ export default function Work() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 tracking-tight">
-              Our Work
+            <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#c7f003] uppercase">
+              Trusted By
+            </p>
+            <h2 className="mb-4 text-2xl font-bold tracking-tight text-white md:text-3xl lg:text-4xl">
+              Our Deluded Clients
             </h2>
-            <p className="text-white/70 text-base max-w-2xl mx-auto">
-              A selection of projects where we&apos;ve driven exceptional results
+            <p className="mx-auto max-w-2xl text-base text-white/70">
+              Brands who&apos;ve trusted us to drive their growth
             </p>
           </motion.div>
         </div>
 
-        {/* Manually scrollable carousel */}
-        <div
-          ref={scrollRef}
-          className="flex gap-6 overflow-x-auto justify-start lg:justify-center px-6 pb-4 cursor-grab scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent"
-          style={{ scrollBehavior: "smooth" }}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
-          {projects.map((project, index) => (
-            <motion.div
-              key={`${project.title}-${index}`}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-              className="flex-shrink-0 w-80 p-7 rounded-2xl bg-[#242424] shadow-lg shadow-black/25 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 group"
-            >
-              {/* Project image */}
-              <div className="aspect-video rounded-xl bg-[#1A1A1A] mb-5 overflow-hidden shadow-md shadow-black/20">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={`${project.title} Project`}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <div className="text-4xl opacity-50">🖼️</div>
-                  </div>
-                )}
-              </div>
-              <div className="text-xs text-[#FF5733] font-medium mb-2">
-                {project.category}
-              </div>
-              <h3 className="text-base font-semibold text-white mb-2 group-hover:text-[#FF5733] transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-sm text-white/70 leading-relaxed mb-5">{project.description}</p>
+          <BrandMarquee />
+        </motion.div>
 
-              {/* Explore button */}
-              <motion.button
-                onClick={() => setSelectedProject(project)}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full py-3 rounded-xl bg-[#FF5733] text-white text-sm font-semibold hover:bg-[#FF5733]/90 transition-all duration-300 shadow-md shadow-black/20"
-              >
-                Explore Case Study
-              </motion.button>
-            </motion.div>
-          ))}
-        </div>
+        {SHOW_CASE_STUDIES && (
+          <div className="mx-auto mt-16 max-w-6xl px-6">
+            {/* Manually scrollable carousel */}
+            <div
+              ref={scrollRef}
+              className="scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent flex cursor-grab gap-6 overflow-x-auto justify-start pb-4 lg:justify-center"
+              style={{ scrollBehavior: "smooth" }}
+            >
+              {projects.map((project, index) => (
+                <motion.div
+                  key={`${project.title}-${index}`}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ y: -5 }}
+                  className="group w-80 flex-shrink-0 rounded-2xl bg-[#242424] p-7 shadow-lg shadow-black/25 transition-all duration-300 hover:shadow-xl hover:shadow-black/30"
+                >
+                  {/* Project image */}
+                  <div className="mb-5 aspect-video overflow-hidden rounded-xl bg-[#1A1A1A] shadow-md shadow-black/20">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={`${project.title} Project`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center">
+                        <div className="text-4xl opacity-50">🖼️</div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="mb-2 text-xs font-medium text-[#FF5733]">
+                    {project.category}
+                  </div>
+                  <h3 className="mb-2 text-base font-semibold text-white transition-colors group-hover:text-[#FF5733]">
+                    {project.title}
+                  </h3>
+                  <p className="mb-5 text-sm leading-relaxed text-white/70">{project.description}</p>
+
+                  {/* Explore button */}
+                  <motion.button
+                    onClick={() => setSelectedProject(project)}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full rounded-xl bg-[#FF5733] py-3 text-sm font-semibold text-white shadow-md shadow-black/20 transition-all duration-300 hover:bg-[#FF5733]/90"
+                  >
+                    Explore Case Study
+                  </motion.button>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Modal */}
       <AnimatePresence>
-        {selectedProject && (
+        {SHOW_CASE_STUDIES && selectedProject && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

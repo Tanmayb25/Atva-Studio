@@ -80,13 +80,17 @@ export default function Services() {
     <section id="services" className="relative py-30 px-6">
       <div className="mx-auto w-full max-w-7xl">
         <div className="lg:flex lg:items-start lg:gap-10">
-          {/* Sticky heading — replaces the old side nav, same sticky offset/behavior. */}
+          {/* Sticky heading — replaces the old side nav, same sticky offset/behavior.
+              Below lg, heading and decorative creative sit side by side (flex row)
+              since there's no sidebar column to stack them in; at lg+ they revert
+              to the original stacked column. */}
           <div className="relative z-10 mb-10 w-full shrink-0 lg:sticky lg:top-28 lg:mb-0 lg:w-[300px]">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.6 }}
+              className="flex flex-row items-center justify-between gap-6 lg:block"
             >
               <h2 className="text-4xl font-bold leading-[1.05] text-[#dfd3be] md:text-5xl">
                 Our
@@ -101,7 +105,7 @@ export default function Services() {
                 aria-hidden
                 width={1862}
                 height={3045}
-                className="mt-10 h-40 w-auto md:h-48"
+                className="h-20 w-auto shrink-0 sm:h-28 lg:mt-10 lg:h-40 xl:h-48"
               />
             </motion.div>
           </div>
@@ -155,7 +159,7 @@ export default function Services() {
                         className="overflow-hidden"
                       >
                         <div className="border-t-4 border-[#18242e] px-6 pb-6 pt-5 md:px-8 md:pb-8">
-                          <p className="text-sm italic leading-relaxed text-[#dfd3be] md:text-base">
+                          <p className="text-sm leading-relaxed text-[#dfd3be] md:text-base">
                             {p.subtitle}
                           </p>
                           <div className="mt-5 space-y-3">

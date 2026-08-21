@@ -12,16 +12,22 @@ import Image from "next/image";
 const CREATIVE_SIZE_CLASS =
   "pointer-events-none absolute z-0 top-1/2 w-[clamp(120px,min(24vw,38vh),360px)] -translate-y-1/2 select-none";
 
+// Dark, tight-radius glow behind the headline (matches the section's own
+// background color) so it stays legible over the spinning creatives behind
+// it without needing to shrink or displace those creatives.
+const HEADLINE_SHADOW_CLASS =
+  "[text-shadow:0_2px_16px_rgba(24,36,46,0.95),0_1px_3px_rgba(24,36,46,0.9),0_0_40px_rgba(24,36,46,0.8)]";
+
 export default function ShowcaseBanner() {
   const reduceMotion = !!useReducedMotion();
 
   return (
-    <section className="relative h-[50vh] overflow-hidden bg-[#18242e]">
+    <section className="relative overflow-hidden bg-[#18242e] py-14 sm:h-[50vh] sm:py-0">
       {/* Background — two copies of the same creative, each spinning slowly about its own center. */}
       <div aria-hidden className={`${CREATIVE_SIZE_CLASS} -left-10`}>
         <motion.div
-          initial={{ rotate: -15 }}
-          animate={reduceMotion ? { rotate: -15 } : { rotate: 345 }}
+          initial={{ rotate: -165 }}
+          animate={reduceMotion ? { rotate: -165 } : { rotate: -525 }}
           transition={
             reduceMotion ? { duration: 0 } : { duration: 50, repeat: Infinity, ease: "linear" }
           }
@@ -54,7 +60,7 @@ export default function ShowcaseBanner() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
+      <div className="relative z-10 flex flex-col items-center justify-center px-6 text-center sm:h-full">
         {/* <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +76,7 @@ export default function ShowcaseBanner() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-3xl md:text-5xl lg:text-6xl font-bold text-white max-w-4xl leading-tight"
+          className={`text-3xl md:text-5xl lg:text-6xl font-bold text-white max-w-4xl leading-tight ${HEADLINE_SHADOW_CLASS}`}
         >
           Words and Campaigns That
           <span className="block text-[#FF5733] mt-2">Actually convert</span>

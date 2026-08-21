@@ -7,9 +7,9 @@ export default function About() {
   return (
     <section id="about" className="relative overflow-hidden px-6 py-32">
       {/* Subtle background texture */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-[#e24826]/5 blur-3xl" />
-      </div>
+      </div> */}
 
       <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center gap-16 md:flex-row md:items-center md:gap-20">
         {/* Left: title, body, separator, caption */}
@@ -45,9 +45,8 @@ export default function About() {
           <div className="my-8 h-px w-full bg-[#dfd3be]/50" />
 
           <p className="text-sm leading-relaxed text-white md:text-base">
-            We build it, <span className="text-[#c7f003]">we run it</span>,{" "}
-            you own it. Beautiful by design, built to convert —{" "}
-            <span className="text-[#c7f003]">impossible to ignore</span>.
+            Stratergy sets the direction. Design makes it felt. Content carries the idea. <span className="text-[#c7f003]">Marketing makes the move.</span>{" "}
+            
           </p>
         </motion.div>
 

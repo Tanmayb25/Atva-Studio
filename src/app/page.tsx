@@ -18,16 +18,14 @@ export default function Home() {
   return (
     <main className="min-h-screen text-white overflow-x-clip">
       <Header />
-      <StorySection>
-        <Hero />
-      </StorySection>
+      <Hero />
       <ShowcaseBanner />
       <Services />
       <AiOptIn />
 
-      <StorySection>
+      {/* <StorySection>
         <Pillars />
-      </StorySection>
+      </StorySection> */}
       {/* <StorySection>
         <Onboarding />
       </StorySection> */}

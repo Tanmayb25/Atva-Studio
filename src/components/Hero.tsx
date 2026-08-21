@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HERO_CONFIG, HERO_SLIDES, type HeroSlide } from "@/constants/hero";
 import { useTypewriter } from "@/hooks/useTypewriter";
 
@@ -237,6 +237,7 @@ export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const reduceMotion = !!useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Restarts on every index change (auto tick or manual dot click) so each
   // slide always gets a full, consistent dwell time.
@@ -248,6 +249,21 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, [activeIndex, isPaused]);
 
+  // Respect prefers-reduced-motion: freeze the background video on its
+  // first frame instead of autoplaying a looping motion clip.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reduceMotion) {
+      video.pause();
+    } else {
+      video.play().catch(() => {
+        // Autoplay can be blocked by the browser; the poster/first frame
+        // still renders, so this is a silent no-op.
+      });
+    }
+  }, [reduceMotion]);
+
   const slide = HERO_SLIDES[activeIndex];
 
   return (
@@ -256,8 +272,28 @@ export default function Hero() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Static background — does not change between slides */}
-      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+      {/* Background video */}
+      <video
+        ref={videoRef}
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden
+      >
+        <source src="/IntroVid.mp4" type="video/mp4" />
+      </video>
+
+      {/* Dark gradient overlay — keeps headline/subheading/CTA legible over the video */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#18242e] via-[#18242e]/85 to-[#18242e]/50"
+      />
+
+      {/* Static glow accents — does not change between slides */}
+      <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
         <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#FF5733]/10 blur-[120px]" />
         <div className="absolute -right-16 bottom-10 h-64 w-64 rounded-full bg-[#FF5733]/10 blur-[120px]" />
       </div>
