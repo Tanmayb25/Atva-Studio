@@ -63,6 +63,70 @@ function scrollToContact() {
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
 
+/**
+ * The full open-state content for one tier. Pulled out so the exact same
+ * markup can be rendered twice: once (invisibly) inside the sizer that
+ * measures how tall each tier's content naturally needs to be, and once in
+ * the real, interactive card — guaranteeing the two always match.
+ */
+function PricingOpenPanelContent({ tier, index }: { tier: PricingTier; index: number }) {
+  return (
+    <div className="flex h-full w-full flex-col bg-[#18242e] px-6 py-8 md:px-10 md:py-10">
+      <div className="flex items-baseline justify-between gap-4">
+        <h3 className="text-2xl font-bold tracking-[0.08em] text-[#e24826] uppercase md:text-3xl">
+          {tier.name}
+        </h3>
+        <span className="text-xs font-semibold tracking-[0.2em] text-[#dfd3be]/50">
+          0{index + 1}
+        </span>
+      </div>
+      <p className="mt-2 text-sm font-medium text-[#dfd3be] md:text-base">{tier.tagline}</p>
+
+      <div className="mt-6 h-px w-full bg-[#dfd3be]/20" />
+
+      <p className="mt-6 text-sm leading-relaxed text-[#dfd3be]/80 md:text-base">
+        {tier.description}
+      </p>
+
+      <ul className="mt-6 space-y-3">
+        {tier.features.map((feature) => (
+          <li key={feature} className="flex items-start gap-3">
+            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#e24826]" />
+            <span className="text-sm leading-relaxed text-[#dfd3be] md:text-base">{feature}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-auto pt-8">
+        <p className="mb-4 text-xs tracking-[0.15em] text-[#dfd3be]/50 uppercase">
+          {tier.bestFor}
+        </p>
+        <span
+          role="button"
+          tabIndex={0}
+          onClick={(e) => {
+            e.stopPropagation();
+            scrollToContact();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              scrollToContact();
+            }
+          }}
+          className="group inline-flex items-stretch border border-[#dfd3be] text-sm text-white"
+        >
+          <span className="flex items-center px-6 py-3">Let&apos;s talk</span>
+          <span className="flex items-center justify-center border-l border-[#dfd3be] px-4 text-[#e24826] transition-colors duration-200 group-hover:bg-[#e24826] group-hover:text-[#18242e]">
+            →
+          </span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function Pricing() {
   const [openId, setOpenId] = useState<string>("partner");
 
@@ -93,122 +157,104 @@ export default function Pricing() {
           </p>
         </motion.div>
 
-        {/* Stacked cards */}
+        {/* Stacked cards — height is driven by content, not a guessed vh
+            value. The invisible sizer below renders every tier's full open
+            panel, one per tier, all stacked in the same CSS grid cell (via
+            [grid-area:1/1]) — so the (unrendered) grid row auto-sizes to
+            whichever tier needs the most room. The real, interactive row is
+            absolutely positioned on top of that sizer and inherits its
+            height, so every card ends up exactly as tall as the tallest
+            tier's content requires, at any viewport width — no fixed
+            heights, no internal scrolling. */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex h-[480px] w-full gap-[3px] overflow-hidden rounded-2xl bg-[#18242e] sm:h-[520px] md:h-[580px] lg:h-[620px]"
+          className="relative w-full"
         >
-          {TIERS.map((tier, index) => {
-            const isOpen = tier.id === openId;
-            return (
-              <motion.button
-                key={tier.id}
-                type="button"
-                layout
-                onClick={() => setOpenId(tier.id)}
-                aria-expanded={isOpen}
-                aria-label={`${tier.name} — ${isOpen ? "expanded" : "show details"}`}
-                transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
-                className={[
-                  "relative h-full overflow-hidden text-left outline-none",
-                  isOpen
-                    ? "flex-[7] min-w-[260px]"
-                    : "min-w-14 flex-1 cursor-pointer sm:min-w-16 md:min-w-20",
-                  "focus-visible:ring-2 focus-visible:ring-[#e24826] focus-visible:ring-offset-2 focus-visible:ring-offset-[#18242e]",
-                ].join(" ")}
+          {/* Invisible sizer */}
+          <div aria-hidden className="invisible grid grid-cols-[100%]">
+            {TIERS.map((simulatedOpenTier) => (
+              <div
+                key={simulatedOpenTier.id}
+                className="flex w-full gap-[3px] [grid-area:1/1]"
               >
-                {/* Closed state — vertical spine label */}
-                <div
+                {TIERS.map((tier) => (
+                  <div
+                    key={tier.id}
+                    className={
+                      tier.id === simulatedOpenTier.id
+                        ? "flex-[7] min-w-[260px]"
+                        : "min-w-14 flex-1 sm:min-w-16 md:min-w-20"
+                    }
+                  >
+                    {tier.id === simulatedOpenTier.id && (
+                      <PricingOpenPanelContent tier={tier} index={TIERS.indexOf(tier)} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {/* Real, interactive row — overlaid on the sizer, inheriting its height. */}
+          <div className="absolute inset-0 flex w-full gap-[3px] overflow-hidden rounded-2xl bg-[#18242e]">
+            {TIERS.map((tier, index) => {
+              const isOpen = tier.id === openId;
+              return (
+                <motion.button
+                  key={tier.id}
+                  type="button"
+                  layout
+                  onClick={() => setOpenId(tier.id)}
+                  aria-expanded={isOpen}
+                  aria-label={`${tier.name} — ${isOpen ? "expanded" : "show details"}`}
+                  transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
                   className={[
-                    "absolute inset-0 flex flex-col items-center justify-between bg-gradient-to-b from-[#e2582f] via-[#e24826] to-[#c73a1c] py-8 transition-opacity duration-300",
-                    isOpen ? "pointer-events-none opacity-0" : "opacity-100 hover:brightness-110",
+                    "relative h-full overflow-hidden text-left outline-none",
+                    isOpen
+                      ? "flex-[7] min-w-[260px]"
+                      : "min-w-14 flex-1 cursor-pointer sm:min-w-16 md:min-w-20",
+                    "focus-visible:ring-2 focus-visible:ring-[#e24826] focus-visible:ring-offset-2 focus-visible:ring-offset-[#18242e]",
                   ].join(" ")}
                 >
-                  <span className="text-xs font-semibold tracking-[0.2em] text-[#18242e]/60">
-                    0{index + 1}
-                  </span>
-                  <span className="rotate-180 text-base font-bold tracking-[0.3em] whitespace-nowrap text-[#18242e] uppercase [writing-mode:vertical-rl] md:text-lg">
-                    {tier.name}
-                  </span>
-                  <span aria-hidden className="text-lg leading-none text-[#18242e]/60">
-                    +
-                  </span>
-                </div>
+                  {/* Closed state — vertical spine label */}
+                  <div
+                    className={[
+                      "absolute inset-0 flex flex-col items-center justify-between bg-gradient-to-b from-[#e2582f] via-[#e24826] to-[#c73a1c] py-8 transition-opacity duration-300",
+                      isOpen ? "pointer-events-none opacity-0" : "opacity-100 hover:brightness-110",
+                    ].join(" ")}
+                  >
+                    <span className="text-xs font-semibold tracking-[0.2em] text-[#18242e]/60">
+                      0{index + 1}
+                    </span>
+                    <span className="rotate-180 text-base font-bold tracking-[0.3em] whitespace-nowrap text-[#18242e] uppercase [writing-mode:vertical-rl] md:text-lg">
+                      {tier.name}
+                    </span>
+                    <span aria-hidden className="text-lg leading-none text-[#18242e]/60">
+                      +
+                    </span>
+                  </div>
 
-                {/* Open state — full content panel */}
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.35, delay: 0.15 }}
-                      className="flex h-full w-full flex-col bg-[#18242e] px-6 py-8 md:px-10 md:py-10"
-                    >
-                      <div className="flex items-baseline justify-between gap-4">
-                        <h3 className="text-2xl font-bold tracking-[0.08em] text-[#e24826] uppercase md:text-3xl">
-                          {tier.name}
-                        </h3>
-                        <span className="text-xs font-semibold tracking-[0.2em] text-[#dfd3be]/50">
-                          0{index + 1}
-                        </span>
-                      </div>
-                      <p className="mt-2 text-sm font-medium text-[#dfd3be] md:text-base">
-                        {tier.tagline}
-                      </p>
-
-                      <div className="mt-6 h-px w-full bg-[#dfd3be]/20" />
-
-                      <p className="mt-6 text-sm leading-relaxed text-[#dfd3be]/80 md:text-base">
-                        {tier.description}
-                      </p>
-
-                      <ul className="mt-6 space-y-3">
-                        {tier.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-3">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#e24826]" />
-                            <span className="text-sm leading-relaxed text-[#dfd3be] md:text-base">
-                              {feature}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="mt-auto pt-8">
-                        <p className="mb-4 text-xs tracking-[0.15em] text-[#dfd3be]/50 uppercase">
-                          {tier.bestFor}
-                        </p>
-                        <span
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            scrollToContact();
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              scrollToContact();
-                            }
-                          }}
-                          className="group inline-flex items-stretch border border-[#dfd3be] text-sm text-white"
-                        >
-                          <span className="flex items-center px-6 py-3">Let&apos;s talk</span>
-                          <span className="flex items-center justify-center border-l border-[#dfd3be] px-4 text-[#e24826] transition-colors duration-200 group-hover:bg-[#e24826] group-hover:text-[#18242e]">
-                            →
-                          </span>
-                        </span>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.button>
-            );
-          })}
+                  {/* Open state — full content panel */}
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.35, delay: 0.15 }}
+                        className="h-full w-full"
+                      >
+                        <PricingOpenPanelContent tier={tier} index={index} />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+              );
+            })}
+          </div>
         </motion.div>
       </div>
     </section>

@@ -202,10 +202,10 @@ export default function Contact() {
                           className={FIELD_CLASS}
                         >
                           <option value="">Select a range</option>
-                          <option value="under-5k">Under $5,000</option>
-                          <option value="5k-15k">$5,000 - $15,000</option>
-                          <option value="15k-50k">$15,000 - $50,000</option>
-                          <option value="50k+">$50,000+</option>
+                          <option value="under-5k">Under $500</option>
+                          <option value="5k-15k">$500 - $1,000</option>
+                          <option value="15k-50k">$1,000 - $5,000</option>
+                          <option value="50k+">$5,000+</option>
                         </select>
                       </div>
                     </div>

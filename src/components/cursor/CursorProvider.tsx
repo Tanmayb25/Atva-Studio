@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useMotionValue, useSpring } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 
 import {
   CURSOR_CONFIG,
@@ -15,6 +15,27 @@ import {
  *  Services cards, which are marked up as `role="button"` rather than a real `<button>`. */
 const HOVER_SELECTOR = 'a, button:not(:disabled), [role="button"]';
 
+const POINTER_FINE_QUERY = "(pointer: fine)";
+
+// Module-level (not per-render) so identity stays stable across renders —
+// useSyncExternalStore re-subscribes whenever `subscribe` changes identity.
+function subscribeToPointerFine(onChange: () => void) {
+  const mql = window.matchMedia(POINTER_FINE_QUERY);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+function getPointerFineSnapshot() {
+  return window.matchMedia(POINTER_FINE_QUERY).matches;
+}
+// No `window` on the server, so there's no way to know the real value up
+// front — always report `false` there. useSyncExternalStore is built for
+// exactly this: it renders the server snapshot on the client's first
+// (hydration) pass too, then swaps in the real client snapshot right after,
+// as a normal post-hydration update rather than a mismatch.
+function getPointerFineServerSnapshot() {
+  return false;
+}
+
 /**
  * Renders a branded custom cursor over the whole site and hides the native one: a small
  * `#e24525` dot at rest that balloons up in size while hovering any link/button (see
@@ -26,19 +47,11 @@ const HOVER_SELECTOR = 'a, button:not(:disabled), [role="button"]';
  * No-ops entirely on touch/coarse-pointer devices: native cursor stays untouched.
  */
 export default function CursorProvider({ children }: { children: ReactNode }) {
-  // Lazy-initialized so the check runs once on mount without a setState call inside an effect
-  // body; `false` on the server (no `window`) is safe since it just means no cursor is rendered
-  // until this client-only check resolves.
-  const [isPointerFine, setIsPointerFine] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches,
+  const isPointerFine = useSyncExternalStore(
+    subscribeToPointerFine,
+    getPointerFineSnapshot,
+    getPointerFineServerSnapshot,
   );
-
-  useEffect(() => {
-    const mql = window.matchMedia("(pointer: fine)");
-    const handleChange = (e: MediaQueryListEvent) => setIsPointerFine(e.matches);
-    mql.addEventListener("change", handleChange);
-    return () => mql.removeEventListener("change", handleChange);
-  }, []);
 
   useEffect(() => {
     if (!isPointerFine) return;

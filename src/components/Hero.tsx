@@ -122,6 +122,8 @@ function HeadlineLines({ slideId, headline, revealedChars, showCursor }: Headlin
 type SlideContentProps = {
   slide: HeroSlide;
   reduceMotion: boolean;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 };
 
 /**
@@ -140,7 +142,7 @@ type SlideContentProps = {
  * fade-in happens, nothing below/around the hero content ever shifts while
  * characters are being typed or the subheading/CTA fade in.
  */
-function SlideContent({ slide, reduceMotion }: SlideContentProps) {
+function SlideContent({ slide, reduceMotion, onMouseEnter, onMouseLeave }: SlideContentProps) {
   const fullHeadline = slide.headline.map((segment) => segment.text).join("");
   const [typingDone, setTypingDone] = useState(reduceMotion);
 
@@ -154,7 +156,11 @@ function SlideContent({ slide, reduceMotion }: SlideContentProps) {
   const revealTransition = reduceMotion ? { duration: 0 } : { duration: 0.45 };
 
   return (
-    <div className="relative max-w-xl md:max-w-[65%] lg:max-w-[70%]">
+    <div
+      className="relative max-w-xl md:max-w-[65%] lg:max-w-[70%]"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    >
       {/* Invisible sizer — reserves the fully-revealed size up front. */}
       <div aria-hidden className="invisible">
         <h1 className={HEADLINE_CLASS}>
@@ -267,11 +273,7 @@ export default function Hero() {
   const slide = HERO_SLIDES[activeIndex];
 
   return (
-    <section
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#18242e]"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <section className="relative flex min-h-screen items-center overflow-hidden bg-[#18242e]">
       {/* Background video */}
       <video
         ref={videoRef}
@@ -307,7 +309,12 @@ export default function Hero() {
             exit={reduceMotion ? undefined : { opacity: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.3 }}
           >
-            <SlideContent slide={slide} reduceMotion={reduceMotion} />
+            <SlideContent
+              slide={slide}
+              reduceMotion={reduceMotion}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            />
           </motion.div>
         </AnimatePresence>
       </div>

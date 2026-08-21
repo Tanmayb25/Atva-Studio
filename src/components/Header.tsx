@@ -8,9 +8,10 @@ import { SITE_LOGO_ALT, SITE_LOGO_SRC } from "@/constants/brand";
 
 const navItems = [
   { label: "Services", href: "#services" },
-  { label: "Pillars", href: "#pillars" },
+  { label: "Pillars", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Pricing", href: "#pricing" },
+  { label: "FAQs", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 

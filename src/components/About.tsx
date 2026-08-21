@@ -45,7 +45,7 @@ export default function About() {
           <div className="my-8 h-px w-full bg-[#dfd3be]/50" />
 
           <p className="text-sm leading-relaxed text-white md:text-base">
-            Stratergy sets the direction. Design makes it felt. Content carries the idea. <span className="text-[#c7f003]">Marketing makes the move.</span>{" "}
+            Strategy sets the direction. Design makes it felt. Content carries the idea. <span className="text-[#c7f003]">Marketing makes the move.</span>{" "}
             
           </p>
         </motion.div>

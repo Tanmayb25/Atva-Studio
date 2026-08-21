@@ -11,7 +11,7 @@ export default function Services() {
   const pillars = useMemo(
     () => [
       {
-        id: "SEO & SEM",
+        id: "seo-sem",
         title: "SEO & SEM",
         subtitle: "Rank higher, get found faster. We optimise your website and run search campaigns that put your brand in front of the right people at the right time.",
         items: [
@@ -19,7 +19,7 @@ export default function Services() {
         ],
       },
       {
-        id: "Marketing Automation",
+        id: "marketing-automation",
         title: "Marketing Automation",
         subtitle: "Stop doing manually what a system can do better. We build automated workflows that nurture leads, retain customers, and drive revenue - 24/7.",
         items: [
@@ -27,7 +27,7 @@ export default function Services() {
         ],
       },
       {
-        id: "content",
+        id: "google-meta-ads-ppc",
         title: "Google Ads, Meta Ads & PPC",
         subtitle: "From Google Search to Facebook and Instagram — we build and manage full-funnel ad campaigns across every major platform. Every keyword, bid, and audience optimised so your ad spend converts into real, measurable results.",
         items: [
@@ -35,7 +35,7 @@ export default function Services() {
         ],
       },
       {
-        id: "marketing",
+        id: "podcast-production",
         title: "Podcast Production",
         subtitle: "From shoot to screen - we handle the full production process including filming, editing, clipping, and distribution so your podcast looks and sounds like it belongs at the top of the charts.",
         items: [
@@ -43,7 +43,7 @@ export default function Services() {
         ],
       },
       {
-        id: "marketing",
+        id: "performance-marketing",
         title: "Performance Marketing",
         subtitle: "Data-driven campaigns optimised for real business outcomes — leads, sales, and measurable ROI. We track every rupee and optimise every campaign around results that matter.",
         items: [
@@ -51,7 +51,7 @@ export default function Services() {
         ],
       },
       {
-        id: "Email Marketing",
+        id: "email-marketing",
         title: "Email Marketing",
         subtitle: "Personalised email campaigns that land in inboxes and drive action. From welcome sequences to re-engagement flows, we turn your email list into a revenue channel.",
         items: [

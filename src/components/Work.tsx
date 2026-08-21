@@ -16,24 +16,34 @@ type Brand = {
    *  back to a styled text wordmark when omitted — swap this in once logo
    *  files are added for a brand. */
   logoSrc?: string;
+  /** Set true for logos drawn in dark/neutral ink (designed to sit on a
+   *  light background) — otherwise they nearly disappear against the
+   *  marquee card's own dark background. Renders the logo on a small light
+   *  backdrop chip instead of directly on the card. */
+  darkLogo?: boolean;
 };
 
 /** Real, documented clients only — extend this list as logo files land. */
 const TRUSTED_BRANDS: Brand[] = [
-  { name: "Helios Investments" },
+  { name: "Helios Investments", logoSrc: "/brand_icons/Helios-trimmed.png", darkLogo: true },
   { name: "BraceLab" },
-  { name: "Brookhaven Market" },
+  { name: "Brookhaven Market", logoSrc: "/brand_icons/Brookhaven.svg" },
+  { name: "HD", logoSrc: "/brand_icons/HD.svg" },
+  { name: "A'YUCO", logoSrc: "/brand_icons/aayucco-trimmed.png", darkLogo: true },
+  { name: "bumzee", logoSrc: "/brand_icons/bumzee-trimmed.png" },
 ];
 
 function BrandMark({ brand }: { brand: Brand }) {
   return (
     <div className="group/logo flex h-20 min-w-[180px] shrink-0 items-center justify-center rounded-2xl border border-[#dfd3be]/10 bg-[#1d2b37] px-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#e24826]/40 hover:bg-[#22323f] hover:shadow-lg hover:shadow-black/30 sm:min-w-[220px] sm:px-10">
       {brand.logoSrc ? (
-        <img
-          src={brand.logoSrc}
-          alt={brand.name}
-          className="max-h-8 w-auto opacity-50 grayscale transition-all duration-300 group-hover/logo:opacity-100 group-hover/logo:grayscale-0"
-        />
+        brand.darkLogo ? (
+          <span className="flex items-center justify-center rounded-lg bg-[#dfd3be] px-4 py-2">
+            <img src={brand.logoSrc} alt={brand.name} className="max-h-6 w-auto" />
+          </span>
+        ) : (
+          <img src={brand.logoSrc} alt={brand.name} className="max-h-8 w-auto" />
+        )
       ) : (
         <span className="text-lg font-bold tracking-tight whitespace-nowrap text-[#dfd3be]/50 transition-colors duration-300 group-hover/logo:text-white sm:text-xl">
           {brand.name}
@@ -52,7 +62,7 @@ function BrandMarquee() {
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#18242e] to-transparent sm:w-32" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#18242e] to-transparent sm:w-32" />
 
-      <div className="flex w-max animate-[marquee-left_26s_linear_infinite] gap-5 group-hover:[animation-play-state:paused]">
+      <div className="flex w-max animate-[marquee-left_26s_linear_infinite] gap-5 py-2 group-hover:[animation-play-state:paused]">
         {track.map((brand, i) => (
           <BrandMark key={`${brand.name}-${i}`} brand={brand} />
         ))}
@@ -193,11 +203,11 @@ export default function Work() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#c7f003] uppercase">
+            {/* <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#c7f003] uppercase">
               Trusted By
-            </p>
+            </p> */}
             <h2 className="mb-4 text-2xl font-bold tracking-tight text-white md:text-3xl lg:text-4xl">
-              Our Deluded Clients
+               Built For Them. Ready For You.
             </h2>
             <p className="mx-auto max-w-2xl text-base text-white/70">
               Brands who&apos;ve trusted us to drive their growth

@@ -78,8 +78,8 @@ export default function ShowcaseBanner() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className={`text-3xl md:text-5xl lg:text-6xl font-bold text-white max-w-4xl leading-tight ${HEADLINE_SHADOW_CLASS}`}
         >
-          Words and Campaigns That
-          <span className="block text-[#FF5733] mt-2">Actually convert</span>
+          Every word. Every ad. 
+          <span className="block text-[#FF5733] mt-2">Built to convert.</span>
         </motion.h2>
 
         {/* <motion.p
