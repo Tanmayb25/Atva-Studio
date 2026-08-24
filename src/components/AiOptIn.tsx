@@ -17,13 +17,6 @@ const CREATIVE_SIZE_CLASS =
 const BUTTON_BASE_CLASS =
   "block w-full rounded-lg px-6 py-4 text-center text-lg font-bold text-[#18242e] shadow-[0_8px_0_0_rgba(0,0,0,0.25)] transition-colors duration-200 sm:px-8 sm:py-6 sm:text-2xl";
 
-function scrollToAnchor(href: string) {
-  const el = document.querySelector(href);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
-  }
-}
-
 export default function AiOptIn() {
   const reduceMotion = !!useReducedMotion();
 
@@ -93,15 +86,14 @@ export default function AiOptIn() {
             </Link>
           </motion.div>
 
-          <motion.button
-            type="button"
-            onClick={() => scrollToAnchor("#contact")}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className={`${BUTTON_BASE_CLASS} bg-[#c6e641] hover:bg-[#d4f25a]`}
-          >
-            No
-          </motion.button>
+          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            <Link
+              href="/ai-content?stance=no"
+              className={`${BUTTON_BASE_CLASS} bg-[#c6e641] hover:bg-[#d4f25a]`}
+            >
+              No
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>

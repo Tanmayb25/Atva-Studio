@@ -1,22 +1,64 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "AI, a curse to creativity? | atva",
-  description:
-    "A quick note on why leaning entirely on AI for your brand's content can quietly flatten what makes it yours.",
+/**
+ * One shared page for both AiOptIn answers ("Yes, I like AI content" /
+ * "No, I don't") — content swaps via `?stance=`, so the two audiences get
+ * different framing without duplicating the layout/thumbnail boilerplate.
+ * Unknown/missing `stance` values default to "yes".
+ */
+type Stance = "yes" | "no";
+
+type StanceContent = {
+  title: string;
+  description: string;
+  headline: string;
+  body: string[];
 };
 
 // Placeholder copy — swap for the real text whenever it's ready.
-const BODY_COPY = [
-  "AI can write fast. It can't write yours.",
-  "The moment a brand hands its voice over to a prompt, everything starts to sound like everything else — same rhythm, same phrases, same safe middle ground. Content stops being a reflection of the brand and starts being a reflection of the model.",
-  "We use AI too — for research, for speed, for the boring parts. But the ideas, the tone, and the judgment calls that make a brand recognizable still come from people who understand that brand. That's the part AI can't do for you.",
-];
+const CONTENT: Record<Stance, StanceContent> = {
+  yes: {
+    title: "How to sustain originality in the age of AI? | atva",
+    description:
+      "A quick note on why leaning entirely on AI for your brand's content can quietly flatten what makes it yours.",
+    headline: "How to sustain originality in the age of AI?",
+    body: [
+      "AI can write fast. It can't write yours.",
+      "The moment a brand hands its voice over to a prompt, everything starts to sound like everything else — same rhythm, same phrases, same safe middle ground. Content stops being a reflection of the brand and starts being a reflection of the model.",
+      "We use AI too — for research, for speed, for the boring parts. But the ideas, the tone, and the judgment calls that make a brand recognizable still come from people who understand that brand. That's the part AI can't do for you.",
+    ],
+  },
+  no: {
+    title: "Why using AI the right way still matters | atva",
+    description:
+      "A quick note on why skipping AI entirely costs more than it saves — and how to use it without losing your voice.",
+    headline: "Ignoring AI isn't playing it safe.",
+    body: [
+      "The world isn't slowing down to wait for brands that opt out of AI entirely. Every day you skip it is a day competitors spend on research, drafts, and the busywork that used to eat your team's time.",
+      "Used well, AI doesn't replace your brand's voice — it clears the way for it. The ideas, the tone, the calls that make you sound like you still come from people. AI just handles what shouldn't need a person in the first place.",
+      "That's the line we draw for every client: AI where it buys you speed, people where it buys you judgment. Not all in, not all out — just used where it actually helps.",
+    ],
+  },
+};
+
+function resolveStance(value: string | string[] | undefined): Stance {
+  return value === "no" ? "no" : "yes";
+}
+
+type PageProps = {
+  searchParams: Promise<{ stance?: string | string[] }>;
+};
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const { stance } = await searchParams;
+  const { title, description } = CONTENT[resolveStance(stance)];
+  return { title, description };
+}
 
 // Placeholder thumbnail — styled like a YouTube video card. Swap the video ID
 // / href once the real video is ready, and this becomes a real link.
-function VideoThumbnail() {
+function VideoThumbnail({ caption }: { caption: string }) {
   return (
     <div className="mx-auto mt-12 w-full max-w-xl">
       <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#242424] to-[#0f1620] shadow-lg shadow-black/40">
@@ -38,15 +80,16 @@ function VideoThumbnail() {
           --:--
         </span>
       </div>
-      <p className="mt-3 text-left text-sm font-medium text-white/90 md:text-base">
-        AI, a curse to creativity?
-      </p>
+      <p className="mt-3 text-left text-sm font-medium text-white/90 md:text-base">{caption}</p>
       <p className="text-left text-xs text-white/50">Video coming soon</p>
     </div>
   );
 }
 
-export default function AiContentPage() {
+export default async function AiContentPage({ searchParams }: PageProps) {
+  const { stance } = await searchParams;
+  const { headline, body } = CONTENT[resolveStance(stance)];
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-[#18242e] px-6 py-24 text-white">
       <div className="w-full max-w-xl text-center">
@@ -73,16 +116,16 @@ export default function AiContentPage() {
         </Link>
 
         <h1 className="mt-8 text-2xl font-bold leading-tight text-[#c6e641] md:text-4xl">
-          AI, a curse to creativity?
+          {headline}
         </h1>
 
         <div className="mt-8 space-y-5 text-left text-base leading-relaxed text-white/80 md:text-lg">
-          {BODY_COPY.map((paragraph) => (
+          {body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
 
-        <VideoThumbnail />
+        <VideoThumbnail caption={headline} />
       </div>
     </main>
   );
