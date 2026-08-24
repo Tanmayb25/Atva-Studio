@@ -5,8 +5,6 @@ import localFont from "next/font/local";
 import CursorProvider from "@/components/cursor/CursorProvider";
 import LoadingScreen from "@/components/LoadingScreen";
 import { SITE_ICON_SRC } from "@/constants/brand";
-// Next.js loads this global stylesheet at runtime; its side-effect import has no TypeScript declarations.
-// @ts-expect-error -- CSS files are handled by Next.js.
 import "./globals.css";
 
 const neueMachina = localFont({
