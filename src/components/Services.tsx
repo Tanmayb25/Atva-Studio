@@ -77,7 +77,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="relative py-30 px-6">
+    <section id="services" className="relative py-24 px-6">
       <div className="mx-auto w-full max-w-7xl">
         <div className="lg:flex lg:items-start lg:gap-10">
           {/* Sticky heading — replaces the old side nav, same sticky offset/behavior.

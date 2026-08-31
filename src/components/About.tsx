@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden px-6 py-32">
+    <section id="about" className="relative overflow-hidden px-6 py-24">
       {/* Subtle background texture */}
       {/* <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-[#e24826]/5 blur-3xl" />
@@ -21,13 +21,13 @@ export default function About() {
           className="w-full md:w-1/2"
         >
           <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#c7f003] uppercase">
-            Who We Are
+            Pillars
           </p>
           <h2 className="text-3xl leading-tight font-bold tracking-tight text-white md:text-5xl">
             YES, WE DO{" "}
             
           </h2>
-          <h2 className="text-3xl leading-tight font-bold tracking-tight text-white md:text-5xl">
+          <h2 className="text-3xl leading-tight font-bold tracking-tight text-[#FF5733] md:text-5xl">
             ALL FOUR.
             
           </h2>

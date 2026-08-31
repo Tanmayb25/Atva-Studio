@@ -44,7 +44,7 @@ export default function Footer() {
           <div className="flex items-center gap-8">
             {/* Instagram */}
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/atva.studio?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw=="
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/50 hover:text-[#FF5733] transition-colors"
@@ -65,10 +65,10 @@ export default function Footer() {
             </a>
 
             {/* Divider */}
-            <div className="w-px h-4 bg-[#3C3C3C]" />
+            {/* <div className="w-px h-4 bg-[#3C3C3C]" /> */}
 
             {/* Links */}
-            <a
+            {/* <a
               href="#"
               className="text-white/50 hover:text-white text-sm transition-colors"
             >
@@ -79,7 +79,7 @@ export default function Footer() {
               className="text-white/50 hover:text-white text-sm transition-colors"
             >
               Terms
-            </a>
+            </a> */}
           </div>
         </div>
       </div>

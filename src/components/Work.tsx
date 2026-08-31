@@ -194,7 +194,7 @@ export default function Work() {
 
   return (
     <>
-      <section id="work" className="overflow-hidden py-32">
+      <section id="work" className="overflow-hidden py-24">
         <div className="mx-auto mb-14 max-w-6xl px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

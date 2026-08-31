@@ -185,8 +185,8 @@ export default function Pricing() {
                     key={tier.id}
                     className={
                       tier.id === simulatedOpenTier.id
-                        ? "flex-[7] min-w-[260px]"
-                        : "min-w-14 flex-1 sm:min-w-16 md:min-w-20"
+                        ? "flex-[7] min-w-[180px] sm:min-w-[260px]"
+                        : "min-w-8 flex-1 sm:min-w-16 md:min-w-20"
                     }
                   >
                     {tier.id === simulatedOpenTier.id && (
@@ -214,8 +214,8 @@ export default function Pricing() {
                   className={[
                     "relative h-full overflow-hidden text-left outline-none",
                     isOpen
-                      ? "flex-[7] min-w-[260px]"
-                      : "min-w-14 flex-1 cursor-pointer sm:min-w-16 md:min-w-20",
+                      ? "flex-[7] min-w-[180px] sm:min-w-[260px]"
+                      : "min-w-8 flex-1 cursor-pointer sm:min-w-16 md:min-w-20",
                     "focus-visible:ring-2 focus-visible:ring-[#e24826] focus-visible:ring-offset-2 focus-visible:ring-offset-[#18242e]",
                   ].join(" ")}
                 >
