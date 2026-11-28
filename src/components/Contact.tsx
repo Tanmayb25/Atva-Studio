@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import ConfettiBurst from "@/components/ConfettiBurst";
 import TelephonePopArt from "@/components/TelephonePopArt";
+import { WEB3FORMS_ACCESS_KEY } from "@/constants/app";
 
 const FIELD_CLASS =
   "w-full px-4 py-3 rounded-xl bg-[#18242e] border border-[#dfd3be]/15 text-white placeholder-white/40 focus:outline-none focus:border-[#e24826] transition-colors";
@@ -37,12 +38,16 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "content-type": "application/json",
+          accept: "application/json",
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New contact form submission from ${formData.name}`,
+          from_name: "Atva Studio Website",
           name: formData.name,
           email: formData.email,
           company: formData.company,
@@ -51,11 +56,12 @@ export default function Contact() {
         }),
       });
 
-      if (!res.ok) {
-        const data = (await res.json().catch(() => null)) as
-          | { error?: string }
-          | null;
-        throw new Error(data?.error || "Failed to send message");
+      const data = (await res.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.message || "Failed to send message");
       }
 
       setSubmitSuccess("Thanks for reaching out — we'll be in touch within 24 hours.");
