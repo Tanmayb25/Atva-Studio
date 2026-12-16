@@ -58,13 +58,16 @@ export default function About() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="flex w-full justify-center md:w-1/2"
         >
-          <div className="w-full max-w-md -rotate-3 overflow-hidden rounded-2xl border-2 border-[#c7f003] shadow-2xl shadow-black/40 transition-transform duration-500 hover:rotate-0">
+          {/* The PNG is a 1920x1080 canvas with transparent margins and its own border around
+              the artwork. The frame matches the artwork's shape (1380x909, just inside that
+              border) and the image is scaled/offset so only that area shows. */}
+          <div className="relative aspect-[1380/909] w-full max-w-md -rotate-3 overflow-clip rounded-2xl border-2 border-[#c7f003] shadow-2xl shadow-black/40 transition-transform duration-500 hover:rotate-0">
             <Image
               src="/services_desktop.png"
               alt="atva services overview"
               width={6000}
               height={3375}
-              className="h-full w-full object-cover"
+              className="absolute top-[-7.37%] left-[-19.57%] h-auto w-[139.13%] max-w-none"
             />
           </div>
         </motion.div>
