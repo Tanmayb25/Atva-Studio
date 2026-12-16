@@ -2,9 +2,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Pricing from "@/components/Pricing";
-import Pillars from "@/components/Pillars";
-import Onboarding from "@/components/Onboarding";
-import Stats from "@/components/Stats";
 import About from "@/components/About";
 import Work from "@/components/Work";
 import FAQ from "@/components/FAQ";
@@ -23,15 +20,6 @@ export default function Home() {
       <Services />
       <AiOptIn />
 
-      {/* <StorySection>
-        <Pillars />
-      </StorySection> */}
-      {/* <StorySection>
-        <Onboarding />
-      </StorySection> */}
-      {/* <StorySection>
-        <Stats />
-      </StorySection> */}
       <StorySection>
         <About />
       </StorySection>
