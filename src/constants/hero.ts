@@ -89,6 +89,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headline: [
       { text: "Your brand " },
       { text: "called", className: "text-[#c7f003]" },
+      { text: "." },
       { text: "It needs a ", className: "", newLine: true },
       { text: "personality", className: "text-[#FF5733]"},
       { text: ".", className: "" },

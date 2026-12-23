@@ -34,10 +34,10 @@ export default function CaseStudiesPage() {
             </ol>
           </nav>
 
-          <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#c7f003] uppercase">
+          <p className="mb-4 text-xs tracking-[0.08em] text-[#c7f003] uppercase">
             Our Work
           </p>
-          <h1 className="max-w-3xl text-3xl leading-tight font-bold tracking-tight md:text-5xl">
+          <h1 className="max-w-3xl text-3xl leading-tight font-medium tracking-[-0.03em] md:text-5xl">
             Case studies
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70 md:text-lg">

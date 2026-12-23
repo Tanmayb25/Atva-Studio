@@ -67,7 +67,7 @@ export default function Header() {
         className="fixed top-0 left-0 z-50 w-full"
       >
         <div className="h-[5px] w-full bg-[#e24525]" />
-        <div className="bg-[#18242e] shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
+        <div className="border-b border-white/10 bg-[#000100] shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
           <div className="flex items-center justify-between px-4 py-3 sm:px-6">
             {/* Left: Logo */}
             <motion.a
@@ -88,7 +88,7 @@ export default function Header() {
                 className="h-16 w-auto"
                 priority
               />
-              <span className="mt-1 w-full text-[10px] uppercase tracking-[0.2em] text-[#dfd3be] text-right">
+              <span className="mt-1 w-full text-[10px] uppercase tracking-[0.12em] text-[#dfd3be] text-right">
                 Built. Different.
               </span>
             </motion.a>
@@ -171,7 +171,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-[#18242e]/98 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 bg-[#000100]/98 backdrop-blur-xl md:hidden"
           >
             <motion.nav
               initial={{ opacity: 0, y: 20 }}

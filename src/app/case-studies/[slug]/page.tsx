@@ -121,10 +121,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
               }
             >
               <div>
-                <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-[#c7f003] uppercase">
+                <p className="mb-5 text-xs tracking-[0.08em] text-[#c7f003] uppercase">
                   {study.tags.join(" · ")}
                 </p>
-                <h1 className="text-3xl leading-tight font-bold tracking-tight md:text-5xl">
+                <h1 className="text-3xl leading-tight font-medium tracking-[-0.03em] md:text-5xl">
                   {study.h1}
                 </h1>
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
@@ -155,9 +155,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 {study.stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-[#dfd3be]/10 bg-[#1d2b37] p-5 md:p-6"
+                    className="rounded-2xl border border-[#dfd3be]/10 bg-[#0e0f0e] p-5 md:p-6"
                   >
-                    <dd className="text-3xl font-bold tracking-tight text-[#e24826] md:text-4xl">
+                    <dd className="text-3xl font-medium tracking-[-0.03em] text-[#e24826] md:text-4xl">
                       {stat.value}
                     </dd>
                     <dt className="mt-2 text-sm leading-snug text-white/70">{stat.label}</dt>
@@ -166,10 +166,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </dl>
             )}
 
-            <dl className="grid gap-x-8 gap-y-4 rounded-2xl bg-[#dfd3be] p-6 text-[#18242e] sm:grid-cols-2 md:p-8">
+            <dl className="grid gap-x-8 gap-y-4 rounded-2xl bg-[#dfd3be] p-6 text-[#000100] sm:grid-cols-2 md:p-8">
               {study.info.map((row) => (
                 <div key={row.label}>
-                  <dt className="text-xs font-semibold tracking-[0.15em] uppercase opacity-60">
+                  <dt className="text-xs tracking-[0.08em] uppercase opacity-60">
                     {row.label}
                   </dt>
                   <dd className="mt-1 text-sm font-medium md:text-base">
@@ -196,7 +196,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         {study.sections.map((section) => (
           <section key={section.heading} className="px-6 pb-16 md:pb-20">
             <div className="mx-auto max-w-6xl">
-              <h2 className="mb-8 text-2xl font-bold tracking-tight md:text-4xl">
+              <h2 className="mb-8 text-2xl font-medium tracking-[-0.03em] md:text-4xl">
                 {section.heading}
               </h2>
               <CaseStudyBlocks blocks={section.blocks} />
@@ -207,14 +207,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
         {/* CTA */}
         <section className="bg-[#000100] px-6 py-16 md:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl leading-tight font-bold tracking-tight text-[#dfd3be] md:text-4xl">
+            <h2 className="text-2xl leading-tight font-medium tracking-[-0.03em] text-[#dfd3be] md:text-4xl">
               {study.ctaTitle}
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#dfd3be]/75 md:text-lg">
               {study.ctaText}
             </p>
             <Link
-              href="/#contact"
+              href="/book"
               className="mt-8 inline-flex items-center rounded-full bg-[#e24826] px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#e24826]/85"
             >
               Book a free strategy call
@@ -226,7 +226,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <section className="px-6 py-16 md:py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">More case studies</h2>
+              <h2 className="text-2xl font-medium tracking-[-0.03em] md:text-3xl">More case studies</h2>
               <Link
                 href="/case-studies"
                 className="text-sm text-[#dfd3be] underline decoration-[#e24826] underline-offset-4 transition-colors hover:text-white"

@@ -34,13 +34,13 @@ function PhoneIllustration({ className }: { className?: string }) {
       aria-label="Illustration of a retro corded telephone"
     >
       {/* coiled cord, drawn first so the handset sits on top of it */}
-      <path d={CORD_PATH} fill="none" stroke="#18242e" strokeWidth={7} strokeLinecap="round" />
+      <path d={CORD_PATH} fill="none" stroke="#000100" strokeWidth={7} strokeLinecap="round" />
 
       {/* base unit */}
-      <rect x={40} y={170} width={220} height={100} rx={18} fill="#dfd3be" stroke="#18242e" strokeWidth={6} />
+      <rect x={40} y={170} width={220} height={100} rx={18} fill="#dfd3be" stroke="#000100" strokeWidth={6} />
 
       {/* mini LED readout on the base */}
-      <rect x={64} y={190} width={172} height={24} rx={5} fill="#18242e" />
+      <rect x={64} y={190} width={172} height={24} rx={5} fill="#000100" />
       <rect x={74} y={198} width={14} height={8} rx={1} fill="#c7f003" />
       <rect x={94} y={198} width={14} height={8} rx={1} fill="#c7f003" />
       <rect x={114} y={198} width={14} height={8} rx={1} fill="#c7f003" opacity={0.45} />
@@ -58,7 +58,7 @@ function PhoneIllustration({ className }: { className?: string }) {
             height={11}
             rx={4}
             fill={KEYPAD_FILLS[i % 2]}
-            stroke="#18242e"
+            stroke="#000100"
             strokeWidth={2}
           />
         );
@@ -66,11 +66,11 @@ function PhoneIllustration({ className }: { className?: string }) {
 
       {/* handset, tilted as if just lifted off the hook */}
       <g transform="rotate(25 150 110)">
-        <rect x={70} y={90} width={64} height={40} rx={20} fill="#dfd3be" stroke="#18242e" strokeWidth={6} />
-        <rect x={128} y={102} width={76} height={16} rx={8} fill="#dfd3be" stroke="#18242e" strokeWidth={6} />
-        <rect x={196} y={90} width={64} height={40} rx={20} fill="#dfd3be" stroke="#18242e" strokeWidth={6} />
-        <circle cx={102} cy={110} r={9} fill="#e24826" stroke="#18242e" strokeWidth={3} />
-        <circle cx={228} cy={110} r={9} fill="#e24826" stroke="#18242e" strokeWidth={3} />
+        <rect x={70} y={90} width={64} height={40} rx={20} fill="#dfd3be" stroke="#000100" strokeWidth={6} />
+        <rect x={128} y={102} width={76} height={16} rx={8} fill="#dfd3be" stroke="#000100" strokeWidth={6} />
+        <rect x={196} y={90} width={64} height={40} rx={20} fill="#dfd3be" stroke="#000100" strokeWidth={6} />
+        <circle cx={102} cy={110} r={9} fill="#e24826" stroke="#000100" strokeWidth={3} />
+        <circle cx={228} cy={110} r={9} fill="#e24826" stroke="#000100" strokeWidth={3} />
       </g>
     </svg>
   );
@@ -98,7 +98,7 @@ export default function TelephonePopArt() {
       <div className="bg-halftone absolute inset-0 opacity-35" aria-hidden />
       {/* vignette so the art settles into the card's corners */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#18242e]/35 via-transparent to-[#18242e]/10"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000100]/35 via-transparent to-[#000100]/10"
         aria-hidden
       />
 
@@ -108,7 +108,7 @@ export default function TelephonePopArt() {
       <Starburst className="absolute top-10 right-10 h-6 w-6 text-white/80 md:top-14 md:right-16 md:h-8 md:w-8" />
 
       {/* speech bubble */}
-      <div className="absolute bottom-8 left-6 -rotate-6 rounded-2xl rounded-bl-sm border-[3px] border-[#18242e] bg-[#dfd3be] px-4 py-2 text-xs font-bold tracking-wide text-[#18242e] uppercase shadow-lg md:bottom-10 md:left-10 md:text-sm">
+      <div className="absolute bottom-8 left-6 -rotate-6 rounded-2xl rounded-bl-sm border-[3px] border-[#000100] bg-[#dfd3be] px-4 py-2 text-xs font-bold tracking-wide text-[#000100] uppercase shadow-lg md:bottom-10 md:left-10 md:text-sm">
         Ring Ring!
       </div>
 

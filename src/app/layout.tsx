@@ -1,37 +1,15 @@
 import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Hanken_Grotesk } from "next/font/google";
 
 import CursorProvider from "@/components/cursor/CursorProvider";
-import LoadingScreen from "@/components/LoadingScreen";
 import { SITE_ICON_SRC } from "@/constants/brand";
 import "./globals.css";
 
-const neueMachina = localFont({
-  src: [
-    {
-      path: "../../public/fonts/NeueMachina-Regular.woff",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/NeueMachina-Medium.woff",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/NeueMachina-Bold.woff",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-neue-machina",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+/** The one site font, in every weight from 100 to 900 plus italics. */
+const siteFont = Hanken_Grotesk({
+  variable: "--font-site",
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -53,10 +31,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${neueMachina.variable} ${geistMono.variable} antialiased`}
+        className={`${siteFont.variable} antialiased`}
         suppressHydrationWarning={true}
       >
-        <LoadingScreen />
         <CursorProvider>{children}</CursorProvider>
       </body>
     </html>

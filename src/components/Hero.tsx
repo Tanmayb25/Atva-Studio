@@ -18,7 +18,7 @@ import { useTypewriter } from "@/hooks/useTypewriter";
 // physically smaller screen. Scaling continuously with vw keeps the
 // laptop-width range visibly smaller than the wide-desktop cap instead
 // of both inheriting the same jump.
-const HEADLINE_CLASS = "text-[clamp(1.5rem,1rem+3.2vw,4.5rem)] font-bold leading-tight text-white";
+const HEADLINE_CLASS = "text-[clamp(1.5rem,1rem+3.2vw,4.5rem)] font-medium tracking-[-0.03em] leading-tight text-white";
 const SUBHEADING_CLASS =
   "mt-4 max-w-2xl text-[clamp(1rem,0.75rem+0.6vw,1.5rem)] text-white/70";
 const CTA_WRAPPER_CLASS = "mt-10";
@@ -273,7 +273,7 @@ export default function Hero() {
   const slide = HERO_SLIDES[activeIndex];
 
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-[#18242e]">
+    <section className="relative flex min-h-screen items-center overflow-hidden bg-[#000100]">
       {/* Background video */}
       <video
         ref={videoRef}
@@ -291,7 +291,7 @@ export default function Hero() {
       {/* Dark gradient overlay — keeps headline/subheading/CTA legible over the video */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#18242e] via-[#18242e]/85 to-[#18242e]/50"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#000100] via-[#000100]/85 to-[#000100]/50"
       />
 
       {/* Static glow accents — does not change between slides */}

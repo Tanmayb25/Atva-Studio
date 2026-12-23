@@ -20,14 +20,14 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="w-full md:w-1/2"
         >
-          <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#c7f003] uppercase">
+          <p className="mb-4 text-xs tracking-[0.08em] text-[#c7f003] uppercase">
             Pillars
           </p>
-          <h2 className="text-3xl leading-tight font-bold tracking-tight text-white md:text-5xl">
+          <h2 className="text-3xl leading-tight font-medium tracking-[-0.03em] text-white md:text-5xl">
             YES, WE DO{" "}
             
           </h2>
-          <h2 className="text-3xl leading-tight font-bold tracking-tight text-[#FF5733] md:text-5xl">
+          <h2 className="text-3xl leading-tight font-medium tracking-[-0.03em] text-[#FF5733] md:text-5xl">
             ALL FOUR.
             
           </h2>

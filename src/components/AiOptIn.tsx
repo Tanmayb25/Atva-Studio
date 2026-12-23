@@ -15,13 +15,13 @@ const CREATIVE_SIZE_CLASS =
   "pointer-events-none absolute z-0 top-1/2 w-[clamp(120px,min(24vw,38vh),360px)] -translate-y-1/2 select-none";
 
 const BUTTON_BASE_CLASS =
-  "block w-full rounded-lg px-6 py-4 text-center text-lg font-bold text-[#18242e] shadow-[0_8px_0_0_rgba(0,0,0,0.25)] transition-colors duration-200 sm:px-8 sm:py-6 sm:text-2xl";
+  "block w-full rounded-lg px-6 py-4 text-center text-lg font-medium tracking-[-0.03em] text-[#000100] shadow-[0_8px_0_0_rgba(0,0,0,0.25)] transition-colors duration-200 sm:px-8 sm:py-6 sm:text-2xl";
 
 export default function AiOptIn() {
   const reduceMotion = !!useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[#18242e] py-24 md:flex md:max-h-[80vh] md:items-center md:justify-center md:py-16">
+    <section className="relative overflow-hidden bg-[#000100] py-24 md:flex md:max-h-[80vh] md:items-center md:justify-center md:py-16">
       {/* Background — two copies of the same creative, each spinning slowly about its own center. */}
       <div aria-hidden className={`${CREATIVE_SIZE_CLASS} -left-10`}>
         <motion.div
@@ -65,7 +65,7 @@ export default function AiOptIn() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="max-w-4xl text-3xl font-bold leading-tight text-[#c6e641] md:text-5xl lg:text-6xl"
+          className="max-w-4xl text-3xl font-medium tracking-[-0.03em] leading-tight text-[#c6e641] md:text-5xl lg:text-6xl"
         >
           Do you like using AI to generate your Brand&apos;s content?
         </motion.h2>
