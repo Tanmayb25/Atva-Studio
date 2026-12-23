@@ -1,4 +1,7 @@
+"use client";
+
 import { CONTACT_EMAIL, EMAIL_HREF, WHATSAPP_HREF } from "@/data/booking";
+import { trackMeta } from "@/lib/metaPixel";
 import { cn } from "@/lib/utils";
 
 const LINK_CLASS =
@@ -18,7 +21,13 @@ const ICON = {
 export default function ContactLinks({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col gap-2 sm:flex-row sm:flex-wrap", className)}>
-      <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+      <a
+        href={WHATSAPP_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={LINK_CLASS}
+        onClick={() => trackMeta("Contact", { content_name: "WhatsApp" })}
+      >
         <svg {...ICON}>
           <path d="M3 21l1.7-5A9 9 0 1 1 8.2 19.4z" />
           <path d="M9 8.2c-.6 3.6 3.200 7.400 6.800 6.800l.4-1.900-2.100-1-1 1c-1-.5-1.800-1.300-2.300-2.300l1-1-1-2.100z" />
@@ -26,7 +35,11 @@ export default function ContactLinks({ className }: { className?: string }) {
         WhatsApp us
       </a>
       {/* The address stays visible so it can be copied when no mail app is set up */}
-      <a href={EMAIL_HREF} className={LINK_CLASS}>
+      <a
+        href={EMAIL_HREF}
+        className={LINK_CLASS}
+        onClick={() => trackMeta("Contact", { content_name: "Email" })}
+      >
         <svg {...ICON}>
           <path d="M3 5.500h18v13H3z" />
           <path d="M3.500 6.500l8.500 6.500 8.500-6.500" />

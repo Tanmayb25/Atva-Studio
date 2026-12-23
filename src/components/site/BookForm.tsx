@@ -7,6 +7,7 @@ import { CtaButton, CtaLink } from "@/components/site/Cta";
 import { EASE_OUT } from "@/components/site/motion";
 import { WEB3FORMS_ACCESS_KEY } from "@/constants/app";
 import { BUDGETS, NEEDS, TIMES } from "@/data/booking";
+import { trackMeta } from "@/lib/metaPixel";
 import { cn } from "@/lib/utils";
 
 const LABEL_CLASS = "block text-[13px] text-white/70";
@@ -136,6 +137,7 @@ export default function BookForm({ onProgress }: { onProgress: (progress: number
       if (!res.ok || !data?.success) throw new Error(data?.message || "That didn't send. Please try again.");
       moved.current = true;
       setStatus("sent");
+      trackMeta("Lead", { content_name: "Call request" });
     } catch (err) {
       setError(
         err instanceof TypeError

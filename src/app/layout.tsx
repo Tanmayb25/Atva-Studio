@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 
 import CursorProvider from "@/components/cursor/CursorProvider";
+import MetaPixel from "@/components/MetaPixel";
 import { SITE_ICON_SRC } from "@/constants/brand";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({
         suppressHydrationWarning={true}
       >
         <CursorProvider>{children}</CursorProvider>
+        <MetaPixel />
       </body>
     </html>
   );
