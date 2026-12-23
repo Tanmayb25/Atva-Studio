@@ -7,7 +7,7 @@ import { CtaButton, CtaLink } from "@/components/site/Cta";
 import { EASE_OUT } from "@/components/site/motion";
 import { WEB3FORMS_ACCESS_KEY } from "@/constants/app";
 import { BUDGETS, NEEDS, TIMES } from "@/data/booking";
-import { trackMeta } from "@/lib/metaPixel";
+import { trackMeta, trackMetaClick } from "@/lib/metaPixel";
 import { cn } from "@/lib/utils";
 
 const LABEL_CLASS = "block text-[13px] text-white/70";
@@ -103,6 +103,7 @@ export default function BookForm({ onProgress }: { onProgress: (progress: number
     moved.current = true;
     setError(null);
     setStep(next);
+    if (next > step) trackMetaClick(`BookingStep${next + 1}`);
   };
   const toggleNeed = (need: string) =>
     setNeeds((now) => (now.includes(need) ? now.filter((n) => n !== need) : [...now, need]));
