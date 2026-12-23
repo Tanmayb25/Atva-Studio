@@ -4,8 +4,8 @@ import Link from "next/link";
 import { CtaLink } from "@/components/site/Cta";
 import { SITE_LOGO_ALT, SITE_LOGO_SRC } from "@/constants/brand";
 
-/** Header for the case study pages. Matches the main site's top bar; Close returns to Clients. */
-export default function CaseStudyHeader() {
+/** Header for the case study and privacy pages. Matches the main site's top bar. */
+export default function CaseStudyHeader({ closeHref = "/clients" }: { closeHref?: string }) {
   return (
     <header className="sticky top-0 z-50 flex h-20 items-center justify-between border-b border-white/10 bg-background/90 px-5 backdrop-blur-md md:px-10">
       <Link href="/" aria-label="atva, home">
@@ -21,7 +21,7 @@ export default function CaseStudyHeader() {
       </Link>
       <div className="flex items-center gap-2">
         <CtaLink href="/book" label="Book a call" size="sm" />
-        <CtaLink href="/clients" label="Close" variant="ghost" size="sm" />
+        <CtaLink href={closeHref} label="Close" variant="ghost" size="sm" />
       </div>
     </header>
   );

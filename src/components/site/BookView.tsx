@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 import FAQ from "@/components/FAQ";
@@ -169,14 +170,19 @@ export default function BookView() {
 
       <footer className="mx-auto flex max-w-7xl items-center justify-between border-t border-white/15 px-5 pt-6 pb-8 text-[13px] text-white/65 md:px-10">
         <p>&copy; 2026 atva</p>
-        <a
-          href="https://www.instagram.com/atva.studio"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors hover:text-white"
-        >
-          Instagram
-        </a>
+        <div className="flex gap-6">
+          <Link href="/privacy" className="transition-colors hover:text-white">
+            Privacy
+          </Link>
+          <a
+            href="https://www.instagram.com/atva.studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-white"
+          >
+            Instagram
+          </a>
+        </div>
       </footer>
     </div>
   );
