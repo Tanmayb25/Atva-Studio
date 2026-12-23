@@ -88,7 +88,7 @@ export default function CaseStudyBlocks({ blocks }: { blocks: CaseStudyBlock[] }
                 {block.items.map((card) => (
                   <div
                     key={card.title}
-                    className="rounded-2xl border border-[#dfd3be]/10 bg-[#1d2b37] p-6"
+                    className="rounded-2xl border border-[#dfd3be]/10 bg-[#0e0f0e] p-6"
                   >
                     <h4 className="mb-3 text-base font-semibold text-white md:text-lg">{card.title}</h4>
                     <p className="text-sm leading-relaxed text-white/70 md:text-base">{card.text}</p>

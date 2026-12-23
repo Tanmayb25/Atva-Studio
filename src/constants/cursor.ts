@@ -17,7 +17,7 @@ export const CURSOR_CONFIG = {
    * growing on hover is a pure transform — never a width/height change — and always stays
    * centered on the cursor point.
    */
-  balloonSize: 64,
+  balloonSize: 28,
   /** Stacking above every other fixed element on the site (header's max is z-50). */
   zIndex: 9999,
 } as const;

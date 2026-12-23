@@ -7,7 +7,7 @@ import TelephonePopArt from "@/components/TelephonePopArt";
 import { WEB3FORMS_ACCESS_KEY } from "@/constants/app";
 
 const FIELD_CLASS =
-  "w-full px-4 py-3 rounded-xl bg-[#18242e] border border-[#dfd3be]/15 text-white placeholder-white/40 focus:outline-none focus:border-[#e24826] transition-colors";
+  "w-full px-4 py-3 rounded-xl bg-[#000100] border border-[#dfd3be]/15 text-white placeholder-white/40 focus:outline-none focus:border-[#e24826] transition-colors";
 const LABEL_CLASS = "block text-sm text-[#dfd3be]/80 mb-2";
 
 export default function Contact() {
@@ -82,14 +82,14 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="grid overflow-hidden rounded-[2rem] border border-[#dfd3be]/10 bg-[#1d2b37] shadow-2xl shadow-black/40 md:rounded-[2.5rem] lg:grid-cols-2"
+          className="grid overflow-hidden rounded-[2rem] border border-[#dfd3be]/10 bg-[#0e0f0e] shadow-2xl shadow-black/40 md:rounded-[2.5rem] lg:grid-cols-2"
         >
           {/* Left — copy + form */}
           <div className="px-6 py-12 sm:px-10 sm:py-14 md:px-12 md:py-16">
-            <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#c7f003] uppercase">
+            <p className="mb-4 text-xs tracking-[0.08em] text-[#c7f003] uppercase">
               Get In Touch
             </p>
-            <h2 className="text-3xl leading-tight font-bold tracking-tight text-white md:text-5xl">
+            <h2 className="text-3xl leading-tight font-medium tracking-[-0.03em] text-white md:text-5xl">
               It's
               <br />
               <span className="text-[#e24826]">Toll Free!</span>
@@ -108,7 +108,7 @@ export default function Contact() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.35 }}
-                    className="relative overflow-hidden rounded-2xl border-4 border-[#0d1319] bg-[#0d1319] p-8"
+                    className="relative overflow-hidden rounded-2xl border-4 border-[#050605] bg-[#050605] p-8"
                   >
                     {/* scanlines */}
                     <div
@@ -119,8 +119,8 @@ export default function Contact() {
                       }}
                       aria-hidden
                     />
-                    <div className="relative font-mono text-[#c7f003]">
-                      <p className="flex items-center gap-2 text-xs tracking-[0.3em] uppercase opacity-70">
+                    <div className="relative text-[#c7f003]">
+                      <p className="flex items-center gap-2 text-xs tracking-[0.08em] uppercase opacity-70">
                         <span className="h-2 w-2 animate-pulse rounded-full bg-[#c7f003]" />
                         Transmission received
                       </p>
@@ -135,7 +135,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={() => setSubmitSuccess(null)}
-                      className="relative mt-8 rounded-full border border-[#c7f003]/40 px-5 py-2 font-mono text-xs tracking-[0.2em] text-[#c7f003] uppercase transition-colors hover:bg-[#c7f003]/10"
+                      className="relative mt-8 rounded-full border border-[#c7f003]/40 px-5 py-2 text-xs tracking-[0.08em] text-[#c7f003] uppercase transition-colors hover:bg-[#c7f003]/10"
                     >
                       Send another message →
                     </button>

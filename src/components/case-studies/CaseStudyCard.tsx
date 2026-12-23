@@ -8,9 +8,9 @@ export default function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
     <Link
       href={`/case-studies/${study.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#dfd3be]/10 bg-[#1d2b37] shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#e24826]/40 hover:shadow-xl hover:shadow-black/40"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#dfd3be]/10 bg-[#0e0f0e] shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#e24826]/40 hover:shadow-xl hover:shadow-black/40"
     >
-      <div className="relative aspect-video overflow-hidden bg-[#18242e]">
+      <div className="relative aspect-video overflow-hidden bg-[#000100]">
         {study.hero ? (
           <Image
             src={study.hero.src}
@@ -20,14 +20,14 @@ export default function CaseStudyCard({ study }: { study: CaseStudy }) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#22323f] to-[#18242e] p-6 text-center">
-            <span className="text-2xl font-bold tracking-tight text-[#dfd3be]/80">{study.name}</span>
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1a1b1a] to-[#000100] p-6 text-center">
+            <span className="text-2xl font-medium tracking-[-0.03em] text-[#dfd3be]/80">{study.name}</span>
           </div>
         )}
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-[#c7f003] uppercase">
+        <p className="mb-2 text-xs tracking-[0.08em] text-[#c7f003] uppercase">
           {study.category}
         </p>
         <h3 className="mb-2 text-lg font-semibold text-white transition-colors group-hover:text-[#e24826]">

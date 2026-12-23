@@ -59,7 +59,7 @@ export default function LoadingScreen() {
   return (
     <div
       aria-hidden={fadingOut}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#18242e] transition-opacity duration-500 ease-out"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#000100] transition-opacity duration-500 ease-out"
       style={{ opacity: fadingOut ? 0 : 1 }}
     >
       <GooeyLoader

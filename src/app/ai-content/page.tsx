@@ -61,7 +61,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 function VideoThumbnail({ caption }: { caption: string }) {
   return (
     <div className="mx-auto mt-12 w-full max-w-xl">
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#242424] to-[#0f1620] shadow-lg shadow-black/40">
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-gradient-to-br from-[#242424] to-[#0a0a0a] shadow-lg shadow-black/40">
         {/* Play button */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="flex h-16 w-20 items-center justify-center rounded-xl bg-[#e24826]/90 shadow-lg">
@@ -91,7 +91,7 @@ export default async function AiContentPage({ searchParams }: PageProps) {
   const { headline, body } = CONTENT[resolveStance(stance)];
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[#18242e] px-6 py-24 text-white">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[#000100] px-6 py-24 text-white">
       <div className="w-full max-w-xl text-center">
         <Link
           href="/"
@@ -115,7 +115,7 @@ export default async function AiContentPage({ searchParams }: PageProps) {
           Back to atva
         </Link>
 
-        <h1 className="mt-8 text-2xl font-bold leading-tight text-[#c6e641] md:text-4xl">
+        <h1 className="mt-8 text-2xl font-medium tracking-[-0.03em] leading-tight text-[#c6e641] md:text-4xl">
           {headline}
         </h1>
 

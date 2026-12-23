@@ -3,60 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 
-type PricingTier = {
-  id: string;
-  name: string;
-  tagline: string;
-  description: string;
-  features: string[];
-  bestFor: string;
-};
-
-const TIERS: PricingTier[] = [
-  {
-    id: "project",
-    name: "Project",
-    tagline: "For brands that need one specific thing done right.",
-    description:
-      "We scope it, build it, and deliver it - clean and on time.",
-    features: [
-      "Website design & dev",
-      "Brand Identity",
-      "Campaign setup",
-      "Creative assets",
-    ],
-    bestFor: "Best for brands starting out or solving one specific problem.",
-  },
-  {
-    id: "retainer",
-    name: "Retainer",
-    tagline: "For brands that need a consistent team every month.",
-    description:
-      "We show up every month, execute consistently, and report everything - no surprises",
-    features: [
-      "Social Media",
-      "Performance Marketing",
-      "Content",
-      "SEO",
-      "Email Marketing",
-    ],
-    bestFor: "Best for growing brands ready to scale with accountability.",
-  },
-  {
-    id: "partner",
-    name: "Partner",
-    tagline: "For brands playing the long game.",
-    description:
-      "We don't just execute - we become part of how your brand grows, thinks, and scales.",
-    features: [
-      "Full-funnel strategy",
-      "Embedded team",
-      "Consulting",
-      "Monthly Reviews",
-    ],
-    bestFor: "Best for ambitious brands that want a team as invested as they are.",
-  },
-];
+import { TIERS, type PricingTier } from "@/data/tiers";
 
 function scrollToContact() {
   const el = document.querySelector("#contact");
@@ -71,12 +18,12 @@ function scrollToContact() {
  */
 function PricingOpenPanelContent({ tier, index }: { tier: PricingTier; index: number }) {
   return (
-    <div className="flex h-full w-full flex-col bg-[#18242e] px-6 py-8 md:px-10 md:py-10">
+    <div className="flex h-full w-full flex-col bg-[#000100] px-6 py-8 md:px-10 md:py-10">
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="text-2xl font-bold tracking-[0.08em] text-[#e24826] uppercase md:text-3xl">
           {tier.name}
         </h3>
-        <span className="text-xs font-semibold tracking-[0.2em] text-[#dfd3be]/50">
+        <span className="text-xs tracking-[0.08em] text-[#dfd3be]/50">
           0{index + 1}
         </span>
       </div>
@@ -98,7 +45,7 @@ function PricingOpenPanelContent({ tier, index }: { tier: PricingTier; index: nu
       </ul>
 
       <div className="mt-auto pt-8">
-        <p className="mb-4 text-xs tracking-[0.15em] text-[#dfd3be]/50 uppercase">
+        <p className="mb-4 text-xs tracking-[0.08em] text-[#dfd3be]/50 uppercase">
           {tier.bestFor}
         </p>
         <span
@@ -118,7 +65,7 @@ function PricingOpenPanelContent({ tier, index }: { tier: PricingTier; index: nu
           className="group inline-flex items-stretch border border-[#dfd3be] text-sm text-white"
         >
           <span className="flex items-center px-6 py-3">Let&apos;s talk</span>
-          <span className="flex items-center justify-center border-l border-[#dfd3be] px-4 text-[#e24826] transition-colors duration-200 group-hover:bg-[#e24826] group-hover:text-[#18242e]">
+          <span className="flex items-center justify-center border-l border-[#dfd3be] px-4 text-[#e24826] transition-colors duration-200 group-hover:bg-[#e24826] group-hover:text-[#000100]">
             →
           </span>
         </span>
@@ -146,10 +93,10 @@ export default function Pricing() {
           transition={{ duration: 0.6 }}
           className="mb-14 max-w-2xl md:mb-20"
         >
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#c7f003]">
+          <p className="mb-4 text-xs uppercase tracking-[0.08em] text-[#c7f003]">
             Every Engagement Is Built Around Your Brand.
           </p>
-          <h2 className="text-3xl leading-tight font-bold tracking-tight text-white md:text-5xl">
+          <h2 className="text-3xl leading-tight font-medium tracking-[-0.03em] text-white md:text-5xl">
             Not a Package.
           </h2>
           <p className="mt-6 text-sm leading-relaxed text-[#dfd3be] md:text-base">
@@ -199,7 +146,7 @@ export default function Pricing() {
           </div>
 
           {/* Real, interactive row — overlaid on the sizer, inheriting its height. */}
-          <div className="absolute inset-0 flex w-full gap-[3px] overflow-hidden rounded-2xl bg-[#18242e]">
+          <div className="absolute inset-0 flex w-full gap-[3px] overflow-hidden rounded-2xl bg-[#000100]">
             {TIERS.map((tier, index) => {
               const isOpen = tier.id === openId;
               return (
@@ -216,7 +163,7 @@ export default function Pricing() {
                     isOpen
                       ? "flex-[7] min-w-[180px] sm:min-w-[260px]"
                       : "min-w-8 flex-1 cursor-pointer sm:min-w-16 md:min-w-20",
-                    "focus-visible:ring-2 focus-visible:ring-[#e24826] focus-visible:ring-offset-2 focus-visible:ring-offset-[#18242e]",
+                    "focus-visible:ring-2 focus-visible:ring-[#e24826] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000100]",
                   ].join(" ")}
                 >
                   {/* Closed state — vertical spine label */}
@@ -226,13 +173,13 @@ export default function Pricing() {
                       isOpen ? "pointer-events-none opacity-0" : "opacity-100 hover:brightness-110",
                     ].join(" ")}
                   >
-                    <span className="text-xs font-semibold tracking-[0.2em] text-[#18242e]/60">
+                    <span className="text-xs tracking-[0.08em] text-[#000100]/60">
                       0{index + 1}
                     </span>
-                    <span className="rotate-180 text-base font-bold tracking-[0.3em] whitespace-nowrap text-[#18242e] uppercase [writing-mode:vertical-rl] md:text-lg">
+                    <span className="rotate-180 text-base font-bold tracking-[0.08em] whitespace-nowrap text-[#000100] uppercase [writing-mode:vertical-rl] md:text-lg">
                       {tier.name}
                     </span>
-                    <span aria-hidden className="text-lg leading-none text-[#18242e]/60">
+                    <span aria-hidden className="text-lg leading-none text-[#000100]/60">
                       +
                     </span>
                   </div>

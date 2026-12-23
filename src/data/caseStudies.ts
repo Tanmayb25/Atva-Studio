@@ -3,7 +3,7 @@
  * /case-studies/[slug] (see src/app/case-studies/[slug]/page.tsx) and a card
  * in the Work section + the /case-studies listing.
  *
- * Copy for the Sugar-Free Snack, Ice Cream and Ruskin Chemipharm studies comes
+ * Copy for the Kianara, Ice Cream and Ruskin Chemipharm studies comes
  * from the ATVA case study docs. The Helios, BraceLab and Brookhaven studies
  * reuse the text that previously lived in Work.tsx, unchanged.
  */
@@ -128,10 +128,10 @@ export const caseStudies: CaseStudy[] = [
       "How ATVA built a website, brochure, booth banners and full print kit for Ruskin Chemipharm, a global pharma API sourcing partner since 1984.",
     ogTitle: "Ruskin Chemipharm x ATVA: Website, Branding & Print",
     hero: {
-      src: `${RUSKIN}/registered-products-flyer.png`,
-      alt: "Ruskin Chemipharm registered products flyer designed by ATVA",
-      width: 3456,
-      height: 2304,
+      src: `${RUSKIN}/cover.jpg`,
+      alt: "Magenta pipette filling rows of glass vials in a laboratory",
+      width: 1600,
+      height: 1066,
     },
     stats: [
       { value: "7", label: "Brand deliverables, one visual system" },
@@ -209,6 +209,16 @@ export const caseStudies: CaseStudy[] = [
             text: "A four-fold brochure and a flyer that the sales team can hand over or send as a PDF. Both carry the same categories, credentials and look as the website, so a buyer meeting Ruskin offline sees the same brand they found online.",
           },
           {
+            type: "image",
+            image: {
+              src: `${RUSKIN}/registered-products-flyer.png`,
+              alt: "Ruskin Chemipharm registered products flyer designed by ATVA",
+              width: 3456,
+              height: 2304,
+              caption: "Registered products flyer",
+            },
+          },
+          {
             type: "images",
             images: [
               {
@@ -280,24 +290,24 @@ export const caseStudies: CaseStudy[] = [
     datePublished: "2026-12-01",
   },
 
-  /* ---------------------- Sugar-free snack brand ---------------------- */
+  /* ---------------------- Kianara ---------------------- */
   {
     slug: "sugar-free-snack-brand-meta-ads",
-    name: "Sugar-Free Snack Brand",
+    name: "Kianara",
     category: "Performance Marketing",
     tags: ["Performance Marketing", "Meta Ads", "D2C Food", "Diwali 2026"],
-    h1: "How a Sugar-Free Snack Brand Found Its First Paid Audience During Diwali",
+    h1: "How Kianara Found Its First Paid Audience During Diwali",
     summary:
       "A first-ever Meta ads launch over Diwali: ₹65 blended CPM, ₹0.60 per landing page view and 248 add to carts.",
     intro:
-      "A Mumbai-based sugar-free snack brand had grown almost entirely on word of mouth. Diwali was the moment to reach people who had never heard of them. As their performance marketing agency, we launched the brand on Meta ads for the first time and turned the festive season into a warm audience of real hamper shoppers, at a blended CPM of ₹65.",
-    metaTitle: "Meta Ads Case Study: Sugar-Free Snack Brand | ATVA Studio",
+      "Kianara, a Mumbai-based snack brand with no added sugar, had grown almost entirely on word of mouth. Diwali was the moment to reach people who had never heard of them. As their performance marketing agency, we launched the brand on Meta ads for the first time and turned the festive season into a warm audience of real hamper shoppers, at a blended CPM of ₹65.",
+    metaTitle: "Kianara: Meta Ads Case Study | ATVA Studio",
     metaDescription:
-      "How ATVA launched a Mumbai-based sugar-free snack brand on Meta ads over Diwali: ₹65 CPM, ₹0.60 per landing page view and 248 add to carts.",
-    ogTitle: "Meta Ads Case Study: Sugar-Free Snack Brand x ATVA",
+      "How ATVA launched Kianara, a Mumbai snack brand with no added sugar, on Meta ads over Diwali: ₹65 CPM, ₹0.60 per landing page view and 248 add to carts.",
+    ogTitle: "Kianara x ATVA: Meta Ads Case Study",
     hero: {
-      src: `${SNACK}/results-hero.webp`,
-      alt: "Meta ads results for a sugar-free snack brand: 248 add to carts at ₹20 each",
+      src: `${SNACK}/kianara-results-hero.webp`,
+      alt: "Meta ads results for Kianara: 248 add to carts at ₹20 each",
       width: 2400,
       height: 1260,
     },
@@ -309,10 +319,11 @@ export const caseStudies: CaseStudy[] = [
       { value: "248 at ₹20", label: "Add to carts, cost per add to cart" },
     ],
     info: [
-      { label: "Client", value: "Mumbai-based sugar-free snack brand (name kept private)" },
-      { label: "Category", value: "Sugar-free snacks and gifting hampers (D2C)" },
+      { label: "Client", value: "Kianara, Mumbai" },
+      { label: "Category", value: "No-added-sugar snacks and gifting hampers (D2C)" },
       { label: "Channels", value: "Facebook and Instagram (Meta ads)" },
       { label: "Timeline", value: "30 days, October to November 2026" },
+      { label: "Live site", value: "kianara.com", href: "https://kianara.com/" },
       {
         label: "Services",
         value:
@@ -381,7 +392,7 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "image",
             image: {
-              src: `${SNACK}/meta-ads-funnel.webp`,
+              src: `${SNACK}/kianara-meta-ads-funnel.webp`,
               alt: "Meta ads funnel from 2.25 lakh impressions to 248 add to carts in 30 days",
               width: 3200,
               height: 2000,
@@ -412,7 +423,7 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "image",
             image: {
-              src: `${SNACK}/cpm-by-campaign.webp`,
+              src: `${SNACK}/kianara-cpm-by-campaign.webp`,
               alt: "CPM by campaign, from ₹20 on the traffic campaign to ₹292 on the AI reel sales campaign",
               width: 3200,
               height: 1800,
@@ -614,7 +625,12 @@ export const caseStudies: CaseStudy[] = [
     metaDescription:
       "How ATVA built a lead-qualifying website with a financial assessment quiz, SIP calculator and blog for Helios Investments, a new advisory firm.",
     ogTitle: "Helios Investments x ATVA: Brand Website",
-    hero: { src: "/work_helios.png", alt: "Helios Investments website designed by ATVA", width: 1893, height: 820 },
+    hero: {
+      src: "/case-studies/helios-investments-brand-website/growth-chart.jpg",
+      alt: "Trading screen with several investment growth lines climbing upwards",
+      width: 1920,
+      height: 1276,
+    },
     stats: [
       { value: "150+", label: "Qualified leads in the first quarter" },
       { value: "65%", label: "Increase in client conversion rate" },
@@ -637,7 +653,18 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: "The solution",
-        blocks: parseRichText(`Developed a full-featured website with the following components:
+        blocks: [
+          {
+            type: "image",
+            image: {
+              src: "/work_helios.png",
+              alt: "Helios Investments website designed by ATVA",
+              width: 1893,
+              height: 820,
+              caption: "The Helios Investments homepage",
+            },
+          },
+          ...parseRichText(`Developed a full-featured website with the following components:
 
 Lead Generation & Qualification
 • Interactive Financial Assessment Quiz: Custom questionnaire evaluating client needs, risk tolerance, and investment gaps
@@ -660,6 +687,7 @@ Technical Implementation
 • User Experience: Smooth interactions and intuitive navigation
 
 The solution provides Helios Investments with a scalable platform to attract, qualify, and convert leads while establishing their expertise in the financial advisory space.`),
+        ],
       },
       {
         heading: "The result",
@@ -689,6 +717,12 @@ The solution provides Helios Investments with a scalable platform to attract, qu
     metaDescription:
       "How ATVA audited BraceLab's email, SEO and social presence and delivered a 30-60-90 day go-to-market plan for the Push med Foot Brace FP launch.",
     ogTitle: "BraceLab x ATVA: Marketing Audit & Campaign Strategy",
+    hero: {
+      src: "/case-studies/bracelab-marketing-audit-campaign-strategy/cover.jpg",
+      alt: "Gymnast balancing on a wooden bar while wearing a BraceLab wrist brace",
+      width: 1600,
+      height: 1066,
+    },
     stats: [],
     info: [
       { label: "Client", value: "BraceLab" },
@@ -755,6 +789,12 @@ Measurement Framework
     metaDescription:
       "How ATVA ran email, paid media, social and creative for Brookhaven Market, lifting email open rates by 20% and click-through rates by 15%.",
     ogTitle: "Brookhaven Market x ATVA: Full-Funnel Growth Marketing",
+    hero: {
+      src: "/case-studies/brookhaven-market-full-funnel-growth-marketing/cover.jpg",
+      alt: "Produce aisle at Brookhaven Market with branded paper shopping bags in front",
+      width: 1600,
+      height: 1066,
+    },
     stats: [
       { value: "20%", label: "Increase in average email open rate" },
       { value: "15%", label: "Increase in email click-through rate" },

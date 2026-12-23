@@ -7,29 +7,28 @@ const faqs = [
   {
     question: "What kind of businesses do you work with?",
     answer:
-      "We work with startups, D2C brands, and founder-led businesses across India and the US. If you're building something ambitious and need a team that treats your growth like their own — we're the right fit.",
+      "We work with startups, D2C brands, and founder-led businesses across India and the US. If you're building something ambitious and need a team that treats your growth like their own, we're the right fit.",
   },
   {
     question: "What does the onboarding process look like?",
     answer:
-      "We start with a discovery call to understand your business, goals, and budget. From there we build a plan that makes sense for where you are and where you want to go — and once we're aligned, we get to work. Simple, fast, no unnecessary back and forth.",
+      "We start with a discovery call to understand your business, goals, and budget. From there we build a plan that makes sense for where you are and where you want to go. Once we're aligned, we get to work. Simple, fast, no unnecessary back and forth.",
   },
   {
     question: "Do we own everything you build for us?",
     answer:
-      "Absolutely. Every account, asset, file, and piece of content we create belongs to you. If we ever part ways, everything stays with you — no strings attached.",
+      "Absolutely. Every account, asset, file, and piece of content we create belongs to you. If we ever part ways, everything stays with you, no strings attached.",
   },
   {
-    question: " How do you charge — is it a fixed price or retainer?",
+    question: "How do you charge: fixed price or retainer?",
     answer:
-      "We work on monthly retainers for ongoing services and fixed project fees for one-time deliverables like branding or website design. Every engagement is scoped around your specific needs - book a discovery call and we'll tell you exactly what makes sense.",
+      "We work on monthly retainers for ongoing services and fixed project fees for one-time deliverables like branding or website design. Every engagement is scoped around your specific needs. Book a call and we'll tell you exactly what makes sense.",
   },
   {
     question: "There are hundreds of agencies out there. Why ATVA?",
     answer:
-      "Most agencies sell you individual services that never talk to each other. We look at your brand as a whole — and build a strategy where every piece works together. You also get a founder-led team that's as invested in your growth as you are. No account managers passing messages. Just people who care.",
+      "Most agencies sell you individual services that never talk to each other. We look at your brand as a whole and build a strategy where every piece works together. You also get a founder-led team that's as invested in your growth as you are. No account managers passing messages. Just people who care.",
   },
-  
 ];
 
 /** Thin plus that rotates into an "x" when its FAQ item is open. */
@@ -42,7 +41,7 @@ function PlusIcon({ open }: { open: boolean }) {
       aria-hidden
       animate={{ rotate: open ? 45 : 0 }}
       transition={{ duration: 0.25, ease: "easeInOut" }}
-      className="h-5 w-5 shrink-0 text-[#c7f003] md:h-6 md:w-6"
+      className="h-5 w-5 shrink-0 text-[#e24826] md:h-6 md:w-6"
     >
       <path
         d="M12 4V20M4 12H20"
@@ -62,7 +61,7 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="relative py-24 px-6 md:py-32">
+    <section id="faq" className="relative py-24 px-5 md:px-10 md:py-32">
       <div className="mx-auto w-full max-w-7xl">
         <div className="lg:flex lg:items-start lg:gap-16">
           {/* Left column — title + subtitle, ~30% on desktop */}
@@ -73,13 +72,11 @@ export default function FAQ() {
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-4xl font-bold leading-none tracking-tight text-white md:text-5xl">
+              <h2 className="text-4xl font-medium leading-none tracking-[-0.03em] text-white md:text-5xl">
                 FAQs
               </h2>
-              <p className="mt-5 text-lg leading-snug text-white md:text-xl">
-                get answers to your vision{" "}
-                <span className="font-semibold text-[#c7f003]">OR</span> our
-                services
+              <p className="mt-5 text-lg leading-snug text-white/75">
+                Quick answers before you book.
               </p>
             </motion.div>
           </div>
@@ -100,7 +97,7 @@ export default function FAQ() {
                     <button
                       onClick={() => toggleFAQ(index)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors hover:text-[#c7f003] md:py-7"
+                      className="flex w-full items-center justify-between gap-6 py-6 text-left transition-opacity hover:opacity-75 md:py-7"
                     >
                       <span className="text-base font-semibold text-white transition-colors md:text-lg">
                         {faq.question}

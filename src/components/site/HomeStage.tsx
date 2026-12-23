@@ -1,0 +1,128 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import BrandSymbol from "@/components/site/BrandSymbol";
+import ClientBand from "@/components/site/ClientBand";
+import { CtaLink } from "@/components/site/Cta";
+import HeroHeadline from "@/components/site/HeroHeadline";
+import LensReel from "@/components/site/LensReel";
+import { EASE_OUT } from "@/components/site/motion";
+
+/** Let the curtain finish covering the reel before pausing it. */
+const PAUSE_DELAY_MS = 1100;
+const VIDEO_BRIGHTNESS = 0.6;
+
+/** The first screen: showreel, headline, two ways in, and the client band. */
+export default function HomeStage({ active }: { active: boolean }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reduceMotion = useReducedMotion();
+  // Everything on top waits for the lens to open. Without motion there is no opening.
+  const [opened, setOpened] = useState(false);
+  const [ripple, setRipple] = useState(0);
+  const ready = opened || !!reduceMotion;
+  const handleOpen = useCallback(() => setOpened(true), []);
+  const sendRipple = useCallback(() => setRipple((count) => count + 1), []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (active && !reduceMotion) {
+      // Autoplay can be blocked by the browser. The poster stays up, so there is nothing to handle.
+      video.play().catch(() => {});
+      return;
+    }
+    const timer = setTimeout(() => video.pause(), reduceMotion ? 0 : PAUSE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [active, reduceMotion]);
+
+  const state = active && ready ? "shown" : "hidden";
+
+  return (
+    <main inert={!active} className="absolute inset-0 overflow-hidden">
+      <div aria-hidden className="absolute inset-0">
+        <video
+          ref={videoRef}
+          className="h-full w-full object-cover"
+          style={{ opacity: VIDEO_BRIGHTNESS }}
+          poster="/reel/poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        >
+          <source
+            src="/reel/reel-vertical.mp4"
+            type="video/mp4"
+            media="(max-width: 767px) and (orientation: portrait)"
+          />
+          <source src="/reel/reel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/reel/reel-1080.mp4" type="video/mp4" />
+        </video>
+        {!reduceMotion && (
+          <LensReel
+            video={videoRef}
+            active={active}
+            ripple={ripple}
+            brightness={VIDEO_BRIGHTNESS}
+            onOpen={handleOpen}
+          />
+        )}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,1,0,0.4),transparent_25%,transparent_65%,rgba(0,1,0,0.9))]" />
+        {/* Soft shade behind the words, so they stay readable over the busier shots */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_42%_at_50%_48%,rgba(0,1,0,0.68),rgba(0,1,0,0.45)_50%,transparent)]" />
+      </div>
+
+      {/* The symbol the lens opens from: plays once, when the site first loads */}
+      {!reduceMotion && (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
+          initial={{ opacity: 0, scale: 0.8, rotate: -40 }}
+          animate={
+            opened
+              ? { opacity: 0, scale: 2.6, rotate: 60, filter: "blur(14px)" }
+              : { opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" }
+          }
+          transition={{ duration: opened ? 0.9 : 0.5, ease: EASE_OUT }}
+        >
+          <BrandSymbol color="#e24826" className="w-20 md:w-24" />
+        </motion.div>
+      )}
+
+      <motion.div
+        initial="hidden"
+        animate={state}
+        className="absolute inset-0"
+      >
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 pb-10 text-center md:px-10">
+          <HeroHeadline playing={active && ready} still={!!reduceMotion} onChange={sendRipple} />
+
+          <motion.div
+            className="mt-8 flex w-full max-w-sm justify-center gap-2 sm:max-w-none sm:gap-3 md:mt-10"
+            variants={{
+              hidden: { opacity: 0, y: 12, transition: { duration: 0.25 } },
+              shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT, delay: 1.1 } },
+            }}
+          >
+            <CtaLink href="/book" label="Book a call" className="flex-1 sm:flex-none" />
+            <CtaLink href="/services" label="See services" variant="ghost" className="flex-1 sm:flex-none" />
+          </motion.div>
+        </div>
+
+        <motion.section
+          aria-label="Clients"
+          className="absolute inset-x-0 bottom-0"
+          variants={{
+            hidden: { opacity: 0, transition: { duration: 0.25 } },
+            shown: { opacity: 1, transition: { duration: 0.9, delay: 1.3 } },
+          }}
+        >
+          <ClientBand />
+        </motion.section>
+      </motion.div>
+    </main>
+  );
+}

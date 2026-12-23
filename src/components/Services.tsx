@@ -92,7 +92,7 @@ export default function Services() {
               transition={{ duration: 0.6 }}
               className="flex flex-row items-center justify-between gap-6 lg:block"
             >
-              <h2 className="text-4xl font-bold leading-[1.05] text-[#dfd3be] md:text-5xl">
+              <h2 className="text-4xl font-medium tracking-[-0.03em] leading-[1.05] text-[#dfd3be] md:text-5xl">
                 Our
                 <br />
                 Services
@@ -142,7 +142,7 @@ export default function Services() {
                       className={[
                         PILLAR_NAME_CLASS,
                         "text-lg leading-none transition-colors duration-300 md:text-xl lg:text-2xl",
-                        isOpen ? "text-[#18242e]" : "text-[#e24826]",
+                        isOpen ? "text-[#000100]" : "text-[#e24826]",
                       ].join(" ")}
                     >
                       {p.title}
@@ -158,14 +158,14 @@ export default function Services() {
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t-4 border-[#18242e] px-6 pb-6 pt-5 md:px-8 md:pb-8">
+                        <div className="border-t-4 border-[#000100] px-6 pb-6 pt-5 md:px-8 md:pb-8">
                           <p className="text-sm leading-relaxed text-[#dfd3be] md:text-base">
                             {p.subtitle}
                           </p>
                           <div className="mt-5 space-y-3">
                             {p.items.map((item) => (
                               <div key={item} className="flex items-start gap-3">
-                                <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#18242e]" />
+                                <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#000100]" />
                                 <p className="text-sm leading-relaxed text-[#dfd3be] md:text-base">
                                   {item}
                                 </p>
