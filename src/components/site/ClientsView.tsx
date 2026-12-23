@@ -205,8 +205,11 @@ export default function ClientsView() {
           </ul>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-12 flex items-end justify-between">
           <CtaLink href="/case-studies" label="All case studies" variant="ghost" />
+          <Link href="/privacy" className="text-[13px] text-white/65 transition-colors hover:text-white">
+            Privacy
+          </Link>
         </div>
         </div>
       </div>

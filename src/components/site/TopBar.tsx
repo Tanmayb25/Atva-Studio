@@ -52,6 +52,19 @@ export default function TopBar({ section }: { section: string }) {
         )}
       </AnimatePresence>
 
+      {/* The Meta Pixel needs a privacy link on every page. Clients and Book have theirs at the end. */}
+      {(!isOpen || section === "services") && (
+        <Link
+          href="/privacy"
+          className={cn(
+            "pointer-events-auto text-[13px] text-white/65 transition-colors hover:text-white",
+            isOpen && "fixed right-5 bottom-8 md:right-10",
+          )}
+        >
+          Privacy
+        </Link>
+      )}
+
       {/* Centered at the top on desktop, within thumb reach at the bottom on phones */}
       <AnimatePresence>
         {isOpen && (

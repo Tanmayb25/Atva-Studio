@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 
 import { SITE_LOGO_ALT, SITE_LOGO_SRC } from "@/constants/brand";
 
@@ -64,22 +65,9 @@ export default function Footer() {
               </svg>
             </a>
 
-            {/* Divider */}
-            {/* <div className="w-px h-4 bg-[#3C3C3C]" /> */}
-
-            {/* Links */}
-            {/* <a
-              href="#"
-              className="text-white/50 hover:text-white text-sm transition-colors"
-            >
-              Privacy Policy
-            </a>
-            <a
-              href="#"
-              className="text-white/50 hover:text-white text-sm transition-colors"
-            >
-              Terms
-            </a> */}
+            <Link href="/privacy" className="text-sm text-white/65 transition-colors hover:text-white">
+              Privacy
+            </Link>
           </div>
         </div>
       </div>
