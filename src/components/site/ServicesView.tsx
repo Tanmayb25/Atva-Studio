@@ -6,13 +6,14 @@ import Link from "next/link";
 import { useCallback, useRef, useState, useSyncExternalStore, type TouchEvent } from "react";
 
 import { CtaLink } from "@/components/site/Cta";
-import LenticularStage from "@/components/site/LenticularStage";
 import ScrollShade from "@/components/site/ScrollShade";
+import SpatialStage from "@/components/site/SpatialStage";
 import { CONTENT_DELAY, CURTAIN_EASE, EASE_OUT } from "@/components/site/motion";
 import { PILLARS, type Pillar } from "@/data/pillars";
 import { cn } from "@/lib/utils";
 
-const EASE = "ease-[cubic-bezier(0.2,0.7,0.1,1)] motion-reduce:transition-none";
+/** Starts gently: panels change size under a moving pointer, and a sudden start reads as a jolt. */
+const EASE = "ease-[cubic-bezier(0.35,0,0.1,1)] motion-reduce:transition-none";
 
 /** How far a finger must travel to count as a swipe, in px. */
 const SWIPE = 36;
@@ -136,7 +137,7 @@ function PhonePanel({ pillar, index, active, hidden, onChoose }: PhonePanelProps
         "absolute inset-0 flex flex-col justify-end px-5 transition-[opacity,padding] duration-[900ms] md:hidden",
         EASE,
         // Closed, this centres the name in its row
-        active ? "pb-5 [@media(max-height:500px)]:pb-2" : "pb-[calc((var(--row)-2rem)/2)]",
+        active ? "pb-5 [@media(max-height:500px)]:pb-2" : "pb-[calc((var(--row)-1.75rem)/2)]",
         hidden && "opacity-0 duration-300",
       )}
     >
@@ -149,7 +150,7 @@ function PhonePanel({ pillar, index, active, hidden, onChoose }: PhonePanelProps
       <h2 className="relative flex items-center justify-between">
         <span
           className={cn(
-            "origin-bottom-left text-[2rem] leading-none font-medium tracking-[-0.045em] transition-[scale,color] duration-[900ms]",
+            "origin-bottom-left text-[1.75rem] leading-none font-medium tracking-[-0.045em] transition-[scale,color] duration-[900ms]",
             EASE,
             active ? "scale-[1.45] text-white [@media(max-height:500px)]:scale-100" : "text-white/75",
           )}
@@ -169,11 +170,11 @@ function PhonePanel({ pillar, index, active, hidden, onChoose }: PhonePanelProps
         )}
       >
         <div className="overflow-hidden">
-          <p className="pt-4 text-lg text-white [@media(max-height:500px)]:hidden">{pillar.line}</p>
-          <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-white/75 [@media(max-height:600px)]:hidden">
+          <p className="pt-4 text-white [@media(max-height:500px)]:hidden">{pillar.line}</p>
+          <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-white/75 [@media(max-height:600px)]:hidden">
             {pillar.services.map((service) => service.name).join(", ")}
           </p>
-          <p className="pt-4 pb-1 font-medium text-[#c7f003] [@media(max-height:500px)]:pt-1">See services &rarr;</p>
+          <p className="pt-4 pb-1 text-[15px] font-medium text-[#c7f003] [@media(max-height:500px)]:pt-1">See services &rarr;</p>
         </div>
       </div>
       {/* The whole panel is the target: first tap unfolds it, the next opens its page */}
@@ -199,7 +200,7 @@ function PhonePanel({ pillar, index, active, hidden, onChoose }: PhonePanelProps
  * Four tall panels. Pointing at one widens it and brings its picture into focus; choosing
  * it opens the full list. Touch screens cannot hover, so there one panel is always unfolded: tap
  * another or swipe to change it. Phones also stack the panels (see PhonePanel). Pictures live in public/services: a
- * still and a sheet of angles per pillar (see LenticularStage).
+ * still and a depth map per pillar (see SpatialStage).
  */
 export default function ServicesView({ openSlug }: { openSlug?: string }) {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -233,10 +234,9 @@ export default function ServicesView({ openSlug }: { openSlug?: string }) {
     <div className="absolute inset-0">
       {!isOpen && <h1 className="sr-only">Services</h1>}
       {!plain && (
-        <LenticularStage
+        <SpatialStage
           frames={frames}
           hovered={pointed}
-          active={active}
           open={openIndex}
           onUnavailable={showStills}
         />
@@ -261,7 +261,8 @@ export default function ServicesView({ openSlug }: { openSlug?: string }) {
               key={pillar.slug}
               aria-label={pillar.name}
               className={cn(
-                "relative min-h-0 min-w-0 basis-0 overflow-hidden border-white/15 transition-[flex-grow,flex-basis] duration-[900ms]",
+                // Contained: resizing one never makes the browser lay out what is inside the others
+                "relative min-h-0 min-w-0 basis-0 overflow-hidden border-white/15 contain-strict transition-[flex-grow,flex-basis] duration-[900ms]",
                 EASE,
                 index > 0 && !isOpen && "border-t md:border-t-0 md:border-l",
                 !isOpen && "max-md:basis-(--row)",
@@ -276,7 +277,7 @@ export default function ServicesView({ openSlug }: { openSlug?: string }) {
                 if (event.pointerType === "mouse") setHovered(index);
               }}
             >
-              {/* Where this pillar's picture goes: LenticularStage draws here, behind the text */}
+              {/* Where this pillar's picture goes: SpatialStage draws here, behind the text */}
               <div
                 ref={(node) => {
                   frames.current[index] = node;

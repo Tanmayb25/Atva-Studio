@@ -9,6 +9,7 @@ import { CtaLink } from "@/components/site/Cta";
 import HeroHeadline from "@/components/site/HeroHeadline";
 import LensReel from "@/components/site/LensReel";
 import { EASE_OUT } from "@/components/site/motion";
+import { cn } from "@/lib/utils";
 
 /** Let the curtain finish covering the reel before pausing it. */
 const PAUSE_DELAY_MS = 1100;
@@ -25,6 +26,9 @@ export default function HomeStage({ active }: { active: boolean }) {
   // The video only downloads once someone is on the home page, not on every page behind it
   const [wanted, setWanted] = useState(active);
   if (active && !wanted) setWanted(true);
+  // Hidden once another page covers it, or the browser keeps moving the logo band behind that page
+  const [covered, setCovered] = useState(!active);
+  if (active && covered) setCovered(false);
   const [ripple, setRipple] = useState(0);
   const ready = opened || !!reduceMotion;
   const handleOpen = useCallback(() => setOpened(true), []);
@@ -42,10 +46,16 @@ export default function HomeStage({ active }: { active: boolean }) {
     return () => clearTimeout(timer);
   }, [active, reduceMotion]);
 
+  useEffect(() => {
+    if (active) return;
+    const timer = setTimeout(() => setCovered(true), PAUSE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [active]);
+
   const state = active && ready ? "shown" : "hidden";
 
   return (
-    <main inert={!active} className="absolute inset-0 overflow-hidden">
+    <main inert={!active} className={cn("absolute inset-0 overflow-hidden", covered && "invisible")}>
       <div aria-hidden className="absolute inset-0">
         <video
           ref={videoRef}
@@ -109,14 +119,14 @@ export default function HomeStage({ active }: { active: boolean }) {
           <HeroHeadline isHeading={active} playing={active && ready} still={!!reduceMotion} onChange={sendRipple} />
 
           <motion.div
-            className="mt-8 flex w-full max-w-sm justify-center gap-2 sm:max-w-none sm:gap-3 md:mt-10"
+            className="mt-7 flex justify-center gap-2 md:mt-10 md:gap-3"
             variants={{
               hidden: { opacity: 0, y: 12, transition: { duration: 0.25 } },
               shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT, delay: 1.1 } },
             }}
           >
-            <CtaLink href="/book" label="Book a call" className="flex-1 sm:flex-none" />
-            <CtaLink href="/services" label="See services" variant="ghost" className="flex-1 sm:flex-none" />
+            <CtaLink href="/book" label="Book a call" />
+            <CtaLink href="/services" label="See services" variant="ghost" />
           </motion.div>
         </div>
 

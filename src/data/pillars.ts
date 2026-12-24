@@ -7,7 +7,7 @@ export type PillarService = {
 };
 
 export type Pillar = {
-  /** Also names its pictures: public/services/[slug].jpg, [slug]-angles.webp and [slug]-angles-phone.webp */
+  /** Also names its pictures: public/services/[slug].jpg, -still.webp, -still-phone.webp and -relief.webp */
   slug: string;
   name: string;
   line: string;

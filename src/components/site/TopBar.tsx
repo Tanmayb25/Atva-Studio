@@ -38,7 +38,7 @@ export default function TopBar({ section, detail }: { section: string; detail?: 
           width={1255}
           height={438}
           sizes="140px"
-          className="h-9 w-auto max-[359px]:h-6 md:h-10"
+          className="h-8 w-auto max-[359px]:h-6 md:h-10"
           priority
         />
       </Link>
@@ -73,7 +73,7 @@ export default function TopBar({ section, detail }: { section: string; detail?: 
             {...appear}
             aria-label="Explore"
             className={cn(
-              "pointer-events-auto fixed inset-x-0 bottom-6 mx-auto flex w-max max-[359px]:ml-5 border border-[#dfd3be]/30 bg-[#000100]/85 p-1 backdrop-blur-md md:absolute md:top-6 md:bottom-auto",
+              "pointer-events-auto fixed inset-x-0 bottom-6 mx-auto flex w-max max-[359px]:ml-5 border border-[#dfd3be]/30 bg-[#000100]/95 p-1 md:absolute md:top-6 md:bottom-auto",
               // On phones it would sit on top of the booking form's button
               section === "book" && "max-md:hidden",
             )}
@@ -86,7 +86,7 @@ export default function TopBar({ section, detail }: { section: string; detail?: 
                   href={`/${tab.section}`}
                   aria-current={selected ? "page" : undefined}
                   className={cn(
-                    "relative flex h-10 items-center px-5 font-medium tracking-[-0.01em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-white",
+                    "relative flex h-9 items-center px-4 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-white md:h-10 md:px-5 md:text-base",
                     selected ? "text-[#000100]" : "text-white/65 hover:text-white",
                   )}
                 >
