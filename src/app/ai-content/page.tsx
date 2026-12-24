@@ -53,7 +53,7 @@ type PageProps = {
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
   const { stance } = await searchParams;
   const { title, description } = CONTENT[resolveStance(stance)];
-  return { title, description };
+  return { title, description, alternates: { canonical: "/ai-content" } };
 }
 
 // Placeholder thumbnail — styled like a YouTube video card. Swap the video ID

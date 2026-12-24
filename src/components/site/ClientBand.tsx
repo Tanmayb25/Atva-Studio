@@ -19,7 +19,7 @@ const BAND: BandItem[] = [
     logo: { src: "/brand_icons/Kianara.png", width: 1074, height: 160, className: "h-5 md:h-6" },
   },
   { name: "Ruskin Chemipharm" },
-  { name: "HD", logo: { src: "/brand_icons/HD.svg", width: 71, height: 53, className: "h-7 md:h-8" } },
+  { name: "HD", logo: { src: "/brand_icons/HD.png", width: 284, height: 212, className: "h-7 md:h-8" } },
   { name: "BraceLab" },
   {
     name: "A'YUCO",

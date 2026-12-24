@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${pillar.name} | ATVA Studio`,
     description: `${pillar.line} ${pillar.services.map((s) => s.name).join(", ")}.`,
+    alternates: { canonical: `/services/${slug}` },
   };
 }
 

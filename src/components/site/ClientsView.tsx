@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { CtaLink } from "@/components/site/Cta";
+import ScrollShade from "@/components/site/ScrollShade";
 import { CONTENT_DELAY } from "@/components/site/motion";
 import { CLIENTS, MORE_CLIENTS, type Client } from "@/data/clients";
 import { cn } from "@/lib/utils";
@@ -127,7 +128,7 @@ export default function ClientsView() {
       </div>
 
       <div className="absolute inset-0 overflow-y-auto overscroll-contain">
-        <div className="pointer-events-none sticky top-0 z-10 -mb-28 h-28 bg-gradient-to-b from-background/90 to-transparent" />
+        <ScrollShade side="top" />
         <div className="mx-auto max-w-7xl px-5 pt-32 pb-32 md:px-10 md:pt-40 md:pb-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -212,6 +213,7 @@ export default function ClientsView() {
           </Link>
         </div>
         </div>
+        <ScrollShade side="bottom" />
       </div>
     </div>
   );

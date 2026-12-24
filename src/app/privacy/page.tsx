@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import { CONTACT_EMAIL } from "@/data/booking";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://atvastudio.com"),
   title: "Privacy Policy | ATVA Studio",
   description: "What ATVA Studio collects through this website, why, who else handles it, and your choices.",
   alternates: { canonical: "/privacy" },
@@ -34,9 +33,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          When you request a call, we receive your name, email, what you need help with, your
-          preferred day and time, and your time zone. If you choose to add them, we also receive
-          your company or website, budget and message.
+          When you send our form, we receive your name, email and message. If you choose to add them,
+          we also receive your company or website and budget.
         </p>
         <p>
           If you contact us on WhatsApp or by email, we receive your number or address and whatever
@@ -55,8 +53,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
           ads to people who may be interested in them. It uses cookies and similar technology.
         </p>
         <p>
-          It tells Meta which pages you open, which links and buttons you use, and whether you send a
-          call request. Meta also receives technical details such as your IP address
+          It tells Meta which pages you open, which links and buttons you use, and whether you send
+          our form. Meta also receives technical details such as your IP address
           and browser type, and may link this activity to your Meta account. We don&apos;t send Meta
           what you type into our form.
         </p>
@@ -85,8 +83,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <Out href="https://web3forms.com/privacy">Web3Forms</Out> delivers our call request form to
-            our inbox and stores a copy.
+            <Out href="https://web3forms.com/privacy">Web3Forms</Out> delivers our form to our
+            inbox and stores a copy.
           </li>
           <li>
             <Out href="https://vercel.com/legal/privacy-policy">Vercel</Out> hosts this website and

@@ -27,6 +27,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* The main pages scroll inside SiteShell, so stop phones from bouncing the page behind it */
+html:has(.site-shell) {
+  overscroll-behavior: none;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

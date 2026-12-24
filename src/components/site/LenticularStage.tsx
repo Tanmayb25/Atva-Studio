@@ -18,6 +18,8 @@ import { PILLARS } from "@/data/pillars";
 const GRID = 4;
 const VIEWS = GRID * GRID;
 const TILE = { width: 560, height: 840 };
+/** Phones show the pictures small, and run out of graphics memory at full size. */
+const PHONE_TILE = { width: 336, height: 504 };
 const INTRO_DELAY = 650;
 
 const VERTEX = `#version 300 es
@@ -79,7 +81,7 @@ void main(){
 }`;
 
 /** Resolves to one texture layer per angle. */
-async function loadViews(gl: WebGL2RenderingContext, src: string, signal: AbortSignal) {
+async function loadViews(gl: WebGL2RenderingContext, src: string, tile: typeof TILE, signal: AbortSignal) {
   const response = await fetch(src, { signal });
   if (!response.ok) throw new Error(`${src}: ${response.status}`);
   const blob = await response.blob();
@@ -87,10 +89,10 @@ async function loadViews(gl: WebGL2RenderingContext, src: string, signal: AbortS
     Array.from({ length: VIEWS }, (_, i) =>
       createImageBitmap(
         blob,
-        (i % GRID) * TILE.width,
-        Math.floor(i / GRID) * TILE.height,
-        TILE.width,
-        TILE.height,
+        (i % GRID) * tile.width,
+        Math.floor(i / GRID) * tile.height,
+        tile.width,
+        tile.height,
       ),
     ),
   );
@@ -98,7 +100,7 @@ async function loadViews(gl: WebGL2RenderingContext, src: string, signal: AbortS
 
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D_ARRAY, texture);
-  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGBA8, TILE.width, TILE.height, VIEWS);
+  gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGBA8, tile.width, tile.height, VIEWS);
   for (const [name, value] of [
     [gl.TEXTURE_MIN_FILTER, gl.LINEAR],
     [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
@@ -107,11 +109,11 @@ async function loadViews(gl: WebGL2RenderingContext, src: string, signal: AbortS
   ]) {
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, name, value);
   }
-  tiles.forEach((tile, layer) => {
+  tiles.forEach((image, layer) => {
     gl.texSubImage3D(
-      gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, TILE.width, TILE.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, tile,
+      gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, tile.width, tile.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, image,
     );
-    tile.close();
+    image.close();
   });
   return texture;
 }
@@ -138,19 +140,21 @@ type Props = {
   /** One element per pillar; each picture fills its element. */
   frames: RefObject<(HTMLElement | null)[]>;
   hovered: number | null;
+  /** The unfolded panel on phones, which stands in for the hovered one. */
+  active: number;
   /** Index of the open pillar, or -1. */
   open: number;
   /** Called when the effect cannot run, so the page can show plain pictures. */
   onUnavailable: () => void;
 };
 
-export default function LenticularStage({ frames, hovered, open, onUnavailable }: Props) {
+export default function LenticularStage({ frames, hovered, active, open, onUnavailable }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const state = useRef({ hovered, open });
+  const state = useRef({ hovered, active, open });
 
   useEffect(() => {
-    state.current = { hovered, open };
-  }, [hovered, open]);
+    state.current = { hovered, active, open };
+  }, [hovered, active, open]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -166,6 +170,8 @@ export default function LenticularStage({ frames, hovered, open, onUnavailable }
     let raf = 0;
 
     const onMove = (event: PointerEvent) => {
+      // A finger is scrolling or tapping, not pointing. Following it made the pictures jump.
+      if (event.pointerType === "touch") return;
       pointer.x = event.clientX / window.innerWidth;
       pointer.seen = true;
     };
@@ -178,8 +184,11 @@ export default function LenticularStage({ frames, hovered, open, onUnavailable }
 
     const start = async () => {
       const program = createProgram(gl);
+      const phone = window.innerWidth < 768;
+      const tile = phone ? PHONE_TILE : TILE;
+      const sheet = phone ? "angles-phone" : "angles";
       const textures = await Promise.all(
-        PILLARS.map((pillar) => loadViews(gl, `/services/${pillar.slug}-angles.jpg`, abort.signal)),
+        PILLARS.map((pillar) => loadViews(gl, `/services/${pillar.slug}-${sheet}.webp`, tile, abort.signal)),
       );
       if (abort.signal.aborted) return;
 
@@ -215,8 +224,9 @@ export default function LenticularStage({ frames, hovered, open, onUnavailable }
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(at.uCanvas, box.width, box.height);
 
-        const { hovered: hot, open: opened } = state.current;
+        const { open: opened } = state.current;
         const phone = box.width < 768;
+        const hot = phone ? state.current.active : state.current.hovered;
 
         panels.forEach((panel, index) => {
           const frame = frames.current?.[index]?.getBoundingClientRect();
@@ -238,7 +248,7 @@ export default function LenticularStage({ frames, hovered, open, onUnavailable }
           panel.angle += (Math.min(Math.max(target, 0), 1) - panel.angle) * ease(5);
           panel.pointer += (Math.min(Math.max(local, 0), 1) - panel.pointer) * ease(8);
           panel.clear += ((lit ? 1 : phone ? 0.25 : 0) - panel.clear) * ease(lit ? 3.2 : 5);
-          const light = isOpen ? (phone ? 0.3 : 0.62) : lit ? 1.12 : dim ? 0.42 : 0.86;
+          const light = isOpen ? (phone ? 0.3 : 0.62) : lit ? 1.12 : dim ? (phone ? 0.55 : 0.42) : 0.86;
           panel.light += (light - panel.light) * ease(5);
 
           if (frame.width < 2 || !textures[index]) return;

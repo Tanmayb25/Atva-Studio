@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Browsers keep pictures and video for a week. When you replace one, give the file a new name,
+  // or returning visitors may see the old one for a while.
+  async headers() {
+    return [
+      {
+        source: "/:folder(reel|services|clients|brand_icons)/:file(.+\\.(?:jpg|png|svg|webp|mp4))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

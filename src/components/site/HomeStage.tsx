@@ -13,6 +13,8 @@ import { EASE_OUT } from "@/components/site/motion";
 /** Let the curtain finish covering the reel before pausing it. */
 const PAUSE_DELAY_MS = 1100;
 const VIDEO_BRIGHTNESS = 0.6;
+const AV1 = 'video/mp4; codecs="av01.0.08M.10"';
+const PORTRAIT_PHONE = "(max-width: 767px) and (orientation: portrait)";
 
 /** The first screen: showreel, headline, two ways in, and the client band. */
 export default function HomeStage({ active }: { active: boolean }) {
@@ -20,6 +22,9 @@ export default function HomeStage({ active }: { active: boolean }) {
   const reduceMotion = useReducedMotion();
   // Everything on top waits for the lens to open. Without motion there is no opening.
   const [opened, setOpened] = useState(false);
+  // The video only downloads once someone is on the home page, not on every page behind it
+  const [wanted, setWanted] = useState(active);
+  if (active && !wanted) setWanted(true);
   const [ripple, setRipple] = useState(0);
   const ready = opened || !!reduceMotion;
   const handleOpen = useCallback(() => setOpened(true), []);
@@ -46,20 +51,23 @@ export default function HomeStage({ active }: { active: boolean }) {
           ref={videoRef}
           className="h-full w-full object-cover"
           style={{ opacity: VIDEO_BRIGHTNESS }}
-          poster="/reel/poster.jpg"
+          poster={wanted ? "/reel/poster.jpg" : undefined}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
         >
-          <source
-            src="/reel/reel-vertical.mp4"
-            type="video/mp4"
-            media="(max-width: 767px) and (orientation: portrait)"
-          />
-          <source src="/reel/reel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/reel/reel-1080.mp4" type="video/mp4" />
+          {wanted && (
+            <>
+              {/* AV1 is less than half the size. Browsers without it use the mp4 after it. */}
+              <source src="/reel/reel-vertical-av1.mp4" type={AV1} media={PORTRAIT_PHONE} />
+              <source src="/reel/reel-vertical.mp4" type="video/mp4" media={PORTRAIT_PHONE} />
+              <source src="/reel/reel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+              <source src="/reel/reel-1080-av1.mp4" type={AV1} />
+              <source src="/reel/reel-1080.mp4" type="video/mp4" />
+            </>
+          )}
         </video>
         {!reduceMotion && (
           <LensReel
@@ -98,7 +106,7 @@ export default function HomeStage({ active }: { active: boolean }) {
         className="absolute inset-0"
       >
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 pb-10 text-center md:px-10">
-          <HeroHeadline playing={active && ready} still={!!reduceMotion} onChange={sendRipple} />
+          <HeroHeadline isHeading={active} playing={active && ready} still={!!reduceMotion} onChange={sendRipple} />
 
           <motion.div
             className="mt-8 flex w-full max-w-sm justify-center gap-2 sm:max-w-none sm:gap-3 md:mt-10"

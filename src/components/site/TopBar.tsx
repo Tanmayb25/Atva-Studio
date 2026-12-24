@@ -21,7 +21,7 @@ const CloseIcon = (
 );
 
 /** The logo never moves. Tabs, Book a call and Close appear once a view is open. */
-export default function TopBar({ section }: { section: string }) {
+export default function TopBar({ section, detail }: { section: string; detail?: string }) {
   const isOpen = section !== "";
   const appear = {
     initial: { opacity: 0, y: -10 },
@@ -38,7 +38,7 @@ export default function TopBar({ section }: { section: string }) {
           width={1255}
           height={438}
           sizes="140px"
-          className="h-9 w-auto md:h-10"
+          className="h-9 w-auto max-[359px]:h-6 md:h-10"
           priority
         />
       </Link>
@@ -52,8 +52,8 @@ export default function TopBar({ section }: { section: string }) {
         )}
       </AnimatePresence>
 
-      {/* The Meta Pixel needs a privacy link on every page. Clients and Book have theirs at the end. */}
-      {(!isOpen || section === "services") && (
+      {/* The Meta Pixel needs a privacy link on every page. Pages that scroll have theirs at the end. */}
+      {(!isOpen || (section === "services" && !detail)) && (
         <Link
           href="/privacy"
           className={cn(
@@ -73,7 +73,7 @@ export default function TopBar({ section }: { section: string }) {
             {...appear}
             aria-label="Explore"
             className={cn(
-              "pointer-events-auto fixed inset-x-0 bottom-6 mx-auto flex w-max border border-[#dfd3be]/30 bg-[#000100]/85 p-1 backdrop-blur-md md:absolute md:top-6 md:bottom-auto",
+              "pointer-events-auto fixed inset-x-0 bottom-6 mx-auto flex w-max max-[359px]:ml-5 border border-[#dfd3be]/30 bg-[#000100]/85 p-1 backdrop-blur-md md:absolute md:top-6 md:bottom-auto",
               // On phones it would sit on top of the booking form's button
               section === "book" && "max-md:hidden",
             )}

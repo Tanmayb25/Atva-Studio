@@ -1,7 +1,5 @@
 /** Content for the booking page (see src/components/site/BookView.tsx). */
 
-export const NEEDS = ["Strategy", "Design", "Content", "Marketing", "Not sure yet"];
-export const TIMES = ["Morning", "Afternoon", "Evening"];
 export const BUDGETS = ["Under $500", "$500 - $1,000", "$1,000 - $5,000", "$5,000+"];
 
 /** Real numbers only. Each one also appears in that client's case study. */
