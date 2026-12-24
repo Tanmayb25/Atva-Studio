@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import BrandSymbol from "@/components/site/BrandSymbol";
 import ClientBand from "@/components/site/ClientBand";
@@ -17,15 +17,19 @@ const VIDEO_BRIGHTNESS = 0.6;
 const AV1 = 'video/mp4; codecs="av01.0.08M.10"';
 const PORTRAIT_PHONE = "(max-width: 767px) and (orientation: portrait)";
 
+const noSubscription = () => () => {};
+
 /** The first screen: showreel, headline, two ways in, and the client band. */
 export default function HomeStage({ active }: { active: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
   // Everything on top waits for the lens to open. Without motion there is no opening.
   const [opened, setOpened] = useState(false);
-  // The video only downloads once someone is on the home page, not on every page behind it
+  // The reel is large: fetch it only once home is shown, and after the page's own code has loaded
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
   const [wanted, setWanted] = useState(active);
   if (active && !wanted) setWanted(true);
+  const loadReel = hydrated && wanted;
   // Hidden once another page covers it, or the browser keeps moving the logo band behind that page
   const [covered, setCovered] = useState(!active);
   if (active && covered) setCovered(false);
@@ -44,7 +48,7 @@ export default function HomeStage({ active }: { active: boolean }) {
     }
     const timer = setTimeout(() => video.pause(), reduceMotion ? 0 : PAUSE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [active, reduceMotion]);
+  }, [active, reduceMotion, loadReel]);
 
   useEffect(() => {
     if (active) return;
@@ -68,7 +72,7 @@ export default function HomeStage({ active }: { active: boolean }) {
           playsInline
           preload="auto"
         >
-          {wanted && (
+          {loadReel && (
             <>
               {/* AV1 is less than half the size. Browsers without it use the mp4 after it. */}
               <source src="/reel/reel-vertical-av1.mp4" type={AV1} media={PORTRAIT_PHONE} />

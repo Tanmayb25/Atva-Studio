@@ -19,11 +19,6 @@ import { TIERS } from "@/data/tiers";
 const H2_CLASS = "text-3xl font-medium tracking-[-0.03em] md:text-5xl";
 const SECTION_CLASS = "mx-auto max-w-7xl px-5 pt-24 md:px-10 md:pt-32";
 
-const rise = (order: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: EASE_OUT, delay: CONTENT_DELAY + order * 0.08 },
-});
 const reveal = (order = 0) => ({
   initial: { opacity: 0, y: 28 },
   whileInView: { opacity: 1, y: 0 },
@@ -31,7 +26,13 @@ const reveal = (order = 0) => ({
   transition: { duration: 0.7, ease: EASE_OUT, delay: order * 0.08 },
 });
 
-export default function BookView() {
+/** `instant` shows the first screen at once: for visitors who land here, with no curtain to wait for. */
+export default function BookView({ instant }: { instant: boolean }) {
+  const rise = (order: number) => ({
+    initial: instant ? (false as const) : { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, ease: EASE_OUT, delay: CONTENT_DELAY + order * 0.08 },
+  });
   const scrollerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [progress, setProgress] = useState(0);

@@ -19,7 +19,7 @@ const BAND: BandItem[] = [
     logo: { src: "/brand_icons/Kianara.png", width: 1074, height: 160, className: "h-5 md:h-6" },
   },
   { name: "Ruskin Chemipharm" },
-  { name: "HD", logo: { src: "/brand_icons/HD.png", width: 284, height: 212, className: "h-7 md:h-8" } },
+  { name: "HD", logo: { src: "/brand_icons/HD.png", width: 284, height: 215, className: "h-7 md:h-8" } },
   { name: "BraceLab" },
   {
     name: "A'YUCO",
@@ -50,6 +50,7 @@ export default function ClientBand() {
                     height={logo.height}
                     sizes="160px"
                     loading="eager"
+                    fetchPriority="low"
                     className={`w-auto max-w-none opacity-85 brightness-0 invert ${logo.className}`}
                   />
                 ) : (
