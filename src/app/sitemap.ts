@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/clients",
     "/case-studies",
     ...caseStudies.filter((study) => !study.noindex).map((study) => `/case-studies/${study.slug}`),
+    "/newsletter",
     "/book",
     "/privacy",
   ];

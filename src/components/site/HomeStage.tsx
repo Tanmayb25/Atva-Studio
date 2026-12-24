@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import BrandSymbol from "@/components/site/BrandSymbol";
@@ -9,6 +10,7 @@ import { CtaLink } from "@/components/site/Cta";
 import HeroHeadline from "@/components/site/HeroHeadline";
 import LensReel from "@/components/site/LensReel";
 import { EASE_OUT } from "@/components/site/motion";
+import { NEWSLETTERS } from "@/data/newsletters";
 import { cn } from "@/lib/utils";
 
 /** Let the curtain finish covering the reel before pausing it. */
@@ -119,7 +121,7 @@ export default function HomeStage({ active }: { active: boolean }) {
         animate={state}
         className="absolute inset-0"
       >
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 pb-10 text-center md:px-10">
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 pb-10 text-center md:px-10 md:[@media(min-height:481px)_and_(max-height:720px)]:pb-28">
           <HeroHeadline isHeading={active} playing={active && ready} still={!!reduceMotion} onChange={sendRipple} />
 
           <motion.div
@@ -134,16 +136,41 @@ export default function HomeStage({ active }: { active: boolean }) {
           </motion.div>
         </div>
 
-        <motion.section
-          aria-label="Clients"
+        <motion.div
           className="absolute inset-x-0 bottom-0"
           variants={{
             hidden: { opacity: 0, transition: { duration: 0.25 } },
             shown: { opacity: 1, transition: { duration: 0.9, delay: 1.3 } },
           }}
         >
-          <ClientBand />
-        </motion.section>
+          {/* No room for it on a phone held sideways */}
+          <div className="flex justify-center px-5 pb-1 md:pb-2 [@media(max-height:480px)]:hidden">
+            <Link
+              href="/newsletter"
+              className="group inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium tracking-[-0.01em] text-white focus-visible:outline-2 focus-visible:outline-white md:text-[15px]"
+            >
+              <span className="flex flex-col items-center gap-x-3 leading-snug md:flex-row">
+                <span className="text-[13px] text-white/70 md:text-[15px]">Newsletter</span>
+                <span className="underline decoration-white/35 underline-offset-4 transition-colors duration-300 group-hover:decoration-white group-focus-visible:decoration-white">
+                  {NEWSLETTERS[0].teaser}
+                </span>
+              </span>
+              <svg
+                aria-hidden
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                className="h-4 w-4 shrink-0 self-end text-[#e24826] max-md:mb-1 md:self-center transition-transform duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+              >
+                <path d="M3 8h10M9 4l4 4-4 4" />
+              </svg>
+            </Link>
+          </div>
+          <section aria-label="Clients">
+            <ClientBand />
+          </section>
+        </motion.div>
       </motion.div>
     </main>
   );

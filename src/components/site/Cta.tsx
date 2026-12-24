@@ -64,7 +64,7 @@ function CtaContent({ label, variant = "solid", size = "lg", icon }: CtaProps) {
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 md:h-4.5 md:w-4.5"
+            className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5 md:h-4.5 md:w-4.5"
           >
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>
@@ -76,6 +76,15 @@ function CtaContent({ label, variant = "solid", size = "lg", icon }: CtaProps) {
 
 function ctaClass({ variant = "solid", size = "lg", className }: CtaProps) {
   return cn(BASE, VARIANTS[variant].box, SIZES[size], className);
+}
+
+/** Looks like a button, for inside a card that is itself the link. */
+export function CtaFace(cta: CtaProps) {
+  return (
+    <span className={ctaClass(cta)}>
+      <CtaContent {...cta} />
+    </span>
+  );
 }
 
 export function CtaLink({ href, ...cta }: CtaProps & { href: string }) {
