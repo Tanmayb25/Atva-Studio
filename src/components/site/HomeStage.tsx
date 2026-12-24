@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import BrandSymbol from "@/components/site/BrandSymbol";
 import ClientBand from "@/components/site/ClientBand";
@@ -14,6 +14,8 @@ import { EASE_OUT } from "@/components/site/motion";
 const PAUSE_DELAY_MS = 1100;
 const VIDEO_BRIGHTNESS = 0.6;
 
+const noSubscription = () => () => {};
+
 /** The first screen: showreel, headline, two ways in, and the client band. */
 export default function HomeStage({ active }: { active: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -25,6 +27,12 @@ export default function HomeStage({ active }: { active: boolean }) {
   const handleOpen = useCallback(() => setOpened(true), []);
   const sendRipple = useCallback(() => setRipple((count) => count + 1), []);
 
+  // The reel is large: fetch it only once home is shown, and after the page's own code has loaded
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
+  const [visited, setVisited] = useState(active);
+  if (active && !visited) setVisited(true);
+  const loadReel = hydrated && visited;
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -35,7 +43,7 @@ export default function HomeStage({ active }: { active: boolean }) {
     }
     const timer = setTimeout(() => video.pause(), reduceMotion ? 0 : PAUSE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [active, reduceMotion]);
+  }, [active, reduceMotion, loadReel]);
 
   const state = active && ready ? "shown" : "hidden";
 
@@ -53,13 +61,17 @@ export default function HomeStage({ active }: { active: boolean }) {
           playsInline
           preload="auto"
         >
-          <source
-            src="/reel/reel-vertical.mp4"
-            type="video/mp4"
-            media="(max-width: 767px) and (orientation: portrait)"
-          />
-          <source src="/reel/reel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/reel/reel-1080.mp4" type="video/mp4" />
+          {loadReel && (
+            <>
+              <source
+                src="/reel/reel-vertical.mp4"
+                type="video/mp4"
+                media="(max-width: 767px) and (orientation: portrait)"
+              />
+              <source src="/reel/reel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+              <source src="/reel/reel-1080.mp4" type="video/mp4" />
+            </>
+          )}
         </video>
         {!reduceMotion && (
           <LensReel

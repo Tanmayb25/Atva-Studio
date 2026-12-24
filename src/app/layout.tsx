@@ -6,17 +6,20 @@ import MetaPixel from "@/components/MetaPixel";
 import { SITE_ICON_SRC } from "@/constants/brand";
 import "./globals.css";
 
-/** The one site font, in every weight from 100 to 900 plus italics. */
+/** The one site font, in every weight from 100 to 900. Italics are left out because nothing uses them. */
 const siteFont = Hanken_Grotesk({
   variable: "--font-site",
   subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.atvastudio.com"),
   title: "atva | Marketing · Branding · Creative · Web Design Agency",
   description:
     "atva is a Pune based agency specializing in Performance and Digital marketing covering SEO, website design, Google Ads, Meta Ads, and social media management. We help businesses grow their online presence and achieve their marketing goals.",
+  // Link previews. Each page's own title and description are used; the picture is opengraph-image.jpg
+  openGraph: { type: "website", siteName: "ATVA Studio" },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: SITE_ICON_SRC,
     shortcut: SITE_ICON_SRC,

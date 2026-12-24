@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { CtaButton, CtaLink } from "@/components/site/Cta";
 import { EASE_OUT } from "@/components/site/motion";
 import { WEB3FORMS_ACCESS_KEY } from "@/constants/app";
-import { BUDGETS, NEEDS, TIMES } from "@/data/booking";
+import { BUDGETS, DAYS_OFF, NEEDS, TIMES } from "@/data/booking";
 import { trackMeta, trackMetaClick } from "@/lib/metaPixel";
 import { cn } from "@/lib/utils";
 
@@ -15,18 +15,45 @@ const FIELD_CLASS =
   "mt-1 w-full rounded-none border-b border-white/25 bg-transparent py-2.5 text-lg text-white placeholder-white/35 transition-colors focus:border-white focus:outline-none";
 const FLEXIBLE = "I'm flexible";
 const DAYS_SHOWN = 5;
+/** The first working day is left out, so every slot is still ahead once we have confirmed it. */
+const NOTICE_DAYS = 1;
 const STEPS = ["What do you need help with?", "When should we talk?", "Where do we reach you?"];
 
 const EMPTY = { name: "", email: "", company: "", budget: "", message: "" };
 type Details = typeof EMPTY;
 
-/** The next few weekdays, starting tomorrow, so there is time to confirm. */
-function nextWeekdays() {
+type Answers = { needs: string[]; day: string; time: string; details: Details };
+const NO_ANSWERS: Answers = { needs: [], day: "", time: "", details: EMPTY };
+/** Kept in memory only, so leaving the page and coming back doesn't clear the form. */
+let saved = NO_ANSWERS;
+
+/** Each step is its own history entry, so the browser's Back button moves between steps. */
+function historyStep(state: unknown) {
+  return (state as { bookStep?: number } | null)?.bookStep ?? 0;
+}
+
+function isDayOff(day: Date) {
+  const monthDay = `${day.getMonth() + 1}-${day.getDate()}`;
+  return (
+    day.getDay() === 0 ||
+    day.getDay() === 6 ||
+    DAYS_OFF.includes(monthDay) ||
+    DAYS_OFF.includes(`${day.getFullYear()}-${monthDay}`)
+  );
+}
+
+/** The next few working days we can offer, after the notice we need to confirm. */
+function nextCallDays() {
   const days: { weekday: string; date: string }[] = [];
   const day = new Date();
+  let notice = NOTICE_DAYS;
   while (days.length < DAYS_SHOWN) {
     day.setDate(day.getDate() + 1);
-    if (day.getDay() === 0 || day.getDay() === 6) continue;
+    if (isDayOff(day)) continue;
+    if (notice > 0) {
+      notice--;
+      continue;
+    }
     days.push({
       weekday: day.toLocaleDateString("en-GB", { weekday: "short" }),
       date: day.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
@@ -72,22 +99,29 @@ function Choice({
 
 /** Three short steps. `onProgress` gets 0 to 1 as answers come in. */
 export default function BookForm({ onProgress }: { onProgress: (progress: number) => void }) {
-  const [step, setStep] = useState(0);
-  const [needs, setNeeds] = useState<string[]>([]);
-  const [day, setDay] = useState("");
-  const [time, setTime] = useState("");
-  const [details, setDetails] = useState<Details>(EMPTY);
+  // Only shown from step two on, so the server never renders a date or time zone
+  const [days] = useState(nextCallDays);
+  const [timeZone] = useState(timeZoneName);
+  const [needs, setNeeds] = useState(saved.needs);
+  const [day, setDay] = useState(() =>
+    saved.day === FLEXIBLE || days.some(({ weekday, date }) => saved.day === `${weekday} ${date}`)
+      ? saved.day
+      : "",
+  );
+  const [time, setTime] = useState(saved.time);
+  const [details, setDetails] = useState(saved.details);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
-  // Only shown from step two on, so the server never renders a date or time zone
-  const [days] = useState(nextWeekdays);
-  const [timeZone] = useState(timeZoneName);
   const cardRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
   const flexible = day === FLEXIBLE;
   const hasSlot = flexible || (!!day && !!time);
+  /** The last step the answers so far allow. */
+  const furthest = !needs.length ? 0 : hasSlot ? 2 : 1;
+  // With nothing saved (always so on the server) this is step one
+  const [step, setStep] = useState(() => (furthest ? Math.min(historyStep(window.history.state), furthest) : 0));
   const slot = flexible ? "at a time that suits us both" : `${day}, ${time.toLowerCase()}`;
   const progress =
     status === "sent"
@@ -99,11 +133,35 @@ export default function BookForm({ onProgress }: { onProgress: (progress: number
 
   useEffect(() => onProgress(progress), [progress, onProgress]);
 
-  const goTo = (next: number) => {
+  useEffect(() => {
+    if (status !== "sent") saved = { needs, day, time, details };
+  }, [status, needs, day, time, details]);
+
+  // After a reload the answers are gone, so the entry has to match the step on screen
+  const firstStep = useRef(step);
+  useEffect(() => {
+    if (historyStep(window.history.state) === firstStep.current) return;
+    window.history.replaceState({ ...window.history.state, bookStep: firstStep.current }, "");
+  }, []);
+
+  useEffect(() => {
+    const onPopState = (event: PopStateEvent) => {
+      if (window.location.pathname !== "/book") return;
+      moved.current = true;
+      setError(null);
+      setStep(Math.min(historyStep(event.state), furthest));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [furthest]);
+
+  const goNext = () => {
+    const next = step + 1;
     moved.current = true;
     setError(null);
     setStep(next);
-    if (next > step) trackMetaClick(`BookingStep${next + 1}`);
+    window.history.pushState({ ...window.history.state, bookStep: next }, "");
+    trackMetaClick(`BookingStep${next + 1}`);
   };
   const toggleNeed = (need: string) =>
     setNeeds((now) => (now.includes(need) ? now.filter((n) => n !== need) : [...now, need]));
@@ -138,6 +196,10 @@ export default function BookForm({ onProgress }: { onProgress: (progress: number
       if (!res.ok || !data?.success) throw new Error(data?.message || "That didn't send. Please try again.");
       moved.current = true;
       setStatus("sent");
+      saved = NO_ANSWERS;
+      // Drop the steps from history, so Back leaves the page instead of reopening the form
+      const steps = window.location.pathname === "/book" ? historyStep(window.history.state) : 0;
+      if (steps) window.history.go(-steps);
       trackMeta("Lead", { content_name: "Call request" });
     } catch (err) {
       setError(
@@ -303,7 +365,7 @@ export default function BookForm({ onProgress }: { onProgress: (progress: number
                     type="button"
                     label={step === 0 ? "Choose a time" : "Last step"}
                     disabled={step === 0 ? !needs.length : !hasSlot}
-                    onClick={() => goTo(step + 1)}
+                    onClick={goNext}
                   />
                 ) : (
                   <CtaButton
@@ -316,7 +378,7 @@ export default function BookForm({ onProgress }: { onProgress: (progress: number
                 {step > 0 && (
                   <button
                     type="button"
-                    onClick={() => goTo(step - 1)}
+                    onClick={() => window.history.back()}
                     className="min-h-11 px-1 text-white/70 underline-offset-4 hover:text-white hover:underline"
                   >
                     Back
