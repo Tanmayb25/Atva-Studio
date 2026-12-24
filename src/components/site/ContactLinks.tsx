@@ -5,7 +5,7 @@ import { trackMeta } from "@/lib/metaPixel";
 import { cn } from "@/lib/utils";
 
 const LINK_CLASS =
-  "inline-flex h-13 items-center justify-center gap-3 border border-white/25 bg-[#000100]/80 px-5 font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:border-[#dfd3be] hover:bg-[#dfd3be] hover:text-[#000100] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white";
+  "inline-flex h-11 items-center justify-center gap-2.5 border border-white/25 bg-[#000100]/80 px-4 text-[15px] font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:border-[#dfd3be] hover:bg-[#dfd3be] hover:text-[#000100] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white md:h-13 md:gap-3 md:px-5 md:text-base";
 const ICON = {
   viewBox: "0 0 24 24",
   fill: "none",

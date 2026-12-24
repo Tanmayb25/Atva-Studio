@@ -1,15 +1,8 @@
 /** Content for the booking page (see src/components/site/BookView.tsx). */
 
-export const NEEDS = ["Strategy", "Design", "Content", "Marketing", "Not sure yet"];
-export const TIMES = ["Morning", "Afternoon", "Evening"];
-/**
- * Fixed-date days off, as "month-day". They are never offered for calls.
- * Festivals that move each year (Diwali, Holi) can be added as "year-month-day".
- */
-export const DAYS_OFF = ["1-1", "1-26", "8-15", "10-2", "12-25"];
 export const BUDGETS = ["Under $500", "$500 - $1,000", "$1,000 - $5,000", "$5,000+"];
 
-/** Real numbers only. Each one also appears in that client's case study. */
+/** Real numbers only, from the client's case study or ad account. */
 export const RESULTS = [
   {
     client: "Helios Investments",
@@ -20,8 +13,9 @@ export const RESULTS = [
   },
   {
     client: "Kianara",
-    value: "248",
-    label: "add to carts in 30 days, from the first ads the brand ever ran",
+    // All campaigns, 1 Oct to 23 Dec 2026, from Meta Ads. The case study covers the first 30 days (248).
+    value: "1,256",
+    label: "add to carts since October, from the first ads the brand ever ran",
     image: "/clients/kianara-strawberry-rolls.jpg",
     position: "50% 55%",
   },

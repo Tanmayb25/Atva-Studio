@@ -16,6 +16,8 @@ const SUBHEADING = "Strategy, design, content and marketing from one founder-led
 const HOLD_MS = 6000;
 
 type Props = {
+  /** Whether this is the page's main heading. Other pages open over it with their own. */
+  isHeading: boolean;
   playing: boolean;
   /** Reduced motion: keep the first headline. */
   still: boolean;
@@ -23,7 +25,7 @@ type Props = {
 };
 
 /** Headlines that change like a camera pulling focus. The subheading stays put. */
-export default function HeroHeadline({ playing, still, onChange }: Props) {
+export default function HeroHeadline({ isHeading, playing, still, onChange }: Props) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -38,7 +40,7 @@ export default function HeroHeadline({ playing, still, onChange }: Props) {
 
   return (
     <>
-      <h1 className="sr-only">{HEADLINES[0].join(" ")}</h1>
+      {isHeading && <h1 className="sr-only">{HEADLINES[0].join(" ")}</h1>}
       <div
         aria-hidden
         className="grid w-full text-[clamp(1.95rem,0.6rem+6vw,6.75rem)] leading-[1.03] font-medium tracking-[-0.045em]"

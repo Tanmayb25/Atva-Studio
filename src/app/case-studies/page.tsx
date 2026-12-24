@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import { caseStudies } from "@/data/caseStudies";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://atvastudio.com"),
   title: "Case Studies | ATVA Studio",
   description:
     "Websites, branding, print and performance marketing work from ATVA Studio, with the numbers and the thinking behind each project.",

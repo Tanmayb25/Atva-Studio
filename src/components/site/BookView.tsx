@@ -11,6 +11,7 @@ import ClientBand from "@/components/site/ClientBand";
 import Crowd from "@/components/site/Crowd";
 import ContactLinks from "@/components/site/ContactLinks";
 import { CtaButton } from "@/components/site/Cta";
+import ScrollShade from "@/components/site/ScrollShade";
 import { CONTENT_DELAY, EASE_OUT } from "@/components/site/motion";
 import { CALL_STEPS, RESULTS } from "@/data/booking";
 import { TIERS } from "@/data/tiers";
@@ -38,7 +39,7 @@ export default function BookView({ instant }: { instant: boolean }) {
 
   return (
     <div ref={scrollerRef} className="absolute inset-0 overflow-y-auto overscroll-contain">
-      <div className="pointer-events-none sticky top-0 z-10 -mb-28 h-28 bg-gradient-to-b from-background via-background/85 to-transparent" />
+      <ScrollShade side="top" />
 
       {/* The crowd lights up as the form fills in */}
       <section className="relative overflow-hidden">
@@ -69,7 +70,7 @@ export default function BookView({ instant }: { instant: boolean }) {
           </motion.div>
           {/* Under the text on desktop, after the form on phones */}
           <motion.div {...rise(3)} className="self-start">
-            <p className="text-white/80">Rather just send a message?</p>
+            <p className="text-white/80">Prefer WhatsApp or email?</p>
             <ContactLinks className="mt-3" />
           </motion.div>
         </div>

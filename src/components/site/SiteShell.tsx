@@ -52,8 +52,8 @@ export default function SiteShell() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="fixed inset-0 overflow-hidden bg-background text-white">
-        <TopBar section={section} />
+      <div className="site-shell fixed inset-0 overflow-hidden bg-background text-white">
+        <TopBar section={section} detail={detail} />
         <HomeStage active={isHome} />
 
         <AnimatePresence initial={false}>

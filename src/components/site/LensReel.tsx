@@ -10,8 +10,11 @@ import { useEffect, useRef, type RefObject } from "react";
  * that, each change of `ripple` sends one soft ring of distortion outwards.
  */
 
-/** Longest wait for the video's first frame before opening anyway, in ms. */
-const MAX_WAIT = 1800;
+/**
+ * Longest wait for the video's first frame before opening anyway, in ms. The video fades in from
+ * black, so one that arrives late still blends in.
+ */
+const MAX_WAIT = 900;
 const MIN_WAIT = 550;
 const OPEN_MS = 2600;
 const RIPPLE_MS = 2200;
@@ -167,6 +170,7 @@ export default function LensReel({ video, active, ripple, brightness, onOpen }: 
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 1, 0, 255]));
 
     const born = performance.now();
+    let waitingSince = born;
     let opened: number | null = null;
     let leftAt: number | null = null;
     let frameTime = -1;
@@ -181,7 +185,9 @@ export default function LensReel({ video, active, ripple, brightness, onOpen }: 
       const source = video.current;
       const hasFrame = !!source && source.readyState >= 2 && source.videoWidth > 0;
       if (opened === null) {
-        const waited = now - born;
+        // Nothing to open while another page covers this one
+        if (!activeRef.current) waitingSince = now;
+        const waited = now - waitingSince;
         if (waited > MIN_WAIT && (hasFrame || waited > MAX_WAIT)) {
           opened = now;
           onOpen();

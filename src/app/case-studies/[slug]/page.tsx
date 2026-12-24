@@ -8,8 +8,7 @@ import CaseStudyCard from "@/components/case-studies/CaseStudyCard";
 import CaseStudyHeader from "@/components/case-studies/CaseStudyHeader";
 import Footer from "@/components/Footer";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
-
-const SITE_URL = "https://atvastudio.com";
+import { SITE_URL } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -26,7 +25,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const path = `/case-studies/${study.slug}`;
   return {
-    metadataBase: new URL(SITE_URL),
     title: study.metaTitle,
     description: study.metaDescription,
     alternates: { canonical: path },

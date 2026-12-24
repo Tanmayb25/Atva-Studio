@@ -15,7 +15,7 @@ export default function CaseStudyHeader({ closeHref = "/clients" }: { closeHref?
           width={1255}
           height={438}
           sizes="140px"
-          className="h-9 w-auto md:h-10"
+          className="h-8 w-auto max-[359px]:h-6 md:h-10"
           priority
         />
       </Link>

@@ -9,10 +9,13 @@ import { CtaLink } from "@/components/site/Cta";
 import HeroHeadline from "@/components/site/HeroHeadline";
 import LensReel from "@/components/site/LensReel";
 import { EASE_OUT } from "@/components/site/motion";
+import { cn } from "@/lib/utils";
 
 /** Let the curtain finish covering the reel before pausing it. */
 const PAUSE_DELAY_MS = 1100;
 const VIDEO_BRIGHTNESS = 0.6;
+const AV1 = 'video/mp4; codecs="av01.0.08M.10"';
+const PORTRAIT_PHONE = "(max-width: 767px) and (orientation: portrait)";
 
 const noSubscription = () => () => {};
 
@@ -22,16 +25,18 @@ export default function HomeStage({ active }: { active: boolean }) {
   const reduceMotion = useReducedMotion();
   // Everything on top waits for the lens to open. Without motion there is no opening.
   const [opened, setOpened] = useState(false);
+  // The reel is large: fetch it only once home is shown, and after the page's own code has loaded
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
+  const [wanted, setWanted] = useState(active);
+  if (active && !wanted) setWanted(true);
+  const loadReel = hydrated && wanted;
+  // Hidden once another page covers it, or the browser keeps moving the logo band behind that page
+  const [covered, setCovered] = useState(!active);
+  if (active && covered) setCovered(false);
   const [ripple, setRipple] = useState(0);
   const ready = opened || !!reduceMotion;
   const handleOpen = useCallback(() => setOpened(true), []);
   const sendRipple = useCallback(() => setRipple((count) => count + 1), []);
-
-  // The reel is large: fetch it only once home is shown, and after the page's own code has loaded
-  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
-  const [visited, setVisited] = useState(active);
-  if (active && !visited) setVisited(true);
-  const loadReel = hydrated && visited;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -45,16 +50,22 @@ export default function HomeStage({ active }: { active: boolean }) {
     return () => clearTimeout(timer);
   }, [active, reduceMotion, loadReel]);
 
+  useEffect(() => {
+    if (active) return;
+    const timer = setTimeout(() => setCovered(true), PAUSE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [active]);
+
   const state = active && ready ? "shown" : "hidden";
 
   return (
-    <main inert={!active} className="absolute inset-0 overflow-hidden">
+    <main inert={!active} className={cn("absolute inset-0 overflow-hidden", covered && "invisible")}>
       <div aria-hidden className="absolute inset-0">
         <video
           ref={videoRef}
           className="h-full w-full object-cover"
           style={{ opacity: VIDEO_BRIGHTNESS }}
-          poster="/reel/poster.jpg"
+          poster={wanted ? "/reel/poster.jpg" : undefined}
           autoPlay
           muted
           loop
@@ -63,12 +74,11 @@ export default function HomeStage({ active }: { active: boolean }) {
         >
           {loadReel && (
             <>
-              <source
-                src="/reel/reel-vertical.mp4"
-                type="video/mp4"
-                media="(max-width: 767px) and (orientation: portrait)"
-              />
+              {/* AV1 is less than half the size. Browsers without it use the mp4 after it. */}
+              <source src="/reel/reel-vertical-av1.mp4" type={AV1} media={PORTRAIT_PHONE} />
+              <source src="/reel/reel-vertical.mp4" type="video/mp4" media={PORTRAIT_PHONE} />
               <source src="/reel/reel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+              <source src="/reel/reel-1080-av1.mp4" type={AV1} />
               <source src="/reel/reel-1080.mp4" type="video/mp4" />
             </>
           )}
@@ -110,17 +120,17 @@ export default function HomeStage({ active }: { active: boolean }) {
         className="absolute inset-0"
       >
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 pb-10 text-center md:px-10">
-          <HeroHeadline playing={active && ready} still={!!reduceMotion} onChange={sendRipple} />
+          <HeroHeadline isHeading={active} playing={active && ready} still={!!reduceMotion} onChange={sendRipple} />
 
           <motion.div
-            className="mt-8 flex w-full max-w-sm justify-center gap-2 sm:max-w-none sm:gap-3 md:mt-10"
+            className="mt-7 flex justify-center gap-2 md:mt-10 md:gap-3"
             variants={{
               hidden: { opacity: 0, y: 12, transition: { duration: 0.25 } },
               shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT, delay: 1.1 } },
             }}
           >
-            <CtaLink href="/book" label="Book a call" className="flex-1 sm:flex-none" />
-            <CtaLink href="/services" label="See services" variant="ghost" className="flex-1 sm:flex-none" />
+            <CtaLink href="/book" label="Book a call" />
+            <CtaLink href="/services" label="See services" variant="ghost" />
           </motion.div>
         </div>
 

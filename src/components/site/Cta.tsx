@@ -12,7 +12,14 @@ const VARIANTS = {
       "border-l border-[#dfd3be]/50 text-[#e24826] group-hover:bg-[#e24826] group-hover:text-[#000100]",
   },
 };
-const SIZES = { sm: "h-10 text-[15px]", lg: "h-13 text-base" };
+/**
+ * Smaller on phones. 44px is the size Apple advises for touch, so the small button, drawn at 36px,
+ * gets an invisible 4px margin that also takes taps.
+ */
+const SIZES = {
+  sm: "relative h-9 text-sm after:absolute after:-inset-1 md:h-10 md:text-[15px] md:after:hidden",
+  lg: "h-11 text-[15px] md:h-13 md:text-base",
+};
 
 type CtaProps = {
   label: string;
@@ -33,7 +40,7 @@ function CtaContent({ label, variant = "solid", size = "lg", icon }: CtaProps) {
       <span
         className={cn(
           "flex flex-1 items-center justify-center gap-2 whitespace-nowrap",
-          size === "lg" ? "px-5 sm:px-7" : "px-4",
+          size === "lg" ? "px-4 max-[359px]:px-2.5 md:px-7" : "px-3.5 md:px-4",
         )}
       >
         <span className="relative block overflow-hidden leading-tight">
@@ -48,7 +55,7 @@ function CtaContent({ label, variant = "solid", size = "lg", icon }: CtaProps) {
         <span
           aria-hidden
           className={cn(
-            "flex w-11 items-center justify-center transition-colors duration-300 sm:w-13",
+            "flex w-10 max-[359px]:w-8 items-center justify-center transition-colors duration-300 md:w-13",
             VARIANTS[variant].arrow,
           )}
         >
@@ -57,7 +64,7 @@ function CtaContent({ label, variant = "solid", size = "lg", icon }: CtaProps) {
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
-            className="h-4.5 w-4.5 transition-transform duration-300 group-hover:translate-x-0.5"
+            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 md:h-4.5 md:w-4.5"
           >
             <path d="M3 8h10M9 4l4 4-4 4" />
           </svg>

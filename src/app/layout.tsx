@@ -4,6 +4,7 @@ import { Hanken_Grotesk } from "next/font/google";
 import CursorProvider from "@/components/cursor/CursorProvider";
 import MetaPixel from "@/components/MetaPixel";
 import { SITE_ICON_SRC } from "@/constants/brand";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /** The one site font, in every weight from 100 to 900. Italics are left out because nothing uses them. */
@@ -13,7 +14,7 @@ const siteFont = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.atvastudio.com"),
+  metadataBase: new URL(SITE_URL),
   title: "atva | Marketing · Branding · Creative · Web Design Agency",
   description:
     "atva is a Pune based agency specializing in Performance and Digital marketing covering SEO, website design, Google Ads, Meta Ads, and social media management. We help businesses grow their online presence and achieve their marketing goals.",
