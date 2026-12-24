@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:folder(reel|services|clients|brand_icons)/:file(.+\\.(?:jpg|png|svg|webp|mp4))",
+        source: "/:folder(reel|services|clients|brand_icons|newsletter)/:file(.+\\.(?:jpg|png|svg|webp|mp4))",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
       },
     ];

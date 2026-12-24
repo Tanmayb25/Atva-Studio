@@ -36,6 +36,8 @@ export function nameLinkClick(link: URL, siteHost: string): { name: string; abou
       return detail ? { name: "ServiceClick", about: detail } : { name: "SeeServicesClick" };
     case "clients":
       return { name: "ClientsClick" };
+    case "newsletter":
+      return { name: "NewsletterClick" };
     case "case-studies":
       return detail ? { name: "CaseStudyClick", about: detail } : { name: "AllCaseStudiesClick" };
     default:

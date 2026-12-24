@@ -8,6 +8,7 @@ import BookView from "@/components/site/BookView";
 import ClientsView from "@/components/site/ClientsView";
 import Curtain from "@/components/site/Curtain";
 import HomeStage from "@/components/site/HomeStage";
+import NewsletterView from "@/components/site/NewsletterView";
 import ServicesView from "@/components/site/ServicesView";
 import TopBar from "@/components/site/TopBar";
 import { CONTENT_DELAY } from "@/components/site/motion";
@@ -24,8 +25,8 @@ const LEGACY_ANCHORS: Record<string, string> = {
 };
 
 /**
- * Holds the showreel in place while /services, /clients and /book open over it. It lives in the
- * layout, so moving between those pages animates instead of reloading.
+ * Holds the showreel in place while /services, /clients, /book and /newsletter open over it. It
+ * lives in the layout, so moving between those pages animates instead of reloading.
  */
 export default function SiteShell() {
   const router = useRouter();
@@ -82,6 +83,7 @@ export default function SiteShell() {
                   >
                     {section === "services" && <ServicesView openSlug={detail} />}
                     {section === "clients" && <ClientsView />}
+                    {section === "newsletter" && <NewsletterView />}
                     {section === "book" && <BookView instant={landing !== ""} />}
                   </motion.main>
                 </AnimatePresence>

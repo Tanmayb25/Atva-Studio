@@ -13,7 +13,7 @@ import ContactLinks from "@/components/site/ContactLinks";
 import { CtaButton } from "@/components/site/Cta";
 import ScrollShade from "@/components/site/ScrollShade";
 import { CONTENT_DELAY, EASE_OUT } from "@/components/site/motion";
-import { CALL_STEPS, RESULTS } from "@/data/booking";
+import { CALL_STEPS, RESULTS, SOCIALS } from "@/data/booking";
 import { TIERS } from "@/data/tiers";
 
 const H2_CLASS = "text-3xl font-medium tracking-[-0.03em] md:text-5xl";
@@ -176,14 +176,17 @@ export default function BookView({ instant }: { instant: boolean }) {
           <Link href="/privacy" className="transition-colors hover:text-white">
             Privacy
           </Link>
-          <a
-            href="https://www.instagram.com/atva.studio"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-white"
-          >
-            Instagram
-          </a>
+          {SOCIALS.map(({ name, href }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-white"
+            >
+              {name}
+            </a>
+          ))}
         </div>
       </footer>
     </div>

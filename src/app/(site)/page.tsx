@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { SITE_LOGO_SRC } from "@/constants/brand";
-import { CONTACT_EMAIL } from "@/data/booking";
+import { CONTACT_EMAIL, SOCIALS } from "@/data/booking";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -15,7 +15,7 @@ const SCHEMA = {
   logo: `${SITE_URL}${SITE_LOGO_SRC}`,
   email: CONTACT_EMAIL,
   address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
-  sameAs: ["https://www.instagram.com/atva.studio"],
+  sameAs: SOCIALS.map(({ href }) => href),
 };
 
 export default function HomePage() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { CONTACT_EMAIL, EMAIL_HREF, WHATSAPP_HREF } from "@/data/booking";
+import { CONTACT_EMAIL, EMAIL_HREF, SOCIALS, WHATSAPP_HREF } from "@/data/booking";
 import { trackMeta } from "@/lib/metaPixel";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +17,23 @@ const ICON = {
   className: "h-5 w-5 shrink-0",
 } as const;
 
-/** WhatsApp and email, for people who would rather not fill in the form. */
+const SOCIAL_ICONS = {
+  Instagram: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17 7h.01" />
+    </>
+  ),
+  LinkedIn: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
+      <path d="M8 10.5V16M8 7.700h.01M12 16v-5.500M12 13c0-3.300 4.500-3.300 4.500 0v3" />
+    </>
+  ),
+};
+
+/** WhatsApp, email and our social pages, for people who would rather not fill in the form. */
 export default function ContactLinks({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col gap-2 sm:flex-row sm:flex-wrap", className)}>
@@ -46,6 +62,21 @@ export default function ContactLinks({ className }: { className?: string }) {
         </svg>
         {CONTACT_EMAIL}
       </a>
+      {/* Side by side on phones, so four buttons don't pile up */}
+      <div className="flex gap-2">
+        {SOCIALS.map(({ name, href }) => (
+          <a
+            key={name}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(LINK_CLASS, "max-sm:flex-1")}
+          >
+            <svg {...ICON}>{SOCIAL_ICONS[name]}</svg>
+            {name}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }

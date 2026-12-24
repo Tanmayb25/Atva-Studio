@@ -69,4 +69,4 @@ export const CLIENTS: Client[] = [
 ];
 
 /** Listed by name only, under the main list. */
-export const MORE_CLIENTS = ["BraceLab", "HD", "A'YUCO", "bumzee"];
+export const MORE_CLIENTS = ["BraceLab", "HD", "bumzee"];

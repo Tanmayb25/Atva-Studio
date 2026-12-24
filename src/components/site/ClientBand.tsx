@@ -8,7 +8,7 @@ type BandItem = { name: string; logo?: { src: string; width: number; height: num
 const BAND: BandItem[] = [
   {
     name: "Helios Investments",
-    logo: { src: "/brand_icons/Helios-trimmed.png", width: 3296, height: 1254, className: "h-9 md:h-10" },
+    logo: { src: "/brand_icons/Helios-trimmed.png", width: 3296, height: 1254, className: "h-8 md:h-10" },
   },
   {
     name: "Brookhaven Market",
@@ -22,10 +22,6 @@ const BAND: BandItem[] = [
   { name: "HD", logo: { src: "/brand_icons/HD.png", width: 284, height: 215, className: "h-7 md:h-8" } },
   { name: "BraceLab" },
   {
-    name: "A'YUCO",
-    logo: { src: "/brand_icons/aayucco-trimmed.png", width: 654, height: 305, className: "h-9 md:h-10" },
-  },
-  {
     name: "bumzee",
     logo: { src: "/brand_icons/bumzee-trimmed.png", width: 2093, height: 407, className: "h-5 md:h-6" },
   },
@@ -36,7 +32,7 @@ const REPEATS_PER_HALF = 3;
 
 export default function ClientBand() {
   return (
-    <div className="group overflow-hidden border-t border-white/12 py-5 text-white md:py-6">
+    <div className="group overflow-hidden border-t border-white/12 py-3 text-white md:py-6">
       <div className="flex w-max animate-[marquee_70s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
         {Array.from({ length: REPEATS_PER_HALF * 2 }, (_, copy) => (
           <ul key={copy} aria-hidden={copy > 0} className="flex shrink-0 items-center">

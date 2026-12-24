@@ -46,6 +46,12 @@ export const CALL_STEPS = [
 const WHATSAPP_NUMBER = "919730916033";
 export const CONTACT_EMAIL = "contact@atvastudio.com";
 
+/** Our pages, linked from the booking page and listed for Google. */
+export const SOCIALS: { name: "Instagram" | "LinkedIn"; href: string }[] = [
+  { name: "Instagram", href: "https://www.instagram.com/atva.studio" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/atva-studio" },
+];
+
 /** Both open with a message already started, so nobody faces a blank screen. */
 export const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hi ATVA, I found you through your website and I'd like to talk about my business.",
