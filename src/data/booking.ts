@@ -2,6 +2,11 @@
 
 export const NEEDS = ["Strategy", "Design", "Content", "Marketing", "Not sure yet"];
 export const TIMES = ["Morning", "Afternoon", "Evening"];
+/**
+ * Fixed-date days off, as "month-day". They are never offered for calls.
+ * Festivals that move each year (Diwali, Holi) can be added as "year-month-day".
+ */
+export const DAYS_OFF = ["1-1", "1-26", "8-15", "10-2", "12-25"];
 export const BUDGETS = ["Under $500", "$500 - $1,000", "$1,000 - $5,000", "$5,000+"];
 
 /** Real numbers only. Each one also appears in that client's case study. */

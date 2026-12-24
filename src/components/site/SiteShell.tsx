@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import BookView from "@/components/site/BookView";
 import ClientsView from "@/components/site/ClientsView";
@@ -29,7 +29,11 @@ const LEGACY_ANCHORS: Record<string, string> = {
  */
 export default function SiteShell() {
   const router = useRouter();
-  const [, section = "", detail] = usePathname().split("/");
+  const pathname = usePathname();
+  const [, section = "", detail] = pathname.split("/");
+  // True until the visitor moves to another page
+  const [landing, setLanding] = useState(pathname);
+  if (landing && landing !== pathname) setLanding("");
   const isHome = section === "";
 
   useEffect(() => {
@@ -78,7 +82,7 @@ export default function SiteShell() {
                   >
                     {section === "services" && <ServicesView openSlug={detail} />}
                     {section === "clients" && <ClientsView />}
-                    {section === "book" && <BookView />}
+                    {section === "book" && <BookView instant={landing !== ""} />}
                   </motion.main>
                 </AnimatePresence>
               </motion.div>
