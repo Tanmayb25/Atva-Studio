@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Services | ATVA Studio",
+  title: "Marketing, Design & Content Services | ATVA Studio",
   description:
-    "Strategy, design, content and marketing from ATVA Studio: branding, websites, video, SEO, Google and Meta ads, email and automation.",
+    "Strategy, branding, websites, video, SEO, Google Ads and Meta Ads from one founder-led team. See what we do and how we work.",
   alternates: { canonical: "/services" },
 };
 

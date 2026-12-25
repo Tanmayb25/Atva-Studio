@@ -7,9 +7,9 @@ import Footer from "@/components/Footer";
 import { caseStudies } from "@/data/caseStudies";
 
 export const metadata: Metadata = {
-  title: "Case Studies | ATVA Studio",
+  title: "Marketing & Web Design Case Studies | ATVA Studio",
   description:
-    "Websites, branding, print and performance marketing work from ATVA Studio, with the numbers and the thinking behind each project.",
+    "Websites, branding and Meta ads work from ATVA Studio, with the numbers and the thinking behind each project.",
   alternates: { canonical: "/case-studies" },
 };
 

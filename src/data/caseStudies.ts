@@ -4,8 +4,8 @@
  * in the Work section + the /case-studies listing.
  *
  * Copy for the Kianara, Ice Cream and Ruskin Chemipharm studies comes
- * from the ATVA case study docs. The Helios, BraceLab and Brookhaven studies
- * reuse the text that previously lived in Work.tsx, unchanged.
+ * from the ATVA case study docs. The BraceLab and Brookhaven studies reuse the
+ * text that previously lived in Work.tsx, unchanged.
  */
 
 export type CaseStudyImage = {
@@ -24,7 +24,12 @@ export type CaseStudyBlock =
   | { type: "cards"; items: { title: string; text: string }[] }
   | { type: "image"; image: CaseStudyImage }
   | { type: "images"; images: CaseStudyImage[] }
-  | { type: "link"; label: string; href: string };
+  | { type: "link"; label: string; href: string }
+  | { type: "note"; text: string }
+  | { type: "funnel"; steps: { value: string; label: string }[]; caption: string };
+
+/** A results picture drawn in HTML, so its numbers stay real text (see ResultGraphic). */
+export type CaseStudyGraphic = { value: string; label: string; period: string; note: string };
 
 export type CaseStudySection = {
   heading: string;
@@ -46,13 +51,21 @@ export type CaseStudy = {
   metaDescription: string;
   ogTitle: string;
   hero?: CaseStudyImage;
+  /** Shown in place of a hero photo. `hero` is then only the link preview: redo it if these numbers change. */
+  graphic?: CaseStudyGraphic;
   stats: { value: string; label: string }[];
   info: { label: string; value: string; href?: string }[];
   sections: CaseStudySection[];
   ctaTitle: string;
   ctaText: string;
+  /** Turns the closing title into a link, with one more text link under it. */
+  ctaLinks?: { title: string; more: { label: string; href: string } };
   /** ISO date used in the Article schema. */
   datePublished: string;
+  /** ISO date of the last real change to the content. Shown on the page and used in the sitemap. */
+  dateModified: string;
+  /** Names the founder who wrote it. */
+  byline?: boolean;
   /** Keep the page out of search results until the missing numbers land. */
   noindex?: boolean;
 };
@@ -103,9 +116,14 @@ function parseRichText(text: string): CaseStudyBlock[] {
   return blocks;
 }
 
-const SNACK = "/case-studies/sugar-free-snack-brand-meta-ads";
+const KIANARA = "/case-studies/kianara-meta-ads";
 const ICE_CREAM = "/case-studies/ice-cream-brand-pune-meta-ads";
 const RUSKIN = "/case-studies/ruskin-chemipharm-pharma-website-branding";
+
+const ADS_LINKS = {
+  title: "/performance-marketing-agency-pune",
+  more: { label: "Meta ads for D2C brands", href: "/meta-ads-agency-for-d2c-brands" },
+};
 
 /* ------------------------------------------------------------------ */
 /* Case studies                                                        */
@@ -288,41 +306,49 @@ export const caseStudies: CaseStudy[] = [
     ctaText:
       "We are a B2B website design and branding agency in India. We build websites, brochures and trade show kits for companies that sell to other businesses. Tell us what you need.",
     datePublished: "2026-12-01",
+    dateModified: "2026-12-01",
+    byline: true,
   },
 
   /* ---------------------- Kianara ---------------------- */
   {
-    slug: "sugar-free-snack-brand-meta-ads",
+    slug: "kianara-meta-ads",
     name: "Kianara",
     category: "Performance Marketing",
     tags: ["Performance Marketing", "Meta Ads", "D2C Food", "Diwali 2026"],
     h1: "How Kianara Found Its First Paid Audience During Diwali",
     summary:
-      "A first-ever Meta ads launch over Diwali: ₹65 blended CPM, ₹0.60 per landing page view and 248 add to carts.",
+      "A first-ever Meta ads launch over Diwali: ₹65 blended CPM, 403 add to carts in the first month and 1,256 by 23 December.",
     intro:
       "Kianara, a Mumbai-based snack brand with no added sugar, had grown almost entirely on word of mouth. Diwali was the moment to reach people who had never heard of them. As their performance marketing agency, we launched the brand on Meta ads for the first time and turned the festive season into a warm audience of real hamper shoppers, at a blended CPM of ₹65.",
     metaTitle: "Kianara: Meta Ads Case Study | ATVA Studio",
     metaDescription:
-      "How ATVA launched Kianara, a Mumbai snack brand with no added sugar, on Meta ads over Diwali: ₹65 CPM, ₹0.60 per landing page view and 248 add to carts.",
+      "How ATVA launched Kianara, a Mumbai snack brand with no added sugar, on Meta ads: ₹65 CPM in month one and 1,256 add to carts by 23 December 2026.",
     ogTitle: "Kianara x ATVA: Meta Ads Case Study",
     hero: {
-      src: `${SNACK}/kianara-results-hero.webp`,
-      alt: "Meta ads results for Kianara: 248 add to carts at ₹20 each",
-      width: 2400,
-      height: 1260,
+      src: `${KIANARA}/kianara-1256-add-to-carts.jpg`,
+      alt: "Meta ads results for Kianara: 1,256 add to carts, 21 October to 23 December 2026",
+      width: 1200,
+      height: 630,
+    },
+    graphic: {
+      value: "1,256",
+      label: "add to carts",
+      period: "21 October to 23 December 2026",
+      note: "First month: 2.25 lakh+ impressions, 403 add to carts, ₹65 CPM",
     },
     stats: [
-      { value: "2.25 lakh+", label: "Impressions in 30 days" },
-      { value: "₹65", label: "Blended CPM" },
-      { value: "5,231", label: "Landing page views" },
-      { value: "₹0.60", label: "Cost per landing page view" },
-      { value: "248 at ₹20", label: "Add to carts, cost per add to cart" },
+      { value: "1,256", label: "Add to carts, 21 October to 23 December 2026" },
+      { value: "403", label: "Add to carts in the first month" },
+      { value: "2.25 lakh+", label: "Impressions in the first month" },
+      { value: "₹65", label: "Blended CPM in the first month" },
+      { value: "₹20", label: "Cost per add to cart, hamper campaign" },
     ],
     info: [
       { label: "Client", value: "Kianara, Mumbai" },
       { label: "Category", value: "No-added-sugar snacks and gifting hampers (D2C)" },
       { label: "Channels", value: "Facebook and Instagram (Meta ads)" },
-      { label: "Timeline", value: "30 days, October to November 2026" },
+      { label: "Timeline", value: "First month: 16 October to 14 November 2026. Campaigns ongoing." },
       { label: "Live site", value: "kianara.com", href: "https://kianara.com/" },
       {
         label: "Services",
@@ -375,28 +401,28 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "p",
-            text: "In 30 days, the ads delivered over 2.25 lakh impressions at a blended CPM of ₹65, and drove 5,231 landing page views.",
+            text: "In the first month (16 October to 14 November 2026), the ads delivered over 2.25 lakh impressions at a blended CPM of ₹65, and brought in 7,064 landing page views and 403 add to carts.",
           },
           {
             type: "p",
-            text: "We optimised for landing page views rather than link clicks. A landing page view only counts when the site actually loads, so ₹0.60 per view is a stricter number than a typical CPC.",
+            text: "The hamper campaign did the heavy lifting: 248 add to carts at ₹20 each. The traffic campaign had a different job. It brought 5,231 landing page views at ₹0.60 each and built the audience for retargeting.",
           },
           {
             type: "p",
-            text: "248 people added a hamper to their cart at ₹20 each. For a brand that had never advertised, that is a strong first response from a completely cold audience.",
+            text: "We kept going after Diwali. By 23 December 2026, the account had reached 1,256 add to carts.",
           },
           {
             type: "p",
             text: "The traffic campaign was the most efficient part of the account, at about ₹20 CPM, roughly a third of the account average. It also built the largest retargeting pool.",
           },
           {
-            type: "image",
-            image: {
-              src: `${SNACK}/kianara-meta-ads-funnel.webp`,
-              alt: "Meta ads funnel from 2.25 lakh impressions to 248 add to carts in 30 days",
-              width: 3200,
-              height: 2000,
-            },
+            type: "funnel",
+            steps: [
+              { value: "2.25 lakh+", label: "Impressions" },
+              { value: "7,064", label: "Landing page views" },
+              { value: "403", label: "Add to carts" },
+            ],
+            caption: "Whole account, 16 October to 14 November 2026. Bars are not to scale.",
           },
         ],
       },
@@ -408,7 +434,7 @@ export const caseStudies: CaseStudy[] = [
             items: [
               {
                 title: "The demand is real.",
-                text: "248 add to carts from a cold audience shows people want the product. The job now is turning that intent into orders.",
+                text: "403 add to carts in the first month shows people want the product. The job now is turning that intent into orders.",
               },
               {
                 title: "Tracking comes before scaling.",
@@ -423,7 +449,7 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "image",
             image: {
-              src: `${SNACK}/kianara-cpm-by-campaign.webp`,
+              src: `${KIANARA}/kianara-cpm-by-campaign.webp`,
               alt: "CPM by campaign, from ₹20 on the traffic campaign to ₹292 on the AI reel sales campaign",
               width: 3200,
               height: 1800,
@@ -439,7 +465,7 @@ export const caseStudies: CaseStudy[] = [
             type: "ordered",
             items: [
               "Set up purchase tracking with the Meta Pixel and Conversions API, so every sale from ads is measured and CAC and ROAS can be read properly.",
-              "Retarget the 248 add to carts and recent site visitors with a reason to finish the order.",
+              "Retarget people who added to cart and recent site visitors with a reason to finish the order.",
               "Move the messaging from Diwali to wedding favours, return gifts and New Year gifting.",
               "Simplify the account into three campaigns: prospecting (about 60% of spend), retargeting (about 30%) and testing (about 10%).",
               "Set a target CAC from product margins, then test everyday snacking packs so sales do not depend on festive seasons.",
@@ -451,39 +477,52 @@ export const caseStudies: CaseStudy[] = [
     ctaTitle: "Looking for a performance marketing agency in Pune?",
     ctaText:
       "We help D2C brands find buyers on Meta, bring down CPM and CAC, and scale the ads that earn their place. Tell us about your brand and we will show you where to start.",
+    ctaLinks: ADS_LINKS,
     datePublished: "2026-12-01",
+    dateModified: "2026-12-25",
+    byline: true,
   },
 
   /* ---------------------- Pune ice cream brand ---------------------- */
   {
     slug: "ice-cream-brand-pune-meta-ads",
+    // The brand agreed to its results being public only if nothing here names or shows it
     name: "Pune Ice Cream Brand",
     category: "Performance Marketing",
-    tags: ["Performance Marketing", "Meta Ads", "Hyperlocal", "D2C Food", "Pune"],
-    h1: "How a Pune Ice Cream Brand Used Test-First Meta Ads to Find Its Best Customers",
+    tags: ["Performance Marketing", "Meta Ads", "D2C Food", "Pune"],
+    h1: "The Reel Got the Clicks. A Simpler Ad Got the Sales.",
     summary:
-      "Four audiences tested against three creative formats, with hyperlocal targeting in Pune, before a rupee of extra spend.",
+      "A young Pune ice cream brand needed online orders. We tested reels, offers and product ads, then put the most budget behind what sold.",
     intro:
-      "A young Pune ice cream brand had a great product: no added sugar, sweetened with monk fruit, made with A2 milk. What it did not have was steady online sales. As their performance marketing agency, we built a test-first Meta ads plan that found which audiences and creatives actually convert, before scaling spend.",
-    metaTitle: "Pune Meta Ads Case Study: Ice Cream Brand | ATVA Studio",
+      "A young Pune ice cream brand needed online orders. We tested reels, offers and product ads, then put the most budget behind what sold.",
+    metaTitle: "Ice Cream Brand Meta Ads Case Study, Pune | ATVA Studio",
     metaDescription:
-      "How ATVA ran test-first Meta ads for a Pune no-added-sugar ice cream brand, with audience testing and hyperlocal targeting.",
-    ogTitle: "Pune Meta Ads Case Study: Ice Cream Brand x ATVA",
+      "How ATVA cut cost per purchase by 25% for a Pune ice cream brand by judging Meta ads on sales, not clicks.",
+    ogTitle: "Ice Cream Brand Meta Ads Case Study, Pune | ATVA Studio",
     hero: {
-      src: `${ICE_CREAM}/test-first-hero.webp`,
-      alt: "Test-first Meta ads for a Pune no-added-sugar ice cream brand: 4 audiences by 3 creative formats",
-      width: 2400,
-      height: 1260,
+      src: `${ICE_CREAM}/25-percent-lower-cost-per-purchase.jpg`,
+      alt: "Meta ads results for a Pune ice cream brand: 25% lower cost per purchase, October to December 2026",
+      width: 1200,
+      height: 630,
     },
-    stats: [{ value: "4 x 3", label: "Audiences tested against creative formats" }],
+    graphic: {
+      value: "25%",
+      label: "lower cost per purchase",
+      period: "October to December 2026",
+      note: "59% of purchases came from one product-led ad set",
+    },
+    stats: [
+      { value: "25%", label: "Lower cost per purchase, October to December 2026" },
+      { value: "59%", label: "Of purchases came from one product-led ad set" },
+    ],
     info: [
-      { label: "Client", value: "Pune-based no-added-sugar ice cream brand (name kept private)" },
-      { label: "Category", value: "Clean-label desserts (D2C, Shopify)" },
-      { label: "Market", value: "Pune only, hyperlocal targeting" },
+      { label: "Client", value: "Pune-based ice cream brand (name kept private)" },
+      { label: "Category", value: "Desserts (D2C, Shopify)" },
+      { label: "Market", value: "Pune" },
       { label: "Channels", value: "Facebook and Instagram (Meta ads)" },
       {
         label: "Services",
-        value: "Meta ads strategy, audience testing, ad creative production, reels and scripting, reporting",
+        value: "Meta ads strategy, ad creative production, reels and scripting, reporting",
       },
     ],
     sections: [
@@ -492,86 +531,29 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "p",
-            text: "The brand had only been selling for a few months, all in Pune. It already had a beautiful feed and a social media agency, but that content spoke to a narrow audience, and it was not turning into sales.",
-          },
-          {
-            type: "p",
-            text: "Two things stood in the way. Nobody knew which kind of customer would buy, and many shoppers were dropping off at checkout. Spending more on ads without answers would only have made those problems more expensive.",
+            text: "The brand had been selling for a few months, all in Pune. Its feed looked great, but the content spoke to a narrow audience and online sales were not steady. Many shoppers also dropped off at checkout.",
           },
         ],
       },
       {
         heading: "What we did",
         blocks: [
-          { type: "h3", text: "1. A test-first structure" },
           {
             type: "p",
-            text: "We split Month 1 into small, controlled ad sets so every result could be traced to one variable. Four audience segments were tested against 2 to 3 creative concepts each:",
-          },
-          {
-            type: "bullets",
-            items: [
-              { text: "Health-conscious and diabetic-friendly buyers" },
-              { text: "Fitness and gym-goers" },
-              { text: "Premium D2C dessert buyers" },
-              { text: "Lookalike and interest-based audiences" },
-            ],
-          },
-          {
-            type: "image",
-            image: {
-              src: `${ICE_CREAM}/structured-testing-grid.webp`,
-              alt: "Meta ads test grid of 4 audiences and 3 creative formats, one audience and one format per ad set",
-              width: 3200,
-              height: 2000,
-            },
-          },
-          { type: "h3", text: "2. Hyperlocal targeting in Pune" },
-          {
-            type: "p",
-            text: "Instead of targeting all of Pune, we focused spend on neighbourhoods with the right density and demographic, such as Koregaon Park, Kalyani Nagar, Baner, Balewadi and Aundh. Less wasted reach means a lower CPM where it counts.",
-          },
-          {
-            type: "image",
-            image: {
-              src: `${ICE_CREAM}/hyperlocal-targeting-pune.webp`,
-              alt: "Stylised map of the five Pune neighbourhoods targeted by the Meta ads",
-              width: 3200,
-              height: 2000,
-              caption: "Stylised, not to scale",
-            },
-          },
-          { type: "h3", text: "3. Ad creatives built to test, not to fill a calendar" },
-          {
-            type: "p",
-            text: "Each creative answered a specific question about the hook, the format or the audience:",
-          },
-          {
-            type: "bullets",
-            items: [
-              { text: "A challenge reel built on the brand's clean ingredient list" },
-              { text: "A story-led reel about how word of the brand spread" },
-              { text: "A benefits carousel: no added sugar, monk fruit, A2 milk, all-natural ingredients" },
-              {
-                text: "Festive cuts in English and Marathi, to compare broad reach against a hyperlocal emotional hook",
-              },
-            ],
+            text: "We ran separate ad sets for brand reels, sampler packs, limited-time offers and single products, almost all of them within Pune. We judged them on purchases, not clicks.",
           },
         ],
       },
       {
-        // TODO(ak): Month 1 numbers (impressions, CTR, CPC, CPM, winning audience/format)
-        // are still outstanding. Add a stat row + the winning combination here, then drop
-        // `noindex` above.
         heading: "The results",
         blocks: [
           {
             type: "p",
-            text: "Month 1 was built to answer questions. Every ad set carried one audience and one creative format, so CTR, CPC and CPM could be compared across all twelve combinations instead of guessed at.",
+            text: "One brand reel had a click rate above 8% and drove 134 add to carts. It led to one purchase. A simpler, product-led ad set had a click rate near 2.4% and brought in 138 purchases, 59% of the total. It became the ad set we spent the most on. Across the account, cost per purchase fell 25% between October and December.",
           },
           {
-            type: "p",
-            text: "Reading the grid cell by cell shows which audience and format earn their spend and which do not. That read-out sets up Month 2: budget moves to the winners, and about 10% stays on testing.",
+            type: "note",
+            text: "Source: Meta Ads Manager, 14 October to 24 December 2026. Purchases as attributed by Meta.",
           },
         ],
       },
@@ -581,6 +563,10 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "cards",
             items: [
+              {
+                title: "A high click rate can hide a weak ad.",
+                text: "Judge creative on what people buy.",
+              },
               {
                 title: "Checkout is the next lever.",
                 text: "Ads can bring buyers to the cart, but delivery fees and the lack of offers were costing orders. Fixing that lowers CAC without spending more.",
@@ -595,11 +581,8 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "ordered",
             items: [
-              "Move budget toward the winning audience and creative combinations, instead of simply raising it.",
-              "Keep about 10% of spend for ongoing tests so performance keeps improving.",
               "Retarget site visitors and add to carts, and bring repeat buyers back through WhatsApp.",
               "Fix checkout drop-off with clearer delivery costs and offers.",
-              "Track CTR, CPC, CPM and ROAS by segment every month.",
             ],
           },
         ],
@@ -608,8 +591,10 @@ export const caseStudies: CaseStudy[] = [
     ctaTitle: "Looking for a performance marketing agency in Pune?",
     ctaText:
       "We help local and D2C brands test before they scale, so every rupee of ad spend goes to the audiences that actually buy. Tell us about your brand and we will show you where to start.",
+    ctaLinks: ADS_LINKS,
     datePublished: "2026-12-01",
-    noindex: true,
+    dateModified: "2026-12-25",
+    byline: true,
   },
 
   /* ---------------------- Helios Investments ---------------------- */
@@ -618,23 +603,22 @@ export const caseStudies: CaseStudy[] = [
     name: "Helios Investments",
     category: "Brand Website",
     tags: ["Website Design", "Lead Generation", "Financial Services"],
-    h1: "Helios Investments: A Lead-Generating Website for a New Financial Advisory Firm",
-    summary: "Modern brand identity and website for investment firm.",
-    intro: "Modern brand identity and website for investment firm.",
-    metaTitle: "Helios Investments: Financial Advisory Website | ATVA",
+    h1: "Helios Investments: A Website That Sorts Leads Before the First Call",
+    summary:
+      "A website with a built-in assessment quiz for a mutual fund distributor in Pune. It brought 150+ qualified leads in its first quarter.",
+    intro:
+      "A website with a built-in assessment quiz for a mutual fund distributor in Pune. It brought 150+ qualified leads in its first quarter.",
+    metaTitle: "Helios Investments Website Case Study | ATVA Studio",
     metaDescription:
-      "How ATVA built a lead-qualifying website with a financial assessment quiz, SIP calculator and blog for Helios Investments, a new advisory firm.",
-    ogTitle: "Helios Investments x ATVA: Brand Website",
+      "How ATVA built a website with an assessment quiz and SIP calculator for Helios Investments, bringing 150+ qualified leads in the first quarter.",
+    ogTitle: "Helios Investments Website Case Study | ATVA Studio",
     hero: {
       src: "/case-studies/helios-investments-brand-website/growth-chart.jpg",
       alt: "Trading screen with several investment growth lines climbing upwards",
       width: 1920,
       height: 1276,
     },
-    stats: [
-      { value: "150+", label: "Qualified leads in the first quarter" },
-      { value: "65%", label: "Increase in client conversion rate" },
-    ],
+    stats: [{ value: "150+", label: "Qualified leads in the first quarter" }],
     info: [
       { label: "Client", value: "Helios Investments" },
       { label: "Category", value: "Brand Website" },
@@ -643,7 +627,7 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       {
         heading: "The challenge",
-        blocks: parseRichText(`Helios Investments, a new financial advisory firm, needed a professional digital presence to attract and onboard clients for personal and small business portfolio management services. The firm required a comprehensive website that could:
+        blocks: parseRichText(`Helios Investments is an AMFI-registered mutual fund distributor in Pune. As a new firm, it needed a website that would build trust, show its expertise and qualify leads before a follow-up call. The firm required a comprehensive website that could:
 
 • Qualify leads through an interactive financial assessment quiz
 • Capture and organize client data for follow-up
@@ -669,12 +653,12 @@ export const caseStudies: CaseStudy[] = [
 Lead Generation & Qualification
 • Interactive Financial Assessment Quiz: Custom questionnaire evaluating client needs, risk tolerance, and investment gaps
 • Automated Data Capture: Quiz responses and contact information automatically stored in Google Sheets for admin review
-• Lead Management System: Structured data pipeline enabling advisors to efficiently follow up with qualified prospects
+• Lead Management System: Structured data pipeline enabling the team to efficiently follow up with qualified prospects
 
 Content & Tools
 • Educational Blog: Finance and investment articles written by firm owner to establish thought leadership
 • SIP Calculator: Interactive tool for clients to calculate potential returns on systematic investment plans
-• Service Pages: Detailed information about portfolio management and advisory services
+• Service Pages: Detailed information about the firm's services
 
 Trust Building
 • Professional Homepage: Firm overview, team credentials, and client testimonials
@@ -686,13 +670,13 @@ Technical Implementation
 • Seamless Integration: Google Sheets API for efficient data management
 • User Experience: Smooth interactions and intuitive navigation
 
-The solution provides Helios Investments with a scalable platform to attract, qualify, and convert leads while establishing their expertise in the financial advisory space.`),
+The solution provides Helios Investments with a scalable platform to attract, qualify, and convert leads while establishing their expertise as a mutual fund distributor.`),
         ],
       },
       {
         heading: "The result",
         blocks: parseRichText(
-          `Successfully launched a comprehensive digital platform that generated 150+ qualified leads in the first quarter. Client conversion rate increased by 65%.`,
+          `The site brought in 150+ qualified leads in its first quarter. Quiz answers go straight into a sheet, so the team can see what a person needs before calling.`,
         ),
       },
     ],
@@ -700,6 +684,8 @@ The solution provides Helios Investments with a scalable platform to attract, qu
     ctaText:
       "We design and build websites that attract, qualify and convert. Tell us about your business and we will show you where to start.",
     datePublished: "2026-12-01",
+    dateModified: "2026-12-25",
+    byline: true,
   },
 
   /* ---------------------- BraceLab ---------------------- */
@@ -772,6 +758,8 @@ Measurement Framework
     ctaText:
       "We audit what you have, find the gaps and build a plan your team can run. Tell us about your brand and we will show you where to start.",
     datePublished: "2026-12-01",
+    dateModified: "2026-12-01",
+    byline: true,
   },
 
   /* ---------------------- Brookhaven Market ---------------------- */
@@ -848,6 +836,7 @@ Operations & Vendor Management
     ctaText:
       "From email and paid media to creative and vendors, we run the whole funnel. Tell us about your business and we will show you where to start.",
     datePublished: "2026-12-01",
+    dateModified: "2026-12-01",
   },
 ];
 

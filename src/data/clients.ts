@@ -31,7 +31,7 @@ export const CLIENTS: Client[] = [
   {
     name: "Helios Investments",
     work: "Brand website",
-    kind: "Financial advisory",
+    kind: "Mutual fund distributor",
     caseStudySlug: "helios-investments-brand-website",
     tint: "226, 72, 38",
     image: { src: "/case-studies/helios-investments-brand-website/growth-chart.jpg", brightness: 0.8 },
@@ -40,7 +40,7 @@ export const CLIENTS: Client[] = [
     name: "Kianara",
     work: "Performance marketing",
     kind: "Fruit snacks",
-    caseStudySlug: "sugar-free-snack-brand-meta-ads",
+    caseStudySlug: "kianara-meta-ads",
     tint: "199, 40, 60",
     image: { src: "/clients/kianara-strawberry-rolls.jpg", position: "50% 55%", brightness: 0.6 },
   },

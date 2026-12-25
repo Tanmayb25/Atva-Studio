@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 
 const faqs = [
@@ -97,6 +97,7 @@ export default function FAQ() {
                     <button
                       onClick={() => toggleFAQ(index)}
                       aria-expanded={isOpen}
+                      aria-controls={`faq-${index}`}
                       className="flex w-full items-center justify-between gap-6 py-6 text-left transition-opacity hover:opacity-75 md:py-7"
                     >
                       <span className="text-base font-semibold text-white transition-colors md:text-lg">
@@ -104,21 +105,19 @@ export default function FAQ() {
                       </span>
                       <PlusIcon open={isOpen} />
                     </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: "easeInOut" }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pb-6 pr-10 text-sm leading-relaxed text-white/70 md:pb-7 md:text-base">
-                            {faq.answer}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {/* Always in the page, so search engines can read it. `inert` hides it from the keyboard while shut */}
+                    <motion.div
+                      id={`faq-${index}`}
+                      inert={!isOpen}
+                      initial={false}
+                      animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-6 pr-10 text-sm leading-relaxed text-white/70 md:pb-7 md:text-base">
+                        {faq.answer}
+                      </p>
+                    </motion.div>
                   </motion.div>
                 );
               })}

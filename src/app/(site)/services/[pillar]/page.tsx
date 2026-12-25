@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import JsonLd from "@/components/JsonLd";
 import { PILLARS } from "@/data/pillars";
+import { breadcrumbs, service } from "@/lib/schema";
 
 type PageProps = { params: Promise<{ pillar: string }> };
 
@@ -16,12 +18,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pillar = PILLARS.find((p) => p.slug === slug);
   if (!pillar) return {};
   return {
-    title: `${pillar.name} | ATVA Studio`,
-    description: `${pillar.line} ${pillar.services.map((s) => s.name).join(", ")}.`,
+    ...pillar.meta,
     alternates: { canonical: `/services/${slug}` },
   };
 }
 
-export default function PillarPage() {
-  return null;
+/** SiteShell draws the page itself. This only describes its services to search engines. */
+export default async function PillarPage({ params }: PageProps) {
+  const { pillar: slug } = await params;
+  const pillar = PILLARS.find((p) => p.slug === slug);
+  if (!pillar) return null;
+  const path = `/services/${slug}`;
+  return (
+    <JsonLd
+      graph={[
+        ...pillar.services.map(({ name, description }) => service(name, description, path)),
+        breadcrumbs({ name: "Services", path: "/services" }, { name: pillar.name, path }),
+      ]}
+    />
+  );
 }

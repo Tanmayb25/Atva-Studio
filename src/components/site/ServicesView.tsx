@@ -66,8 +66,8 @@ function PillarDetail({ pillar, index }: { pillar: Pillar; index: number }) {
           >
             {pillar.name}
           </motion.h1>
-          <motion.p {...rise(3)} className="mt-5 text-lg text-white/75 md:text-xl">
-            {pillar.line}
+          <motion.p {...rise(3)} className="mt-5 max-w-[34ch] text-lg leading-snug text-white/90 md:text-xl md:leading-snug">
+            {pillar.intro}
           </motion.p>
           <motion.div {...rise(4)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <CtaLink href="/book" label="Book a call" />
@@ -89,10 +89,14 @@ function PillarDetail({ pillar, index }: { pillar: Pillar; index: number }) {
               <h2 className="text-[clamp(1.4rem,1rem+1.2vw,2.1rem)] leading-tight font-medium tracking-[-0.03em]">
                 {service.name}
               </h2>
-              {service.description && (
-                <p className="mt-2.5 max-w-[58ch] text-[15px] leading-relaxed text-white/75">
-                  {service.description}
-                </p>
+              <p className="mt-2.5 max-w-[58ch] text-[15px] leading-relaxed text-white/75">{service.description}</p>
+              {service.link && (
+                <Link
+                  href={service.link.href}
+                  className="mt-2 inline-block py-1 text-[15px] text-[#dfd3be] underline decoration-[#e24826] underline-offset-4 transition-colors hover:text-white"
+                >
+                  {service.link.label}
+                </Link>
               )}
             </motion.li>
           ))}
@@ -130,6 +134,8 @@ type PhonePanelProps = { pillar: Pillar; index: number; active: boolean; hidden:
 
 /** A panel's words on phones: a slim row that unfolds when it is the active one. */
 function PhonePanel({ pillar, index, active, hidden, onChoose }: PhonePanelProps) {
+  // Behind an open page these are only decoration, and that page has its own headings
+  const Name = hidden ? "div" : "h2";
   return (
     <div
       inert={hidden}
@@ -147,7 +153,7 @@ function PhonePanel({ pillar, index, active, hidden, onChoose }: PhonePanelProps
           active ? "opacity-100" : "opacity-0",
         )}
       />
-      <h2 className="relative flex items-center justify-between">
+      <Name className="relative flex items-center justify-between">
         <span
           className={cn(
             "origin-bottom-left text-[1.75rem] leading-none font-medium tracking-[-0.045em] transition-[scale,color] duration-[900ms]",
@@ -160,7 +166,7 @@ function PhonePanel({ pillar, index, active, hidden, onChoose }: PhonePanelProps
         <span className={cn("text-[13px] text-[#ff6a45] transition-opacity duration-500", !active && "opacity-0")}>
           {number(index)}
         </span>
-      </h2>
+      </Name>
       <div
         inert={!active}
         className={cn(

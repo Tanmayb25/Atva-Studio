@@ -30,7 +30,8 @@ const BAND: BandItem[] = [
 /** Each half must be wider than the screen for the loop to be seamless, hence the repeats. */
 const REPEATS_PER_HALF = 3;
 
-export default function ClientBand() {
+/** `belowFold` is for pages where the band starts off screen. */
+export default function ClientBand({ belowFold = false }: { belowFold?: boolean }) {
   return (
     <div className="group overflow-hidden border-t border-white/12 py-3 text-white md:py-6">
       <div className="flex w-max animate-[marquee_70s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
@@ -45,7 +46,7 @@ export default function ClientBand() {
                     width={logo.width}
                     height={logo.height}
                     sizes="160px"
-                    loading="eager"
+                    loading={belowFold || copy > 0 ? "lazy" : "eager"}
                     fetchPriority="low"
                     className={`w-auto max-w-none opacity-85 brightness-0 invert ${logo.className}`}
                   />

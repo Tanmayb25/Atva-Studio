@@ -6,9 +6,15 @@ import { notFound } from "next/navigation";
 import CaseStudyBlocks from "@/components/case-studies/CaseStudyBlocks";
 import CaseStudyCard from "@/components/case-studies/CaseStudyCard";
 import CaseStudyHeader from "@/components/case-studies/CaseStudyHeader";
+import ResultGraphic from "@/components/case-studies/ResultGraphic";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import { caseStudies, getCaseStudy } from "@/data/caseStudies";
+import { breadcrumbs, FOUNDER, ORGANIZATION } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
+
+const longDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -54,37 +60,30 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const url = `${SITE_URL}/case-studies/${study.slug}`;
   const others = caseStudies.filter((c) => c.slug !== study.slug).slice(0, 3);
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        headline: study.h1,
-        description: study.metaDescription,
-        ...(study.hero ? { image: `${SITE_URL}${study.hero.src}` } : {}),
-        datePublished: study.datePublished,
-        mainEntityOfPage: url,
-        author: { "@type": "Organization", name: "ATVA Studio", url: SITE_URL },
-        publisher: { "@type": "Organization", name: "ATVA Studio", url: SITE_URL },
-        about: study.category,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Case Studies", item: `${SITE_URL}/case-studies` },
-          { "@type": "ListItem", position: 3, name: study.name, item: url },
-        ],
-      },
-    ],
-  };
+  const schema = [
+    {
+      "@type": "Article",
+      headline: study.h1,
+      description: study.metaDescription,
+      ...(study.hero ? { image: `${SITE_URL}${study.hero.src}` } : {}),
+      datePublished: study.datePublished,
+      dateModified: study.dateModified,
+      mainEntityOfPage: url,
+      author: study.byline
+        ? { "@type": "Person", name: FOUNDER.name, url: FOUNDER.url, worksFor: ORGANIZATION }
+        : ORGANIZATION,
+      publisher: ORGANIZATION,
+      about: study.category,
+    },
+    breadcrumbs(
+      { name: "Case Studies", path: "/case-studies" },
+      { name: study.name, path: `/case-studies/${study.slug}` },
+    ),
+  ];
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd graph={schema} />
       <CaseStudyHeader />
 
       <main className="overflow-x-clip text-white">
@@ -125,12 +124,32 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <h1 className="text-3xl leading-tight font-medium tracking-[-0.03em] md:text-5xl">
                   {study.h1}
                 </h1>
+                {study.byline && (
+                  <p className="mt-5 text-sm text-white/65">
+                    <a
+                      href={FOUNDER.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#e24826] underline-offset-4 transition-colors hover:text-white"
+                    >
+                      By {FOUNDER.name}, {FOUNDER.role}
+                    </a>{" "}
+                    <span className="mt-1 block">
+                      Updated <time dateTime={study.dateModified}>{longDate(study.dateModified)}</time>
+                    </span>
+                  </p>
+                )}
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
                   {study.intro}
                 </p>
               </div>
 
-              {study.hero && (
+              {study.graphic ? (
+                <ResultGraphic
+                  graphic={study.graphic}
+                  className="aspect-[1200/630] w-full overflow-hidden rounded-2xl border border-[#dfd3be]/15"
+                />
+              ) : study.hero && (
                 <Image
                   src={study.hero.src}
                   alt={study.hero.alt}
@@ -206,7 +225,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <section className="bg-[#000100] px-6 py-16 md:py-20">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-2xl leading-tight font-medium tracking-[-0.03em] text-[#dfd3be] md:text-4xl">
-              {study.ctaTitle}
+              {study.ctaLinks ? (
+                <Link
+                  href={study.ctaLinks.title}
+                  className="underline decoration-[#e24826] decoration-2 underline-offset-[0.2em] transition-colors hover:text-white"
+                >
+                  {study.ctaTitle}
+                </Link>
+              ) : (
+                study.ctaTitle
+              )}
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#dfd3be]/75 md:text-lg">
               {study.ctaText}
@@ -215,8 +243,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
               href="/book"
               className="mt-8 inline-flex items-center rounded-full bg-[#e24826] px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#e24826]/85"
             >
-              Book a free strategy call
+              Book a call
             </Link>
+            {study.ctaLinks && (
+              <p className="mt-6">
+                <Link
+                  href={study.ctaLinks.more.href}
+                  className="text-sm text-[#dfd3be] underline decoration-[#e24826] underline-offset-4 transition-colors hover:text-white"
+                >
+                  {study.ctaLinks.more.label}
+                </Link>
+              </p>
+            )}
           </div>
         </section>
 

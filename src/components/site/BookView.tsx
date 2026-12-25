@@ -76,7 +76,7 @@ export default function BookView({ instant }: { instant: boolean }) {
         </div>
       </section>
 
-      <ClientBand />
+      <ClientBand belowFold />
 
       <section aria-labelledby="results" className={SECTION_CLASS}>
         <motion.h2 {...reveal()} id="results" className={H2_CLASS}>

@@ -13,9 +13,9 @@ export const RESULTS = [
   },
   {
     client: "Kianara",
-    // All campaigns, 1 Oct to 23 Dec 2026, from Meta Ads. The case study covers the first 30 days (248).
+    // All campaigns, from Meta Ads. The first month alone was 403.
     value: "1,256",
-    label: "add to carts since October, from the first ads the brand ever ran",
+    label: "add to carts between 21 October and 23 December 2026, from the first ads the brand ever ran",
     image: "/clients/kianara-strawberry-rolls.jpg",
     position: "50% 55%",
   },

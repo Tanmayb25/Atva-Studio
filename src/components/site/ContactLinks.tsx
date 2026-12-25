@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const LINK_CLASS =
   "inline-flex h-11 items-center justify-center gap-2.5 border border-white/25 bg-[#000100]/80 px-4 text-[15px] font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:border-[#dfd3be] hover:bg-[#dfd3be] hover:text-[#000100] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white md:h-13 md:gap-3 md:px-5 md:text-base";
-const ICON = {
+export const ICON = {
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
@@ -17,7 +17,7 @@ const ICON = {
   className: "h-5 w-5 shrink-0",
 } as const;
 
-const SOCIAL_ICONS = {
+export const SOCIAL_ICONS = {
   Instagram: (
     <>
       <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />

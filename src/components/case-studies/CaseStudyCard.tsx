@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import ResultGraphic from "@/components/case-studies/ResultGraphic";
 import type { CaseStudy } from "@/data/caseStudies";
 
 /** Card linking to a case study page. Used by the Work section, the listing page and "More case studies". */
@@ -11,7 +12,12 @@ export default function CaseStudyCard({ study }: { study: CaseStudy }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#dfd3be]/10 bg-[#0e0f0e] shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-[#e24826]/40 hover:shadow-xl hover:shadow-black/40"
     >
       <div className="relative aspect-video overflow-hidden bg-[#000100]">
-        {study.hero ? (
+        {study.graphic ? (
+          <ResultGraphic
+            graphic={study.graphic}
+            className="h-full w-full transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : study.hero ? (
           <Image
             src={study.hero.src}
             alt={study.hero.alt}

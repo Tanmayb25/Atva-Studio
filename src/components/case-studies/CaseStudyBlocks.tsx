@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import type { CaseStudyBlock, CaseStudyImage } from "@/data/caseStudies";
+import { cn } from "@/lib/utils";
 
 const IMAGE_SIZES = "(min-width: 1024px) 960px, 100vw";
 
@@ -26,6 +27,13 @@ const CARD_COLUMNS: Record<number, string> = {
   1: "",
   2: "md:grid-cols-2",
 };
+
+/** Each step of a funnel is narrower than the one before. */
+const FUNNEL_STEPS = [
+  "bg-[#dfd3be] text-[#000100]",
+  "max-w-[78%] bg-[#dfd3be]/20 text-white",
+  "max-w-[56%] bg-[#e24826] text-[#000100]",
+];
 
 /** Renders a section's content blocks in order. Text stays real HTML for search engines. */
 export default function CaseStudyBlocks({ blocks }: { blocks: CaseStudyBlock[] }) {
@@ -107,6 +115,37 @@ export default function CaseStudyBlocks({ blocks }: { blocks: CaseStudyBlock[] }
                   <Figure key={image.src} image={image} sizes="(min-width: 1024px) 470px, 100vw" />
                 ))}
               </div>
+            );
+
+          case "note":
+            return (
+              <p key={i} className="max-w-3xl text-sm text-white/60">
+                {block.text}
+              </p>
+            );
+
+          case "funnel":
+            return (
+              <figure key={i} className="border border-[#dfd3be]/10 bg-[#0e0f0e] p-5 md:p-8">
+                <ol className="space-y-3">
+                  {block.steps.map((step, j) => (
+                    <li key={step.label} className="flex flex-col items-center">
+                      <div
+                        className={cn(
+                          "flex w-full flex-col items-center justify-center px-3 py-5 text-center md:py-7",
+                          FUNNEL_STEPS[j],
+                        )}
+                      >
+                        <span className="text-2xl leading-none font-medium tracking-[-0.03em] md:text-5xl">
+                          {step.value}
+                        </span>{" "}
+                        <span className="mt-2 text-sm leading-tight md:text-base">{step.label}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <figcaption className="mt-5 text-sm text-white/60">{block.caption}</figcaption>
+              </figure>
             );
 
           case "link":

@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/case-studies/sugar-free-snack-brand-meta-ads",
+        destination: "/case-studies/kianara-meta-ads",
+        permanent: true,
+      },
+    ];
+  },
   // Browsers keep pictures and video for a week. When you replace one, give the file a new name,
   // or returning visitors may see the old one for a while.
   async headers() {

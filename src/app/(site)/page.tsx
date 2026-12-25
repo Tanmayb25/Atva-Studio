@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 
+import JsonLd from "@/components/JsonLd";
 import { SITE_LOGO_SRC } from "@/constants/brand";
 import { CONTACT_EMAIL, SOCIALS } from "@/data/booking";
+import { ORGANIZATION } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/** Tells Google and AI assistants who runs the site. Not shown on the page. */
+/** Tells Google and AI assistants who runs the site. */
 const SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "ATVA Studio",
-  url: SITE_URL,
+  ...ORGANIZATION,
   logo: `${SITE_URL}${SITE_LOGO_SRC}`,
   email: CONTACT_EMAIL,
   address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
@@ -19,5 +18,5 @@ const SCHEMA = {
 };
 
 export default function HomePage() {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />;
+  return <JsonLd graph={[SCHEMA]} />;
 }
